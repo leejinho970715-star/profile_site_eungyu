@@ -3,6 +3,28 @@ if(motionAvailable) gsap.registerPlugin(ScrollTrigger);
 let smoothScroll;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Native sticky scrolling keeps touch, keyboard, and reverse scrolling available.
+const intro=document.querySelector('.process-intro');
+const introSteps=[...document.querySelectorAll('.intro-step')];
+if(intro && !reduced){
+  intro.classList.add('is-scroll-intro');
+  let currentStage=-1, pending=false;
+  const updateIntro=()=>{
+    pending=false;
+    const distance=intro.offsetHeight-intro.querySelector('.intro-sticky').offsetHeight;
+    const progress=Math.max(0,Math.min(1,-intro.getBoundingClientRect().top/Math.max(1,distance)));
+    const stage=Math.min(3,Math.floor(progress*4));
+    if(stage!==currentStage){
+      introSteps.forEach((step,i)=>{step.classList.toggle('is-active',i===stage);step.setAttribute('aria-hidden',String(i!==stage));});
+      currentStage=stage;
+    }
+    intro.querySelector('.intro-progress i').style.transform=`scaleX(${(stage+1)/4})`;
+  };
+  addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(updateIntro)}},{passive:true});
+  addEventListener('resize',updateIntro);
+  updateIntro();
+}
+
 const canvas = document.querySelector('#stars');
 const ctx = canvas.getContext('2d');
 let stars = [];
@@ -23,19 +45,10 @@ if(!reduced && motionAvailable){
   lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
   document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lenis.scrollTo(a.getAttribute('href'),{offset:-60})}));
   }
-  gsap.timeline({defaults:{ease:'power4.out'}}).from('.nav',{y:-25,opacity:0,duration:1}).from('.hero h1 .line>span',{yPercent:115,duration:1.15,stagger:.13},'-.65').from('.hero-sequence',{scale:.7,rotate:-12,opacity:0,duration:1.5},'-=1.25').from('.hero .eyebrow,.hero-foot',{opacity:0,y:25,duration:.8,stagger:.12},'-=.75');
-  const sequenceFrames=[...document.querySelectorAll('.sequence-frame')];
-  const sequenceLabels=[...document.querySelectorAll('.sequence-labels span')];
-  const sequenceCount=document.querySelector('.sequence-count');
-  const sequenceProgress=document.querySelector('.sequence-progress i');
-  gsap.set(sequenceFrames,{autoAlpha:0,scale:.72,rotation:-8});
-  gsap.set(sequenceFrames[0],{autoAlpha:1,scale:1,rotation:0});
-  const setSequenceStage=(index)=>{sequenceLabels.forEach((label,i)=>label.classList.toggle('active',i===index));sequenceCount.textContent=String(index+1).padStart(2,'0')+' / 04'};
-  gsap.matchMedia().add({spacious:'(min-height: 701px)',compact:'(max-height: 700px)',desktop:'(min-width: 1101px)'},context=>{
-  const pinHero=context.conditions.spacious || context.conditions.desktop;
-  const heroSequence=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:pinHero?'+=400%':'bottom top',pin:pinHero,scrub:1,anticipatePin:1,invalidateOnRefresh:true,snap:{snapTo:1/3,duration:{min:.12,max:.35},delay:.05},onUpdate:self=>{const index=Math.min(3,Math.round(self.progress*3));setSequenceStage(index);gsap.set(sequenceProgress,{scaleX:self.progress})}}});
-  for(let i=1;i<sequenceFrames.length;i++){const at=i-1;heroSequence.to(sequenceFrames[i-1],{autoAlpha:0,scale:.68,rotation:8,duration:.42,ease:'power2.in'},at).fromTo(sequenceFrames[i],{autoAlpha:0,scale:1.22,rotation:-10},{autoAlpha:1,scale:1,rotation:0,duration:.58,ease:'power3.out'},at+.22)}
-  });
+  gsap.from('.nav',{y:-25,opacity:0,duration:1});
+  gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top 65%',toggleActions:'play none none none'},defaults:{ease:'power4.out'}})
+    .from('.hero h1 .line>span',{yPercent:115,duration:1,stagger:.13})
+    .from('.hero-astronaut',{y:40,opacity:0,duration:1.3},0);
   document.querySelectorAll('.reveal').forEach(el=>gsap.from(el,{y:45,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
   document.querySelectorAll('.image-reveal').forEach(w=>{gsap.to(w,{clipPath:'inset(0 0 0% 0)',duration:1.2,ease:'power4.inOut',scrollTrigger:{trigger:w,start:'top 85%',once:true}});});
   gsap.to('.ticker>div',{xPercent:-50,ease:'none',scrollTrigger:{trigger:'.ticker',start:'top bottom',end:'bottom top',scrub:1}});
