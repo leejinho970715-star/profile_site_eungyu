@@ -47,8 +47,23 @@ if(!reduced && motionAvailable){
   }
   gsap.from('.nav',{y:-25,opacity:0,duration:1});
   gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top 65%',toggleActions:'play none none none'},defaults:{ease:'power4.out'}})
-    .from('.hero h1 .line>span',{yPercent:115,duration:1,stagger:.13})
-    .from('.hero-astronaut',{y:40,opacity:0,duration:1.3},0);
+    .from('.hero h1 .line>span',{yPercent:115,duration:1,stagger:.13});
+  const astronaut=document.querySelector('.hero-astronaut');
+  const astronautImage=astronaut?.querySelector('img');
+  if(astronautImage){
+    // The wrapper arrives at its layout position; only the image floats afterward.
+    gsap.set(astronaut,{autoAlpha:0});
+    const enterAstronaut=()=>gsap.fromTo(astronaut,
+      {x:-Math.min(innerWidth*.45,560),autoAlpha:0},
+      {x:0,autoAlpha:1,duration:2,ease:'power2.out',onComplete:()=>{
+        gsap.to(astronautImage,{y:-14,duration:2.6,ease:'sine.inOut',repeat:-1,yoyo:true});
+      }});
+    if(astronautImage.complete)enterAstronaut();
+    else {
+      astronautImage.addEventListener('load',enterAstronaut,{once:true});
+      astronautImage.addEventListener('error',()=>gsap.set(astronaut,{autoAlpha:1}),{once:true});
+    }
+  }
   document.querySelectorAll('.reveal').forEach(el=>gsap.from(el,{y:45,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}}));
   document.querySelectorAll('.image-reveal').forEach(w=>{gsap.to(w,{clipPath:'inset(0 0 0% 0)',duration:1.2,ease:'power4.inOut',scrollTrigger:{trigger:w,start:'top 85%',once:true}});});
   gsap.to('.ticker>div',{xPercent:-50,ease:'none',scrollTrigger:{trigger:'.ticker',start:'top bottom',end:'bottom top',scrub:1}});
