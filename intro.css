@@ -85,3 +85,20 @@
 @media(max-height:600px) and (min-width:721px){.is-scroll-intro .intro-sticky{padding-top:80px;padding-bottom:16px;}.intro-step h3{font-size:28px;}.intro-step h2{margin:8px 0 12px;}.intro-step img{max-height:65svh;}.intro-step p{font-size:13px;}}
 @media(max-height:650px) and (max-width:720px){.intro-step h3{font-size:22px;}.intro-step p{font-size:12px;}.intro-step img{max-height:26svh;}.intro-step h2{margin:4px 0 8px;}.intro-step{gap:6px;}}
 @media(prefers-reduced-motion:reduce){.intro-progress{display:none;}.intro-step{padding:40px 0;}.intro-step img{height:35svh;}}
+
+/* Increase small lavender headings by 10px, without enlarging body copy or controls. */
+.eyebrow, .overline, .company-sites header > span {font-size:20px;}
+.project-copy > span, .archive > div > span {font-size:19px;}
+.work-group-head > span {font-size:21px;}
+.eyebrow, .overline, .company-sites header > span,
+.project-copy > span, .archive > div > span, .work-group-head > span {
+  line-height:1.5;letter-spacing:.1em;overflow-wrap:anywhere;
+}
+.intro-heading > span {font-size:23px;line-height:1.4;min-width:0;word-break:keep-all;}
+@media(max-width:720px){
+ .intro-heading {flex-wrap:wrap;gap:8px 12px;}
+ .intro-heading > span {font-size:20px;flex:1 1 200px;}
+ .intro-heading a {margin-left:auto;}
+ .eyebrow, .overline, .company-sites header > span,
+ .project-copy > span, .archive > div > span, .work-group-head > span {letter-spacing:.05em;}
+}

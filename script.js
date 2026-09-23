@@ -90,7 +90,7 @@ function openDocument(trigger,src,title){
   profileClose.focus();
   if(!reduced && motionAvailable)gsap.fromTo('.profile-modal-shell',{opacity:0,scale:.97},{opacity:1,scale:1,duration:.25});
 }
-document.querySelector('.portrait')?.addEventListener('click',event=>openDocument(event.currentTarget,'assets/profile-202609.webp','이은규 프로필 이력서'));
+document.querySelector('.portrait')?.addEventListener('click',event=>openDocument(event.currentTarget,'assets/profile-20260924.png','이은규 프로필 이력서'));
 document.querySelectorAll('[data-document]').forEach(link=>link.addEventListener('click',event=>{
   event.preventDefault();
   openDocument(link,link.dataset.document,link.dataset.title);
