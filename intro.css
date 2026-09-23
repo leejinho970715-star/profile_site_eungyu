@@ -26,6 +26,27 @@
 .project-resources a {display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 22px;font-size:15px;line-height:1.5;}
 .internship-sites {margin-top:64px;}
 .contact h2 {font-size:clamp(32px,6vw,80px);line-height:1.2;}
+/* Shared pill treatment for action links across the portfolio. */
+.project-resources a, .profile-links .inline-link,
+.contact .solid-btn, .contact .inline-link, .nav .outline-btn, .intro-heading a {
+  border:1px solid var(--line);border-radius:999px;
+  background:transparent;color:var(--text);text-decoration:none;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.profile-links .inline-link, .contact .solid-btn, .contact .inline-link {
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:52px;max-width:100%;padding:14px 22px;margin:0;
+  font-size:15px;line-height:1.5;letter-spacing:0;text-align:center;
+}
+.contact > div {display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:36px;}
+.project-resources a:hover, .profile-links .inline-link:hover,
+.contact .solid-btn:hover, .contact .inline-link:hover, .nav .outline-btn:hover, .intro-heading a:hover {
+  border-color:var(--purple2);background:#7e6ea922;
+}
+.project-resources a:focus-visible, .profile-links .inline-link:focus-visible,
+.contact .solid-btn:focus-visible, .contact .inline-link:focus-visible, .nav .outline-btn:focus-visible, .intro-heading a:focus-visible {
+  outline:2px solid var(--purple2);outline-offset:4px;
+}
 .cap-list article {grid-template-columns:2.2em minmax(0,1fr);font-size:clamp(22px,2.2vw,34px);gap:20px;align-items:start;}
 .cap-list article>span,.cap-list h3 {font-size:inherit;line-height:1.35;font-weight:500;}
 .cap-list p {font-size:16px;}
