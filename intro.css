@@ -95,23 +95,24 @@
  .stats b {margin-bottom:0;font-size:28px;}
 }
 
-/* Gray body text: +10px from the previous responsive sizes. */
-.body {font-size:clamp(25px,calc(1.35vw + 10px),29px);}
-.project-copy p {font-size:23px;}
-.cap-list p, .story-panel p, .work-group-head p {font-size:26px;}
-.tool-group header p, .company-sites header p, .company-sites a small {font-size:22px;}
-.internship-sites > header p {font-size:24px;}
-.stats span {font-size:31px;}
-.experience-notes p {font-size:33px;}
+/* Gray body text: reduced by 4px from the enlarged scale. */
+.body {font-size:clamp(21px,calc(1.35vw + 6px),25px);}
+.project-copy p {font-size:19px;}
+.cap-list p, .story-panel p, .work-group-head p {font-size:22px;}
+.tool-group header p, .company-sites header p, .company-sites a small {font-size:18px;}
+.internship-sites > header p {font-size:20px;}
+.stats span {font-size:27px;}
+.experience-notes p {font-size:29px;}
 .experience-notes p b {font-size:23px;}
-.intro-step p {font-size:clamp(24px,calc(1.3vw + 10px),29px);line-height:1.6;}
+.intro-step p {font-size:clamp(20px,calc(1.3vw + 6px),25px);line-height:1.6;}
+.archive a {font-size:23px;line-height:1.5;overflow-wrap:anywhere;}
 .body, .project-copy p, .cap-list p, .story-panel p, .work-group-head p,
 .tool-group header p, .company-sites header p, .company-sites a small {
   word-break:keep-all;overflow-wrap:anywhere;
 }
-@media(max-width:720px){.intro-step p {font-size:23px;line-height:1.45;}.intro-step p br {display:none;}}
-@media(max-height:600px) and (min-width:721px){.intro-step p {font-size:23px;line-height:1.4;}}
-@media(max-height:650px) and (max-width:720px){.intro-step p {font-size:22px;line-height:1.4;}}
+@media(max-width:720px){.intro-step p {font-size:19px;line-height:1.45;}.intro-step p br {display:none;}}
+@media(max-height:600px) and (min-width:721px){.intro-step p {font-size:19px;line-height:1.4;}}
+@media(max-height:650px) and (max-width:720px){.intro-step p {font-size:18px;line-height:1.4;}}
 
 /* Increase small lavender headings by 10px, without enlarging body copy or controls. */
 .eyebrow, .overline, .company-sites header > span {font-size:20px;}
