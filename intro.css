@@ -86,6 +86,15 @@
 @media(max-height:650px) and (max-width:720px){.intro-step h3{font-size:22px;}.intro-step p{font-size:12px;}.intro-step img{max-height:26svh;}.intro-step h2{margin:4px 0 8px;}.intro-step{gap:6px;}}
 @media(prefers-reduced-motion:reduce){.intro-progress{display:none;}.intro-step{padding:40px 0;}.intro-step img{height:35svh;}}
 
+.stats span {font-size:21px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;}
+.experience-notes {gap:24px;}
+.experience-notes p {font-size:23px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;}
+@media(max-width:720px){
+ .stats {grid-template-columns:minmax(0,1fr);gap:24px;}
+ .stats > div {display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;align-items:start;}
+ .stats b {margin-bottom:0;font-size:28px;}
+}
+
 /* Increase small lavender headings by 10px, without enlarging body copy or controls. */
 .eyebrow, .overline, .company-sites header > span {font-size:20px;}
 .project-copy > span, .archive > div > span {font-size:19px;}

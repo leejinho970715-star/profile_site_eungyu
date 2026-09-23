@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+assert(html.includes('<b>12</b><span>실무 브랜드<br>프로젝트</span>'));
 assert.equal((html.match(/class="intro-step(?: is-active)?"/g)||[]).length,4);
 assert(html.indexOf('id="main-visual"') < html.indexOf('class="process-intro"'));
 assert(html.indexOf('class="process-intro"') < html.indexOf('id="about"'));
