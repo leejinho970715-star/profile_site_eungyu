@@ -106,6 +106,9 @@
 .experience-notes p b {font-size:23px;}
 .intro-step p {font-size:clamp(20px,calc(1.3vw + 6px),25px);line-height:1.6;}
 .archive a {font-size:23px;line-height:1.5;overflow-wrap:anywhere;}
+.awards .award > span, .awards .award > b {font-size:19px;line-height:1.5;letter-spacing:.04em;}
+.award-hint {font-size:21px;line-height:1.5;letter-spacing:0;}
+@media(min-width:721px) and (max-width:1100px){.awards .award {grid-template-columns:80px minmax(0,1fr);}}
 .body, .project-copy p, .cap-list p, .story-panel p, .work-group-head p,
 .tool-group header p, .company-sites header p, .company-sites a small {
   word-break:keep-all;overflow-wrap:anywhere;
