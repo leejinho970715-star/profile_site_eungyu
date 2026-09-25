@@ -18,7 +18,7 @@ assert(!/faviog|favicon-generator|1OR2ymg7SXSJA9PBsSH4mOpVvsuBomlZ9/i.test(html)
 assert.equal((html.match(/class="project"/g) || []).length, 13);
 assert(html.includes('02 개인 프로젝트 <b>9</b>'));
 for (const [title, url, image] of [
-  ['EMOTION LABS', 'https://emotion-labs.vercel.app/', 'assets/emotion-labs.png'],
+['EMOTION LABS', 'https://emotion-labs.vercel.app/', 'assets/emotion-labs-v2.png'],
   ['UNKNOWN', 'https://unknown-eosin-seven.vercel.app/', 'assets/unknown.png'],
   ['CONNECT LABS', 'https://connect-labs-two.vercel.app/', 'assets/connect-labs.png']
 ]) {
