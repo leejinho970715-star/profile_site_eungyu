@@ -3,27 +3,6 @@ if(motionAvailable) gsap.registerPlugin(ScrollTrigger);
 let smoothScroll;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Native sticky scrolling keeps touch, keyboard, and reverse scrolling available.
-const intro=document.querySelector('.process-intro');
-const introSteps=[...document.querySelectorAll('.intro-step')];
-if(intro && !reduced){
-  intro.classList.add('is-scroll-intro');
-  let currentStage=-1, pending=false;
-  const updateIntro=()=>{
-    pending=false;
-    const distance=intro.offsetHeight-intro.querySelector('.intro-sticky').offsetHeight;
-    const progress=Math.max(0,Math.min(1,-intro.getBoundingClientRect().top/Math.max(1,distance)));
-    const stage=Math.min(3,Math.floor(progress*4));
-    if(stage!==currentStage){
-      introSteps.forEach((step,i)=>{step.classList.toggle('is-active',i===stage);step.setAttribute('aria-hidden',String(i!==stage));});
-      currentStage=stage;
-    }
-    intro.querySelector('.intro-progress i').style.transform=`scaleX(${(stage+1)/4})`;
-  };
-  addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(updateIntro)}},{passive:true});
-  addEventListener('resize',updateIntro);
-  updateIntro();
-}
 
 const canvas = document.querySelector('#stars');
 const ctx = canvas.getContext('2d');
@@ -55,7 +34,7 @@ if(!reduced && motionAvailable){
     gsap.set(astronaut,{autoAlpha:0});
     const enterAstronaut=()=>gsap.fromTo(astronaut,
       {x:-Math.min(innerWidth*.45,560),autoAlpha:0},
-      {x:0,autoAlpha:1,duration:2,ease:'power2.out',onComplete:()=>{
+      {x:0,autoAlpha:1,duration:2,ease:'power2.out',scrollTrigger:{trigger:astronaut,start:'top 90%',toggleActions:'play none none none'},onComplete:()=>{
         gsap.to(astronautImage,{y:-14,duration:2.6,ease:'sine.inOut',repeat:-1,yoyo:true});
       }});
     if(astronautImage.complete)enterAstronaut();
