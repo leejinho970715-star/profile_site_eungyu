@@ -33,7 +33,12 @@ for (const match of html.matchAll(/(?:src|href|data-document)="(assets\/[^"]+)"/
 for (const url of ['https://gpters-khaki.vercel.app/', 'https://n-seoul-main.vercel.app/intro.html', 'https://space-world-rosy.vercel.app/', 'https://synapse-labs-lmaw.vercel.app/', 'https://cloud-labs-brown.vercel.app/', 'https://n-seoul-tower.vercel.app/']) {
   assert(html.includes(`href="${url}"`), `Missing updated link: ${url}`);
 }
-for (const id of ['1Y1zDJps_9hbn9HsMFzslLdpoSL1ibTar', '1BS1de4a1T29yio-ib_vo8mzGgqly-SOj', '1F2LgAqJVbchIqUzNDiqAiSnE5XYNs1sI']) assert(html.includes(id));
+for (const id of ['1Y1zDJps_9hbn9HsMFzslLdpoSL1ibTar', '1BS1de4a1T29yio-ib_vo8mzGgqly-SOj', '1HDqLg0HnyHBdH3jc2grOX9untQFQ4SlC']) assert(!html.includes(id));
+for (const [label, file] of [['LKBROTHERS', 'lee-eungyu-lkbrothers.pdf'], ['I-ONE Softbank', 'lee-eungyu-ione-softbank.pdf'], ['KDT 개인 프로젝트 PDF', 'lee-eungyu-personal.pdf']]) {
+  assert(html.includes(`href="assets/pdfs/${file}" target="_blank"`), `Missing direct PDF: ${label}`);
+  assert.equal(fs.readFileSync(path.join(root, 'assets/pdfs', file)).subarray(0, 5).toString(), '%PDF-');
+}
+assert(html.includes('1F2LgAqJVbchIqUzNDiqAiSnE5XYNs1sI'));
 const titles = [...html.matchAll(/<div class="project-copy reveal"><span>[^<]+<\/span><h3>([^<]+)<\/h3>/g)].map(m => m[1]);
 assert.deepEqual(titles, ['LKBROTHERS','I-ONE Softbank','GPTers Renewal','N Seoul Tower','Space World','SYNAPSE LABS','CLOUD LABS','UNUSUAL AGO','UNKNOWN','CONNECT LABS','EMOTION LABS','ORBIT ART MUSEUM','Airbnb Marketing','N서울타워 팀프로젝트']);
 const directory = html.match(/<section class="internship-sites"[\s\S]*?<\/section>/)[0];
