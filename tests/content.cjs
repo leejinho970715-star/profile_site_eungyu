@@ -34,11 +34,13 @@ for (const url of ['https://gpters-khaki.vercel.app/', 'https://n-seoul-main.ver
   assert(html.includes(`href="${url}"`), `Missing updated link: ${url}`);
 }
 for (const id of ['1Y1zDJps_9hbn9HsMFzslLdpoSL1ibTar', '1BS1de4a1T29yio-ib_vo8mzGgqly-SOj', '1HDqLg0HnyHBdH3jc2grOX9untQFQ4SlC']) assert(!html.includes(id));
-for (const [label, file] of [['LKBROTHERS', 'lee-eungyu-lkbrothers.pdf'], ['I-ONE Softbank', 'lee-eungyu-ione-softbank.pdf'], ['KDT 개인 프로젝트 PDF', 'lee-eungyu-personal.pdf']]) {
+for (const [label, file] of [['LKBROTHERS', 'lee-eungyu-lkbrothers.pdf'], ['I-ONE Softbank', 'lee-eungyu-ione-softbank.pdf'], ['KDT 개인 프로젝트 PDF', 'lee-eungyu-personal.pdf'], ['Airbnb Marketing', 'lee-eungyu-airbnb-marketing.pdf'], ['N서울타워 결과보고서', 'lee-eungyu-n-seoul-tower-report.pdf']]) {
   assert(html.includes(`href="assets/pdfs/${file}" target="_blank"`), `Missing direct PDF: ${label}`);
   assert.equal(fs.readFileSync(path.join(root, 'assets/pdfs', file)).subarray(0, 5).toString(), '%PDF-');
 }
-assert(html.includes('1F2LgAqJVbchIqUzNDiqAiSnE5XYNs1sI'));
+assert(!html.includes('1F2LgAqJVbchIqUzNDiqAiSnE5XYNs1sI'));
+assert(!html.includes('1Lksx22SdOy79sv8_UVfRO7Ye4VmF2l0_'));
+assert.equal((html.match(/href="assets\/pdfs\/lee-eungyu-n-seoul-tower-report.pdf"/g) || []).length, 2);
 const titles = [...html.matchAll(/<div class="project-copy reveal"><span>[^<]+<\/span><h3>([^<]+)<\/h3>/g)].map(m => m[1]);
 assert.deepEqual(titles, ['LKBROTHERS','I-ONE Softbank','GPTers Renewal','N Seoul Tower','Space World','SYNAPSE LABS','CLOUD LABS','UNUSUAL AGO','UNKNOWN','CONNECT LABS','EMOTION LABS','ORBIT ART MUSEUM','Airbnb Marketing','N서울타워 팀프로젝트']);
 const directory = html.match(/<section class="internship-sites"[\s\S]*?<\/section>/)[0];
@@ -46,7 +48,7 @@ const archive = html.match(/<div class="archive reveal">[^\n]+/)[0];
 assert(archive.includes('<span>KDT 프로젝트</span>'));
 assert(archive.includes('KDT 개인 프로젝트 PDF'));
 assert(archive.includes('N서울타워 팀프로젝트 결과보고서 PDF'));
-assert(archive.includes('https://drive.google.com/file/d/1F2LgAqJVbchIqUzNDiqAiSnE5XYNs1sI/view?usp=sharing'));
+assert(archive.includes('assets/pdfs/lee-eungyu-n-seoul-tower-report.pdf'));
 assert.equal((archive.match(/<a /g)||[]).length, 2);
 const directoryLinks = [...directory.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*><span><strong>([^<]+)<\/strong>/g)].map(m => [m[2],m[1]]);
 assert.equal((directory.match(/data-og-image="https:\/\//g)||[]).length, 7);
