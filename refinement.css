@@ -39,5 +39,5 @@
 .contact-direct button{font-family:inherit;background:transparent;color:inherit;cursor:pointer}
 #copy-status{font-size:16px;color:var(--purple2)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--purple2);outline-offset:5px}
-@media(max-width:1000px){.featured-grid{grid-template-columns:1fr}.case-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.case-card>img{align-self:center}.compact-process .intro-slides{grid-template-columns:1fr}}
+@media(max-width:1000px){.featured-grid{grid-template-columns:1fr}.case-card{display:block}.compact-process .intro-slides{grid-template-columns:1fr}}
 @media(max-width:600px){.case-card{display:block}.case-content{padding:22px}.hero-actions{grid-column:1/-1}.hero-actions .inline-link{font-size:15px!important;padding:12px 16px!important}.compact-process .intro-step{grid-template-columns:1fr;padding:22px}.compact-process .intro-step img{width:100px;height:110px}.compact-process .intro-step h3{font-size:23px}.contact-direct .inline-link{font-size:16px!important}.work-filters button{font-size:16px;padding:12px 18px}}
