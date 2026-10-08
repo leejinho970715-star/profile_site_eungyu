@@ -10,6 +10,16 @@
 .chat-bubble{padding:14px;border-radius:16px;background:#242030;font-size:15px;line-height:1.7;margin:0 0 12px;overflow-wrap:anywhere}.chat-bubble p{margin:0}.chat-question{background:#46375f;margin-left:35px}.chat-bubble a{display:inline-flex;border:1px solid var(--purple2);border-radius:999px;padding:8px 14px;min-height:44px;align-items:center;margin-top:12px;font-size:14px}
 .chat-options{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--line);max-height:210px;overflow:auto}.chat-options button{background:transparent;border:1px solid var(--line);border-radius:999px;padding:10px 12px;min-height:44px;font:inherit;font-size:13px;color:var(--text);cursor:pointer}.chat-options button:hover{background:#46375f;border-color:var(--purple2)}.chat-disclaimer{font-size:11px;color:var(--muted);margin:0;padding:0 16px 12px}
 @media(max-width:520px){.chat-launcher{right:16px;bottom:max(16px,env(safe-area-inset-bottom));padding:6px}.chat-launcher img{width:48px;height:48px}.chat-launcher span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.portfolio-chat{right:16px;bottom:88px;height:min(600px,calc(100dvh - 106px))}.portfolio-chat header{padding:12px;gap:8px}.portfolio-chat h2{font-size:15px}.portfolio-chat header img{width:40px;height:40px}.chat-options{gap:6px;padding:10px 12px}.chat-options button{font-size:12px;padding:8px 10px}}
+#scroll-stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;}
+@media(prefers-reduced-motion:reduce){#scroll-stars{display:none}}
+/* Futuristic accents on short Latin labels; Korean text uses Pretendard. */
+@font-face{font-family:Orbitron;font-style:normal;font-weight:500;font-display:swap;src:url('assets/fonts/orbitron-500.ttf') format('truetype')}
+@font-face{font-family:Orbitron;font-style:normal;font-weight:600;font-display:swap;src:url('assets/fonts/orbitron-600.ttf') format('truetype')}
+.nav .logo span,.nav nav a,.nav .outline-btn,.section-head>span,.eyebrow,.overline,.intro-number{font-family:Orbitron,Pretendard,sans-serif!important;font-weight:500;letter-spacing:.08em}
+.nav .logo span{font-weight:600;letter-spacing:.04em}
+.section-head>span{line-height:1.6}
+.intro-number{font-size:15px}
+@media(max-width:950px){.nav nav{display:none}}
 /* Header sizing: larger branding and controls without crowding small screens. */
 .nav{padding:18px var(--pad);gap:24px;font-size:14px;letter-spacing:.08em}
 .nav .logo{gap:12px;font-size:17px;white-space:nowrap;min-height:48px;flex-shrink:0}

@@ -27,6 +27,9 @@ document.querySelector('#copy-email')?.addEventListener('click', async () => {
 });
 if(motionAvailable) gsap.registerPlugin(ScrollTrigger);
 let smoothScroll;
+addEventListener('pageshow', () => {
+  smoothScroll?.scrollTo(0, {immediate:true, force:true});
+});
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Native sticky scrolling keeps touch, keyboard, and reverse scrolling available.
@@ -63,6 +66,66 @@ function makeStars(){
 }
 function drawStars(t=0){ctx.clearRect(0,0,innerWidth,innerHeight);stars.forEach(s=>{const a=s.a*(.65+.35*Math.sin(t*.001+s.x));ctx.beginPath();ctx.fillStyle='rgba(210,202,235,'+a+')';ctx.arc(s.x,(s.y+t*s.s)%innerHeight,s.r,0,Math.PI*2);ctx.fill()});if(!reduced)requestAnimationFrame(drawStars)}
 makeStars(); addEventListener('resize',makeStars); if(!reduced) requestAnimationFrame(drawStars); else drawStars(0);
+
+// Small silver sparkles rotate and fall in response to page scrolling.
+(() => {
+  const layer=document.querySelector('#scroll-stars');
+  const paint=layer?.getContext('2d');
+  const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+  if(!paint)return;
+  let particles=[],frame=0,lastTime=0,lastEmit=0,lastY=scrollY;
+  function resize(){
+    const dpr=Math.min(devicePixelRatio,2);
+    layer.width=innerWidth*dpr;layer.height=innerHeight*dpr;
+    paint.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function stop(){
+    cancelAnimationFrame(frame);frame=0;lastTime=0;particles=[];
+    paint.clearRect(0,0,innerWidth,innerHeight);
+  }
+  function draw(time){
+    const dt=lastTime?Math.min((time-lastTime)/1000,.05):0;
+    lastTime=time;
+    paint.clearRect(0,0,innerWidth,innerHeight);
+    particles=particles.filter(star=>star.age<star.life && star.y<innerHeight+20);
+    for(const star of particles){
+      star.age+=dt;star.y+=star.speed*dt;star.x+=star.drift*dt;star.angle+=star.spin*dt;
+      const fade=Math.min(1,star.age/.18)*Math.max(0,1-star.age/star.life);
+      paint.save();paint.translate(star.x,star.y);paint.rotate(star.angle);
+      paint.globalAlpha=fade*.75;paint.fillStyle='#e3e8ee';
+      paint.shadowColor='#c8d1dd';paint.shadowBlur=6;
+      paint.beginPath();
+      for(let point=0;point<8;point++){
+        const angle=point*Math.PI/4-Math.PI/2;
+        const radius=point%2?star.size*.22:star.size;
+        if(point===0)paint.moveTo(Math.cos(angle)*radius,Math.sin(angle)*radius);
+        else paint.lineTo(Math.cos(angle)*radius,Math.sin(angle)*radius);
+      }
+      paint.closePath();paint.fill();paint.restore();
+    }
+    if(particles.length)frame=requestAnimationFrame(draw);
+    else {frame=0;lastTime=0;}
+  }
+  addEventListener('scroll',()=>{
+    const distance=Math.abs(scrollY-lastY);lastY=scrollY;
+    const now=performance.now();
+    if(motionPreference.matches || document.hidden || distance<2 || now-lastEmit<75)return;
+    lastEmit=now;
+    const count=innerWidth<600?2:3;
+    for(let i=0;i<count && particles.length<36;i++)particles.push({
+      x:Math.random()*innerWidth,y:Math.random()*innerHeight*.65,
+      size:2.5+Math.random()*3,age:0,life:1.6+Math.random()*1.1,
+      speed:55+Math.random()*70,drift:-16+Math.random()*32,
+      angle:Math.random()*Math.PI*2,spin:(Math.random()>.5?1:-1)*(1.4+Math.random()*2)
+    });
+    if(!frame)frame=requestAnimationFrame(draw);
+  },{passive:true});
+  addEventListener('resize',resize);
+  addEventListener('pageshow',()=>{lastY=scrollY;stop();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+  motionPreference.addEventListener('change',()=>{if(motionPreference.matches)stop();});
+  resize();
+})();
 
 if(!reduced && motionAvailable){
   const lenis=typeof Lenis !== 'undefined' ? new Lenis({duration:1.15,smoothWheel:true,wheelMultiplier:.9}) : null;
