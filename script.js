@@ -1,4 +1,7 @@
 const motionAvailable = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+document.querySelectorAll('.design-notes').forEach(detail => detail.addEventListener('toggle', () => {
+  if (motionAvailable) ScrollTrigger.refresh();
+}));
 const filterButtons = [...document.querySelectorAll('[data-filter]')];
 const workCategories = [...document.querySelectorAll('[data-work-category]')];
 function filterWork(category) {
