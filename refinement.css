@@ -14,6 +14,8 @@
 .evidence-note{font-size:15px;margin-top:24px;max-width:900px}
 .hero-actions{grid-column:1;display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:2;align-self:start}
 .hero-actions .inline-link{font-size:17px!important}
+@media(min-width:721px){#main-visual .hero-actions{grid-row:3}#main-visual .hero-astronaut{grid-row:1/4}#main-visual .hero-foot{grid-row:4}#main-visual .hero-astronaut img{max-height:52svh}}
+@media(max-width:720px){#main-visual .hero-actions{order:2}#main-visual .hero-astronaut{order:3}#main-visual .hero-foot{order:4}}
 .hero-actions .inline-link,.case-actions .inline-link{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line,#34313f);border-radius:999px;padding:14px 22px;min-height:52px;text-decoration:none;line-height:1.5;color:var(--text)}
 .hero-actions .inline-link:hover,.case-actions .inline-link:hover{background:#7e6ea922;border-color:var(--purple2)}
 @media(max-width:720px){.hero-actions{order:4}.compact-process .intro-step{grid-template-rows:auto;text-align:left}.compact-process .intro-heading{font-size:16px}}
