@@ -5,9 +5,14 @@ const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 assert(html.includes('<b>12</b><span>실무 브랜드<br>프로젝트</span>'));
 assert.equal((html.match(/class="intro-step(?: is-active)?"/g)||[]).length,4);
-assert(html.indexOf('id="main-visual"') < html.indexOf('class="process-intro"'));
-assert(html.indexOf('class="process-intro"') < html.indexOf('id="about"'));
-assert(html.includes('href="#about">프로필 바로 보기 ↓'));
+assert(html.indexOf('id="main-visual"') < html.indexOf('id="featured"'));
+assert(html.indexOf('id="featured"') < html.indexOf('id="about"'));
+assert(html.indexOf('id="work"') < html.indexOf('id="process"'));
+assert.equal((html.match(/class="case-card"/g)||[]).length,3);
+assert.equal((html.match(/data-work-category="/g)||[]).length,3);
+assert(html.includes('mailto:leejinho970715@gmail.com'));
+assert(!html.includes('https://leejinho970715-star.github.io/-/'));
+assert(html.includes('href="#featured">대표 프로젝트 다시 보기 ↑'));
 assert(!html.includes('class="hero-sequence"'));
 assert(html.includes('assets/uxui-astronaut-20260924.png'));
 assert(html.includes('<h3>디자인 Tool</h3>'));
@@ -42,7 +47,7 @@ for (const [label, file] of [['LKBROTHERS', 'lee-eungyu-lkbrothers.pdf'], ['I-ON
 }
 assert(!html.includes('1F2LgAqJVbchIqUzNDiqAiSnE5XYNs1sI'));
 assert(!html.includes('1Lksx22SdOy79sv8_UVfRO7Ye4VmF2l0_'));
-assert.equal((html.match(/href="assets\/pdfs\/lee-eungyu-n-seoul-tower-report.pdf"/g) || []).length, 2);
+assert.equal((html.match(/href="assets\/pdfs\/lee-eungyu-n-seoul-tower-report.pdf"/g) || []).length, 3);
 const titles = [...html.matchAll(/<div class="project-copy reveal"><span>[^<]+<\/span><h3>([^<]+)<\/h3>/g)].map(m => m[1]);
 assert.deepEqual(titles, ['LKBROTHERS','I-ONE Softbank','GPTers Renewal','N Seoul Tower','Space World','SYNAPSE LABS','CLOUD LABS','UNUSUAL AGO','UNKNOWN','CONNECT LABS','EMOTION LABS','ORBIT ART MUSEUM','NOVA','HAXLAB','Airbnb Marketing','N서울타워 팀프로젝트']);
 const directory = html.match(/<section class="internship-sites"[\s\S]*?<\/section>/)[0];

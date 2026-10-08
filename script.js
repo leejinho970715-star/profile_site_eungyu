@@ -1,4 +1,26 @@
 const motionAvailable = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+const filterButtons = [...document.querySelectorAll('[data-filter]')];
+const workCategories = [...document.querySelectorAll('[data-work-category]')];
+function filterWork(category) {
+  filterButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
+  workCategories.forEach(group => { group.hidden = category !== 'all' && group.dataset.workCategory !== category; });
+  const count = workCategories.filter(group => !group.hidden).reduce((sum, group) => sum + group.querySelectorAll('.project').length, 0);
+  const label = {all:'전체',internship:'실무',personal:'개인',team:'팀'}[category];
+  document.querySelector('#filter-status').textContent = label + ' 프로젝트 ' + count + '개';
+  requestAnimationFrame(() => { if (motionAvailable) ScrollTrigger.refresh(); });
+}
+filterButtons.forEach(button => button.addEventListener('click', () => filterWork(button.dataset.filter)));
+function revealHashCategory() {
+  const target = ['internship-work','personal-work','team-work'].find(id => location.hash === '#' + id);
+  if (target) filterWork(target.split('-')[0]);
+}
+addEventListener('hashchange', revealHashCategory);
+revealHashCategory();
+document.querySelector('#copy-email')?.addEventListener('click', async () => {
+  const status = document.querySelector('#copy-status');
+  try { await navigator.clipboard.writeText('leejinho970715@gmail.com'); status.textContent = '이메일 주소를 복사했습니다.'; }
+  catch { status.textContent = '복사하지 못했습니다. 표시된 이메일 주소를 직접 복사해주세요.'; }
+});
 if(motionAvailable) gsap.registerPlugin(ScrollTrigger);
 let smoothScroll;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -6,7 +28,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Native sticky scrolling keeps touch, keyboard, and reverse scrolling available.
 const intro=document.querySelector('.process-intro');
 const introSteps=[...document.querySelectorAll('.intro-step')];
-if(intro && !reduced){
+if(intro && !reduced && !intro.classList.contains('compact-process')){
   intro.classList.add('is-scroll-intro');
   let currentStage=-1, pending=false;
   const updateIntro=()=>{
