@@ -11,7 +11,8 @@ assert(html.includes('실무 8개는 2개 기업 포트폴리오로 묶어 소�
 assert.equal((html.match(/class="intro-step(?: is-active)?"/g)||[]).length,4);
 assert(html.indexOf('id="main-visual"') < html.indexOf('id="featured"'));
 assert(html.indexOf('id="featured"') < html.indexOf('id="about"'));
-assert(html.indexOf('id="work"') < html.indexOf('id="process"'));
+assert(html.indexOf('id="main-visual"') < html.indexOf('id="process"'));
+assert(html.indexOf('id="process"') < html.indexOf('id="featured"'));
 assert.equal((html.match(/class="case-card"/g)||[]).length,3);
 assert.equal((html.match(/class="design-notes"/g)||[]).length,19);
 assert.equal((html.match(/검증 결과 · 미확인/g)||[]).length,19);
@@ -19,7 +20,7 @@ assert.equal((html.match(/실제 조사·선택 이력이나 검증 성과를 �
 assert.equal((html.match(/data-work-category="/g)||[]).length,3);
 assert(html.includes('mailto:leejinho970715@gmail.com'));
 assert(!html.includes('https://leejinho970715-star.github.io/-/'));
-assert(html.includes('href="#featured">대표 프로젝트 다시 보기 ↑'));
+assert(html.includes('href="#featured">대표 프로젝트로 건너뛰기 ↓'));
 assert(!html.includes('class="hero-sequence"'));
 assert(html.includes('assets/uxui-astronaut-20260924.png'));
 assert(html.includes('<h3>디자인 Tool</h3>'));
@@ -65,7 +66,8 @@ assert(archive.includes('N서울타워 팀프로젝트 결과보고서 PDF'));
 assert(archive.includes('assets/pdfs/lee-eungyu-n-seoul-tower-report.pdf'));
 assert.equal((archive.match(/<a /g)||[]).length, 2);
 const directoryLinks = [...directory.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*><span><strong>([^<]+)<\/strong>/g)].map(m => [m[2],m[1]]);
-assert.equal((directory.match(/data-og-image="https:\/\//g)||[]).length, 7);
+assert.equal((directory.match(/data-og-image="assets\/site-previews\//g)||[]).length, 7);
+for(const match of directory.matchAll(/data-og-image="([^"]+)"/g)) assert(fs.existsSync(path.join(root,match[1])));
 assert.deepEqual(directoryLinks, [
   ['SPLA LABS', 'https://spla-labs.vercel.app/'],
   ['TODL', 'https://splalabs.xyz/todl'],

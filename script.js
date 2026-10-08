@@ -193,7 +193,8 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')hideAwardPre
 const sitePreview=document.querySelector('.site-preview');
 const sitePreviewImage=sitePreview.querySelector('img');
 let activeSite=null;
-function hideSitePreview(){activeSite=null;sitePreview.classList.remove('is-visible');}
+let sitePointer=null;
+function hideSitePreview(){activeSite=null;sitePointer=null;sitePreview.classList.remove('is-visible');}
 function positionSitePreview(x,y){
   const {width,height}=sitePreview.getBoundingClientRect();
   const left=x+24+width<=innerWidth-16 ? x+24 : x-width-24;
@@ -206,22 +207,32 @@ sitePreviewImage.addEventListener('error',()=>{
   sitePreview.classList.remove('is-visible');
 });
 document.querySelectorAll('.company-sites a[data-og-image]').forEach(link=>{
+  const preload=new Image();
+  preload.src=link.dataset.ogImage;
   function show(x,y){
     if(!hoverPointer.matches)return;
+    sitePointer={x,y};
+    const changed=activeSite!==link;
     activeSite=link;
-    sitePreview.classList.remove('is-visible');
+    if(changed)sitePreview.classList.remove('is-visible');
     sitePreview.querySelector('span').textContent=link.querySelector('strong').textContent+' · '+link.dataset.previewKind;
-    sitePreviewImage.src=link.dataset.ogImage;
+    if(sitePreviewImage.getAttribute('src')!==link.dataset.ogImage)sitePreviewImage.src=link.dataset.ogImage;
     positionSitePreview(x,y);
     if(sitePreviewImage.complete && sitePreviewImage.naturalWidth)sitePreview.classList.add('is-visible');
   }
   link.addEventListener('pointerenter',event=>show(event.clientX,event.clientY));
-  link.addEventListener('pointermove',event=>{if(activeSite===link)positionSitePreview(event.clientX,event.clientY)});
+  link.addEventListener('pointermove',event=>show(event.clientX,event.clientY));
   link.addEventListener('pointerleave',hideSitePreview);
   link.addEventListener('focus',()=>{const rect=link.getBoundingClientRect();show(rect.right,rect.top+rect.height/2)});
   link.addEventListener('blur',hideSitePreview);
   link.addEventListener('click',hideSitePreview);
 });
-addEventListener('scroll',hideSitePreview,{passive:true});
+addEventListener('scroll',()=>{
+  if(!activeSite || !sitePointer)return;
+  const rect=activeSite.getBoundingClientRect();
+  const {x,y}=sitePointer;
+  if(x<rect.left || x>rect.right || y<rect.top || y>rect.bottom)hideSitePreview();
+  else positionSitePreview(x,y);
+},{passive:true});
 addEventListener('resize',hideSitePreview);
 document.addEventListener('keydown',event=>{if(event.key==='Escape')hideSitePreview()});

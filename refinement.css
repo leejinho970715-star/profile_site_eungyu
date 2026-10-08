@@ -1,3 +1,15 @@
+.chat-launcher{position:fixed;right:24px;bottom:24px;z-index:45;display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;border:1px solid var(--purple2);border-radius:999px;background:#191522;color:var(--text);font:inherit;font-size:15px;cursor:pointer;box-shadow:0 8px 30px #0006}
+.chat-launcher img{width:56px;height:56px;object-fit:contain}
+.portfolio-chat[hidden]{display:none}
+.portfolio-chat{position:fixed;right:24px;bottom:110px;z-index:46;width:min(410px,calc(100vw - 32px));height:min(610px,calc(100dvh - 130px));display:flex;flex-direction:column;background:#14111e;border:1px solid var(--purple2);border-radius:24px;box-shadow:0 20px 70px #0009;overflow:hidden;color:var(--text)}
+.portfolio-chat header{display:flex;gap:10px;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
+.portfolio-chat header img{width:52px;height:52px;object-fit:contain;flex-shrink:0}.portfolio-chat header>div{min-width:0}
+.portfolio-chat h2{font-size:17px;margin:0 0 6px}.portfolio-chat header p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}
+.chat-close{margin-left:auto;align-self:flex-start;min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;font-size:26px;cursor:pointer}
+.chat-messages{flex:1;min-height:80px;overflow-y:auto;padding:16px;overscroll-behavior:contain}
+.chat-bubble{padding:14px;border-radius:16px;background:#242030;font-size:15px;line-height:1.7;margin:0 0 12px;overflow-wrap:anywhere}.chat-bubble p{margin:0}.chat-question{background:#46375f;margin-left:35px}.chat-bubble a{display:inline-flex;border:1px solid var(--purple2);border-radius:999px;padding:8px 14px;min-height:44px;align-items:center;margin-top:12px;font-size:14px}
+.chat-options{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--line);max-height:210px;overflow:auto}.chat-options button{background:transparent;border:1px solid var(--line);border-radius:999px;padding:10px 12px;min-height:44px;font:inherit;font-size:13px;color:var(--text);cursor:pointer}.chat-options button:hover{background:#46375f;border-color:var(--purple2)}.chat-disclaimer{font-size:11px;color:var(--muted);margin:0;padding:0 16px 12px}
+@media(max-width:520px){.chat-launcher{right:16px;bottom:max(16px,env(safe-area-inset-bottom));padding:6px}.chat-launcher img{width:48px;height:48px}.chat-launcher span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.portfolio-chat{right:16px;bottom:88px;height:min(600px,calc(100dvh - 106px))}.portfolio-chat header{padding:12px;gap:8px}.portfolio-chat h2{font-size:15px}.portfolio-chat header img{width:40px;height:40px}.chat-options{gap:6px;padding:10px 12px}.chat-options button{font-size:12px;padding:8px 10px}}
 /* Header sizing: larger branding and controls without crowding small screens. */
 .nav{padding:18px var(--pad);gap:24px;font-size:14px;letter-spacing:.08em}
 .nav .logo{gap:12px;font-size:17px;white-space:nowrap;min-height:48px;flex-shrink:0}
@@ -7,6 +19,11 @@
 .nav .outline-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;font-size:14px;line-height:1.4;white-space:nowrap;flex-shrink:0}
 @media(max-width:850px){.nav{padding:14px var(--pad);gap:16px}.nav .logo{font-size:16px}.nav .logo img{width:38px;height:38px}}
 @media(max-width:520px){.nav{padding:12px 18px;gap:12px}.nav .logo{font-size:15px;gap:8px;min-height:44px}.nav .logo img{width:36px;height:36px}.nav .outline-btn{min-height:44px;padding:10px 14px;font-size:13px}}
+.process-intro .intro-step img{max-width:520px;justify-self:center;aspect-ratio:1;}
+.process-intro .intro-heading a{font-size:14px;}
+.site-preview{transition:opacity .12s,visibility .12s,transform .12s;}
+@media(max-width:720px){.is-scroll-intro .intro-heading>span{font-size:16px;flex:1 1 150px}.is-scroll-intro .intro-heading a{font-size:12px;padding:10px}.is-scroll-intro .intro-step{grid-template-rows:minmax(80px,1fr) auto;gap:10px}.is-scroll-intro .intro-step img{max-height:30svh}.is-scroll-intro .intro-step p{font-size:16px;line-height:1.5}.is-scroll-intro .intro-step h3{font-size:clamp(22px,5.5vw,32px)}}
+@media(max-height:600px) and (max-width:720px){.is-scroll-intro .intro-step{grid-template-columns:minmax(70px,.6fr) minmax(0,1fr);grid-template-rows:1fr;text-align:left}.is-scroll-intro .intro-step h3{font-size:20px}.is-scroll-intro .intro-step p{font-size:14px}.is-scroll-intro .intro-step h2{font-size:14px}.is-scroll-intro .intro-heading>span{font-size:14px}}
 .featured-lead,.evidence-note,.contact-note{color:var(--muted);line-height:1.7}
 .design-notes{margin:24px 0;border:1px solid var(--line,#34313f);border-radius:18px;padding:0 20px;min-width:0}
 .case-card>.design-notes{margin:0 24px 24px}
