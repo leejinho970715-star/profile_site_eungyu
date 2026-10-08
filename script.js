@@ -7,9 +7,10 @@ const workCategories = [...document.querySelectorAll('[data-work-category]')];
 function filterWork(category) {
   filterButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
   workCategories.forEach(group => { group.hidden = category !== 'all' && group.dataset.workCategory !== category; });
-  const count = workCategories.filter(group => !group.hidden).reduce((sum, group) => sum + group.querySelectorAll('.project').length, 0);
+  const count = workCategories.filter(group => !group.hidden).reduce((sum, group) => sum + (group.dataset.workCategory === 'internship' ? 8 : group.querySelectorAll('.project').length), 0);
   const label = {all:'전체',internship:'실무',personal:'개인',team:'팀'}[category];
-  document.querySelector('#filter-status').textContent = label + ' 프로젝트 ' + count + '개';
+  const groupingNote = category === 'all' || category === 'internship' ? ' · 실무 8개는 2개 기업 포트폴리오로 묶어 소개합니다.' : '';
+  document.querySelector('#filter-status').textContent = label + ' 프로젝트 ' + count + '개' + groupingNote;
   requestAnimationFrame(() => { if (motionAvailable) ScrollTrigger.refresh(); });
 }
 filterButtons.forEach(button => button.addEventListener('click', () => filterWork(button.dataset.filter)));
