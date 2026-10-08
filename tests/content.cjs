@@ -15,12 +15,14 @@ for(const title of ['서비스 · 프로덕트 기획','프로덕트 UX/UI 디�
 const introCss=fs.readFileSync(path.join(root,'intro.css'),'utf8');
 for(const match of introCss.matchAll(/url\("(assets\/[^\"]+)"\)/g)) assert(fs.existsSync(path.join(root,match[1])),`Missing CSS asset: ${match[1]}`);
 assert(!/faviog|favicon-generator|1OR2ymg7SXSJA9PBsSH4mOpVvsuBomlZ9/i.test(html));
-assert.equal((html.match(/class="project"/g) || []).length, 14);
-assert(html.includes('02 개인 프로젝트 <b>10</b>'));
+assert.equal((html.match(/class="project"/g) || []).length, 16);
+assert(html.includes('02 개인 프로젝트 <b>12</b>'));
 for (const [title, url, image] of [
 ['EMOTION LABS', 'https://emotion-labs.vercel.app/', 'assets/emotion-labs-v2.png'],
   ['UNKNOWN', 'https://unknown-eosin-seven.vercel.app/', 'assets/unknown-20260930.png'],
   ['ORBIT ART MUSEUM', 'https://orbit-art-museum.vercel.app/', 'assets/orbit-art-museum.png'],
+  ['NOVA', 'https://virtual-trading-platform-rho.vercel.app/nova/', 'assets/nova.png'],
+  ['HAXLAB', 'https://haxlab-ten.vercel.app/#/home', 'assets/haxlab.png'],
   ['CONNECT LABS', 'https://connect-labs-two.vercel.app/', 'assets/connect-labs.png']
 ]) {
   const card = [...html.matchAll(/<article class="project">[\s\S]*?<\/article>/g)].map(m=>m[0]).find(c=>c.includes(`<h3>${title}</h3>`));
@@ -42,7 +44,7 @@ assert(!html.includes('1F2LgAqJVbchIqUzNDiqAiSnE5XYNs1sI'));
 assert(!html.includes('1Lksx22SdOy79sv8_UVfRO7Ye4VmF2l0_'));
 assert.equal((html.match(/href="assets\/pdfs\/lee-eungyu-n-seoul-tower-report.pdf"/g) || []).length, 2);
 const titles = [...html.matchAll(/<div class="project-copy reveal"><span>[^<]+<\/span><h3>([^<]+)<\/h3>/g)].map(m => m[1]);
-assert.deepEqual(titles, ['LKBROTHERS','I-ONE Softbank','GPTers Renewal','N Seoul Tower','Space World','SYNAPSE LABS','CLOUD LABS','UNUSUAL AGO','UNKNOWN','CONNECT LABS','EMOTION LABS','ORBIT ART MUSEUM','Airbnb Marketing','N서울타워 팀프로젝트']);
+assert.deepEqual(titles, ['LKBROTHERS','I-ONE Softbank','GPTers Renewal','N Seoul Tower','Space World','SYNAPSE LABS','CLOUD LABS','UNUSUAL AGO','UNKNOWN','CONNECT LABS','EMOTION LABS','ORBIT ART MUSEUM','NOVA','HAXLAB','Airbnb Marketing','N서울타워 팀프로젝트']);
 const directory = html.match(/<section class="internship-sites"[\s\S]*?<\/section>/)[0];
 const archive = html.match(/<div class="archive reveal">[^\n]+/)[0];
 assert(archive.includes('<span>KDT 프로젝트</span>'));
@@ -63,4 +65,4 @@ assert.deepEqual(directoryLinks, [
 ]);
 assert(html.indexOf('class="internship-sites"') > html.indexOf('id="internship-work"'));
 assert(html.indexOf('class="internship-sites"') < html.indexOf('id="personal-work"'));
-console.log('PASS: 14 projects, 7 company directory links, source order, assets, no FAVIOG references.');
+console.log('PASS: 16 projects, 7 company directory links, source order, assets, no FAVIOG references.');
