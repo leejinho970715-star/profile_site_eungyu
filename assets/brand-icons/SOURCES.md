@@ -19,3 +19,11 @@ Downloaded 2026-09-24 via Google's favicon service (`https://www.google.com/s2/f
 15. Slack — slack.com
 
 Trademarks belong to their respective owners. Icons identify tools used by the portfolio owner; no affiliation is implied.
+
+## Added 2026-10-14
+
+- Naver Blog: official favicon from https://ssl.pstatic.net/static/blog/icon/favicon.ico. Instagram, X, LinkedIn, Buffer: original service favicons via Google's favicon service, domains instagram.com, x.com, linkedin.com, buffer.com.
+- Higgsfield: official white logo asset, https://static.higgsfield.ai/public/home/higgsfield-projects/higgs-icon.svg.
+- Codex: locally authored terminal-shaped `>-` symbol requested by the portfolio owner; not presented as an official OpenAI brand asset. Used consistently in both tool groups.
+
+The new marketing group reuses the existing tool-group, tool-item and 44px tool-icon patterns. It spans both columns on desktop and wraps its non-interactive labeled badges on smaller screens. No theme recoloring is applied to service logos.
