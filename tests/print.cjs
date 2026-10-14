@@ -16,7 +16,7 @@ assert(script.includes('document.fonts.ready'));
 assert(script.includes('img.decode()'));
 assert(css.includes('size:A4 portrait'));
 assert(css.includes('.print-toolbar,#print-status,noscript{display:none!important}'));
-assert(html.includes('<h3>콘텐츠 업로드 및 관리 자동화</h3>'));
+assert(html.includes('<h3>온라인 마케팅 채널 자동화</h3>'));
 assert.equal((html.match(/class="tool-group(?: tool-group-marketing)? reveal"/g) || []).length, 5);
 const marketing = html.match(/<article class="tool-group tool-group-marketing reveal">[\s\S]*?<\/article>/)[0];
 for (const label of ['네이버 블로그', '인스타그램', 'X', '링크드인', 'Buffer', 'Codex']) assert(marketing.includes(`<span>${label}</span>`));
