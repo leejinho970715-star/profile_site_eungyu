@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "timeZone": "Asia/Seoul",
+  "portfolioUpdatedAt": "2026-10-14",
+  "files": {
+    "assets/pdfs/lee-eungyu-airbnb-marketing.pdf": "7d02e7c3ca7769bd48baddf54058d993405a710eb1d53011962add52f1572e1f",
+    "assets/pdfs/lee-eungyu-ione-softbank.pdf": "16d0efe3b56d68912f4c1f210d939d06e9770b7f83bde3b3b44a93424f1269bb",
+    "assets/pdfs/lee-eungyu-lkbrothers.pdf": "45572b6dce915d9398966e580c657229734a73e2a9e1d1b3624ef5f8bcd8f646",
+    "assets/pdfs/lee-eungyu-n-seoul-tower-report.pdf": "d5d72f97046cb20088873ec22ab8a2359cb6be3c05de65bd54b157333d256e1b",
+    "assets/pdfs/lee-eungyu-personal.pdf": "e8aaad5cc0bbd1a87f29c81fb75646d852a5a3508b95dc29d9a544bb7793aeb9"
+  },
+  "snapshot": {
+    "file": "assets/pdfs/lee-eungyu-profile-site.pdf",
+    "generatedAt": "2026-10-14",
+    "sha256": "f4a391330c2ea7ef7745d2c28b69142c979d59c57980412e0d85c2b8946c0c6c"
+  }
+}

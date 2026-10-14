@@ -4,7 +4,8 @@
   const button = document.querySelector('#print-document');
   const output = document.querySelector('#print-pages');
   const site = new URL('index.html', location.href);
-  const updated = '2026.10.14';
+  let updated;
+  let snapshotDate;
   const text = node => {
     if (!node) return '';
     const cloned = node.cloneNode(true);
@@ -50,8 +51,12 @@
     return section;
   }
   async function compose() {
-    const response = await fetch(site, {cache: 'no-cache'});
-    if (!response.ok) throw new Error('source unavailable');
+    const [response, datesResponse] = await Promise.all([fetch(site, {cache: 'no-cache'}), fetch(new URL('assets/pdf-dates.json', site), {cache: 'no-cache'})]);
+    if (!response.ok || !datesResponse.ok) throw new Error('source unavailable');
+    const dates = await datesResponse.json();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dates.portfolioUpdatedAt) || !/^\d{4}-\d{2}-\d{2}$/.test(dates.snapshot.generatedAt)) throw new Error('invalid PDF dates');
+    updated = dates.portfolioUpdatedAt.replaceAll('-', '.');
+    snapshotDate = dates.snapshot.generatedAt.replaceAll('-', '.');
     const source = new DOMParser().parseFromString(await response.text(), 'text/html');
     const about = source.querySelector('#about');
     const cover = page('PROFILE PORTFOLIO', '이은규');
@@ -63,7 +68,7 @@
     cover.append(el('p', text(about.querySelector('.body')), 'cover-intro'));
     const stats = copy(about.querySelector('.stats')); stats.className = 'print-stats'; cover.append(stats);
     const info = el('div', '', 'cover-info');
-    info.append(el('p', 'leejinho970715@gmail.com'), el('p', 'eight-tau-19.vercel.app'), el('p', `웹사이트 인쇄용 요약본 · ${updated}`)); cover.append(info);
+    info.append(el('p', 'leejinho970715@gmail.com'), el('p', 'eight-tau-19.vercel.app'), el('p', `포트폴리오 PDF 기준일 · ${updated}`)); cover.append(info);
 
     const resume = page('PROFILE & RESUME', '프로필 이력서');
     resume.append(image(about.querySelector('.portrait img'), 'resume-image'));
@@ -163,7 +168,7 @@
     await document.fonts.ready;
     await Promise.all([...output.querySelectorAll('img')].map(img => img.decode().catch(() => {})));
     document.documentElement.dataset.printReady = 'true';
-    status.textContent = `${pages.length}페이지의 A4 인쇄용 문서가 준비되었습니다. 다운로드 PDF 기준일: ${updated}.`;
+    status.textContent = `${pages.length}페이지의 A4 인쇄용 문서가 준비되었습니다. 포트폴리오 PDF 기준일: ${updated}. 다운로드 요약본 생성일: ${snapshotDate}.`;
     button.disabled = false;
   }
   button.addEventListener('click', () => window.print());

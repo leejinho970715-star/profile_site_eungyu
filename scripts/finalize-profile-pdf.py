@@ -4,6 +4,7 @@ Usage: python scripts/finalize-profile-pdf.py input.pdf output.pdf
 This only changes embedded PDF images; original website artwork is preserved.
 """
 import sys
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import NameObject, TextStringObject
@@ -35,7 +36,8 @@ for page in writer.pages:
             if uri.startswith('http://127.0.0.1:4188/'):
                 action[NameObject('/URI')] = TextStringObject(uri.replace(
                     'http://127.0.0.1:4188/', 'https://eight-tau-19.vercel.app/', 1))
-writer.add_metadata({'/Title': '이은규 - UX/UI 프로필 포트폴리오', '/Author': '이은규', '/Subject': '프로필 사이트 A4 인쇄용 요약본 / 2026.10.14'})
+generated_at = datetime.now(timezone(timedelta(hours=9))).strftime('%Y.%m.%d')
+writer.add_metadata({'/Title': '이은규 - UX/UI 프로필 포트폴리오', '/Author': '이은규', '/Subject': f'프로필 사이트 A4 인쇄용 요약본 / {generated_at}'})
 destination.parent.mkdir(parents=True, exist_ok=True)
 writer.write(destination)
 result = PdfReader(destination)
