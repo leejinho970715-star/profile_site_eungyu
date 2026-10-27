@@ -29,3 +29,11 @@ Shared prompt: Use case: stylized-concept. Asset type: landscape 16:9 thumbnail 
 Journal subject: an open design journal with two simple wireframe sketches on its pages, one lavender pen resting beside it, a subtle curved silver orbit around the journal. Thoughtful creative and warm mood.
 
 Resume subject: a floating elegant ivory resume document with a rounded profile silhouette and three simple horizontal experience lines, behind it a single thin lavender folder. Subtle curved silver orbit around document. Organized, professional and welcoming mood.
+
+## Additional site previews — 2026-10-27
+
+`site-previews/erp-consulting.png`: original OG artwork from https://erptest-jet.vercel.app/assets/erp-og.png.
+
+`site-previews/proposal-library.png`: original OG artwork from https://proposalweb-plum.vercel.app/assets/og-image.png.
+
+Both project URLs were verified against page 4 hyperlink annotations in the newly supplied I-ONE Softbank portfolio PDF. These are original website assets, not AI-generated images.

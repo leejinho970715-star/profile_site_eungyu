@@ -14,6 +14,9 @@ assert(html.indexOf('id="featured"') < html.indexOf('id="about"'));
 assert(html.indexOf('id="main-visual"') < html.indexOf('id="process"'));
 assert(html.indexOf('id="process"') < html.indexOf('id="featured"'));
 assert.equal((html.match(/class="case-card"/g)||[]).length,3);
+for (const url of ['https://erptest-jet.vercel.app/', 'https://proposalweb-plum.vercel.app/']) assert.equal(html.split(`href="${url}"`).length - 1, 3, 'New I-ONE links must appear in selected case, archive and company directory');
+assert(!html.includes('99.1MB'));
+assert(html.includes('103.5MB'));
 assert.equal((html.match(/class="design-notes"/g)||[]).length,19);
 assert.equal((html.match(/검증 결과 · 미확인/g)||[]).length,19);
 assert.equal((html.match(/실제 조사·선택 이력이나 검증 성과를 뜻하지 않습니다./g)||[]).length,19);
@@ -66,7 +69,7 @@ assert(archive.includes('N서울타워 팀프로젝트 결과보고서 PDF'));
 assert(archive.includes('assets/pdfs/lee-eungyu-n-seoul-tower-report.pdf'));
 assert.equal((archive.match(/<a /g)||[]).length, 2);
 const directoryLinks = [...directory.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*><span><strong>([^<]+)<\/strong>/g)].map(m => [m[2],m[1]]);
-assert.equal((directory.match(/data-og-image="assets\/site-previews\//g)||[]).length, 7);
+assert.equal((directory.match(/data-og-image="assets\/site-previews\//g)||[]).length, 9);
 for(const match of directory.matchAll(/data-og-image="([^"]+)"/g)) assert(fs.existsSync(path.join(root,match[1])));
 assert.deepEqual(directoryLinks, [
   ['SPLA LABS', 'https://spla-labs.vercel.app/'],
@@ -75,8 +78,10 @@ assert.deepEqual(directoryLinks, [
   ['AX/DX 레벨 체크리스트', 'https://axdx-test.vercel.app/'],
   ['아이원디지털웨어', 'https://digital-ware-two.vercel.app/'],
   ['아이원소프트뱅크', 'https://soft-bank-beta.vercel.app/'],
-  ['이음스퀘어', 'https://eeumm.vercel.app/']
+  ['이음스퀘어', 'https://eeumm.vercel.app/'],
+  ['ERP 가상 컨설팅 웹', 'https://erptest-jet.vercel.app/'],
+  ['제안서 라이브러리', 'https://proposalweb-plum.vercel.app/']
 ]);
 assert(html.indexOf('class="internship-sites"') > html.indexOf('id="internship-work"'));
 assert(html.indexOf('class="internship-sites"') < html.indexOf('id="personal-work"'));
-console.log('PASS: 16 projects, 7 company directory links, source order, assets, no FAVIOG references.');
+console.log('PASS: 16 projects, 9 company directory links, source order, assets, no FAVIOG references.');
