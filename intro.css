@@ -75,6 +75,7 @@
 .tool-icon.ti-x {background-image:url("assets/brand-icons/x.png");}
 .tool-icon.ti-linkedin {background-image:url("assets/brand-icons/linkedin.png");}
 .tool-icon.ti-buffer {background-image:url("assets/brand-icons/buffer.png");}
+.tool-icon.ti-supabase {background-image:url("assets/brand-icons/supabase.svg");}
 @media(max-width:720px){
  .intro-heading {font-size:10px;gap:8px;}.intro-heading a{padding:12px;}
  .is-scroll-intro .intro-sticky{padding-top:90px;padding-bottom:24px;gap:12px;}

@@ -91,7 +91,7 @@
     source.querySelectorAll('.tool-group').forEach(group => {
       const item = el('div'); item.append(el('h4', text(group.querySelector('h3'))));
       const badges = el('div', '', 'print-tool-badges');
-      const special = {'ti-4':'codex-terminal.svg','ti-6':'githubcopilot.svg','ti-higgsfield':'higgsfield.svg','ti-naver':'naver-blog.ico','ti-instagram':'instagram.png','ti-x':'x.png','ti-linkedin':'linkedin.png','ti-buffer':'buffer.png'};
+      const special = {'ti-4':'codex-terminal.svg','ti-6':'githubcopilot.svg','ti-higgsfield':'higgsfield.svg','ti-naver':'naver-blog.ico','ti-instagram':'instagram.png','ti-x':'x.png','ti-linkedin':'linkedin.png','ti-buffer':'buffer.png','ti-supabase':'supabase.svg'};
       group.querySelectorAll('.tool-item').forEach(tool => {
         const badge = el('span');
         const key = [...tool.querySelector('i').classList].find(name => name.startsWith('ti-'));

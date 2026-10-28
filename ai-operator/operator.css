@@ -19,6 +19,8 @@
 /* Y2K pixel-space skin: isolated to this new portfolio, not the original site. */
 @font-face{font-family:NeoDunggeunmo;src:url('neodgm.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
 .work-cover img{height:auto}
+.hero-origin{display:block;font-family:Pretendard,sans-serif;font-size:clamp(15px,1.5vw,20px);font-weight:500;line-height:1.5;color:var(--violet);letter-spacing:-.02em;margin-bottom:-.45em}.hero-origin+br{display:none}
+.work-copy>.text-link{margin-top:18px;font-size:15px}
 @media screen{
   :root{--bg:#0b0e25;--panel:#151a37;--panel-soft:#111630;--ink:#f5f4ff;--muted:#b7bed6;--accent:#c8ff78;--violet:#b7b5ff;--line:#535d87;--radius:2px}
   body{isolation:isolate;background:radial-gradient(ellipse at 85% 6%,#40356a66,transparent 30%),radial-gradient(ellipse at 0 48%,#07394333,transparent 25%),var(--bg)}
