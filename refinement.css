@@ -60,8 +60,10 @@
 .hero-actions .inline-link{font-size:17px!important}
 @media(min-width:721px){#main-visual .hero-actions{grid-row:3}#main-visual .hero-astronaut{grid-row:1/4}#main-visual .hero-foot{grid-row:4}#main-visual .hero-astronaut img{max-height:52svh}}
 @media(max-width:720px){#main-visual .hero-actions{order:2}#main-visual .hero-astronaut{order:3}#main-visual .hero-foot{order:4}}
-.hero-actions .inline-link,.case-actions .inline-link{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line,#34313f);border-radius:999px;padding:14px 22px;min-height:52px;text-decoration:none;line-height:1.5;color:var(--text)}
-.hero-actions .inline-link:hover,.case-actions .inline-link:hover{background:#7e6ea922;border-color:var(--purple2)}
+.hero-actions .inline-link,.case-actions .inline-link,footer .ai-resume-link{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line,#34313f);border-radius:999px;padding:14px 22px;min-height:52px;text-decoration:none;line-height:1.5;color:var(--text)}
+.hero-actions .inline-link:hover,.case-actions .inline-link:hover,footer .ai-resume-link:hover{background:#7e6ea922;border-color:var(--purple2)}
+footer{align-items:center;flex-wrap:wrap;gap:20px}
+footer .ai-resume-link{font-size:16px;letter-spacing:0;max-width:100%;text-align:center;overflow-wrap:anywhere}
 @media(max-width:720px){.hero-actions{order:4}.compact-process .intro-step{grid-template-rows:auto;text-align:left}.compact-process .intro-heading{font-size:16px}}
 .work-filters{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 16px}
 .work-filters button{border:1px solid var(--line,#34313f);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:17px;padding:14px 24px;min-height:48px;cursor:pointer}
