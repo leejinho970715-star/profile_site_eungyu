@@ -112,3 +112,27 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--purple2);outline-of
 /* Standalone qualifications, with no invented issue dates or credential IDs. */
 .certifications{padding-top:60px;padding-bottom:70px}.certifications>h2{font-size:clamp(30px,3vw,44px);line-height:1.35;margin:0 0 28px;letter-spacing:-.04em}.certification-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.certification-grid article{min-width:0;padding:28px;border:1px solid var(--line);border-radius:20px;background:#14131e}.certification-label{font-size:15px;color:#b3a5dc}.certification-grid h3{font-size:clamp(22px,2vw,29px);line-height:1.5;margin:12px 0 0;word-break:keep-all;overflow-wrap:anywhere}.certification-grid h3 b{display:inline-block;color:#b3a5dc;font-weight:500}
 @media(max-width:600px){.certification-grid{grid-template-columns:minmax(0,1fr);gap:16px}.certification-grid article{padding:24px}.certifications{padding-top:44px;padding-bottom:50px}}
+/* Mobile review: constrain components themselves, rather than clipping the page. */
+.portfolio-chat{width:min(410px,calc(100% - 32px));right:max(16px,env(safe-area-inset-right));max-height:calc(100dvh - 128px - env(safe-area-inset-bottom))}
+.portfolio-chat header,.chat-disclaimer{flex-shrink:0}.chat-messages{min-height:64px}.chat-options{flex-shrink:0;max-height:min(210px,35dvh);overscroll-behavior:contain}
+@media(max-width:720px){
+  #main-visual>.eyebrow{font-size:14px;line-height:1.65;letter-spacing:.08em;max-width:36ch}
+  .work .project-img{aspect-ratio:16/9}
+  .hero-actions,.profile-links,.project-resources,.case-actions,.contact-direct,.portfolio-export-actions{min-width:0;max-width:100%}
+  .hero-actions a,.profile-links a,.project-resources a,.case-actions a,.portfolio-export-actions a{max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center}
+  .tool-group header{align-items:start}.tool-group header>span{align-self:start;line-height:1.4}
+  .portfolio-chat{bottom:calc(88px + env(safe-area-inset-bottom));height:min(600px,calc(100dvh - 112px - env(safe-area-inset-bottom)));max-height:calc(100dvh - 112px - env(safe-area-inset-bottom))}
+  .chat-close{min-width:44px;min-height:44px}.chat-launcher{bottom:calc(16px + env(safe-area-inset-bottom));right:max(16px,env(safe-area-inset-right))}
+  footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+}
+@media(max-height:500px){
+  .process-intro:not(.is-scroll-intro){padding:70px var(--pad) 40px;height:auto}
+  .process-intro:not(.is-scroll-intro) .intro-heading{margin-bottom:24px;flex-wrap:wrap}
+  .process-intro:not(.is-scroll-intro) .intro-step{position:relative;grid-template-columns:minmax(110px,.7fr) minmax(0,1fr);grid-template-rows:auto;gap:24px;min-height:220px;padding:24px 0;opacity:1;visibility:visible;transform:none;text-align:left;pointer-events:auto}
+  .process-intro:not(.is-scroll-intro) .intro-step img{height:200px;max-height:none;max-width:260px;justify-self:center}
+  .process-intro:not(.is-scroll-intro) .intro-progress{display:none}
+  .portfolio-chat{bottom:12px;height:calc(100dvh - 24px);max-height:calc(100dvh - 24px)}
+  .portfolio-chat header{padding:8px 12px}.portfolio-chat header img{width:36px;height:36px}.chat-options{max-height:34dvh}.chat-messages{min-height:56px}.chat-disclaimer{padding-bottom:8px}
+}
+@media(max-width:380px){.hero-actions{gap:10px}.hero-actions .inline-link{padding-inline:14px!important}.case-content{padding:20px}.contact-resource-copy{padding:20px}}
+@media(max-width:720px){.image-reveal{clip-path:none!important}}

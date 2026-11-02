@@ -36,10 +36,22 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const intro=document.querySelector('.process-intro');
 const introSteps=[...document.querySelectorAll('.intro-step')];
 if(intro && !reduced && !intro.classList.contains('compact-process')){
-  intro.classList.add('is-scroll-intro');
+  const shortIntro=matchMedia('(max-height: 500px)');
   let currentStage=-1, pending=false;
   const updateIntro=()=>{
     pending=false;
+    // Keep every step readable when a landscape viewport is too short to pin it.
+    if(shortIntro.matches){
+      intro.classList.remove('is-scroll-intro');
+      intro.dataset.introMode='flow';
+      if(currentStage!==-2){
+        introSteps.forEach(step=>{step.classList.add('is-active');step.setAttribute('aria-hidden','false');});
+        currentStage=-2;
+      }
+      return;
+    }
+    intro.classList.add('is-scroll-intro');
+    intro.dataset.introMode='sticky';
     const distance=intro.offsetHeight-intro.querySelector('.intro-sticky').offsetHeight;
     const progress=Math.max(0,Math.min(1,-intro.getBoundingClientRect().top/Math.max(1,distance)));
     const stage=Math.min(3,Math.floor(progress*4));

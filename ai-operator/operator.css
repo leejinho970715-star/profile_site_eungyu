@@ -64,3 +64,26 @@
 @media(max-width:560px){.operator-chat-launcher{right:16px;bottom:16px;min-height:52px;padding:8px 12px;font-size:16px}.operator-chat-launcher .pixel-bot{width:30px;height:30px}.operator-chat{right:16px;bottom:82px;max-height:calc(100dvh - 100px)}.operator-chat-messages{height:210px}.operator-chat header p{font-size:11px}}
 @media(max-height:550px){.operator-chat{bottom:12px;max-height:calc(100dvh - 24px)}.operator-chat-messages{height:120px}.operator-chat-options{gap:5px;padding:8px}.operator-chat-options button{min-height:34px;font-size:12px}}
 @media print{.operator-chat,.operator-chat-launcher{display:none!important}}
+/* Responsive review: compact typography, stable cards, and reachable chat controls. */
+.hero-copy,.workbench,.work-copy,.tool-groups article,.blueprint>div,.about-intro,.experience-list,.contact-resources>a{min-width:0}
+.work-cover{overflow:hidden}.work-cover img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.actions>a,.text-link,.tool-list>span{max-width:100%;overflow-wrap:anywhere}.tool-list>span{white-space:normal}
+.operator-chat-close{width:44px;height:44px;min-width:44px;min-height:44px}.operator-chat-options{max-height:min(240px,35dvh);overflow-y:auto;overscroll-behavior:contain}.operator-chat-options button{min-height:44px}.operator-chat-messages{min-height:64px}.operator-chat{right:max(16px,env(safe-area-inset-right));bottom:calc(98px + env(safe-area-inset-bottom))}.operator-chat-launcher{right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
+@media(max-width:800px){
+  .hero h1 .hero-origin{margin-bottom:14px;font-size:15px;line-height:1.65}.hero-modifier{display:block;line-height:1.5}.hero-modifier+br{display:none}.hero h1 .hero-profession{display:block;margin-top:12px}
+  .stage-nav{grid-template-columns:repeat(5,minmax(0,1fr))}.stage-nav button{min-width:0;overflow-wrap:anywhere}
+  .footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+@media(max-width:560px){
+  .hero{gap:32px}.hero h1{margin-top:18px;margin-bottom:22px}.hero-description{line-height:1.75}.stage-copy{min-height:0}.stage-copy p{line-height:1.75}
+  .actions{gap:10px}.actions .button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  .tool-groups article{padding:22px}.tool-list>span{font-size:13px}.tool-list img{flex-shrink:0}
+  .operator-chat{bottom:calc(82px + env(safe-area-inset-bottom));max-height:calc(100dvh - 106px - env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+  .brand>span{font-size:12px}.brand small{font-size:8px}.header{gap:12px}.hero h1 .hero-profession{font-size:.68em}.hero-role strong{font-size:26px}
+  .work-copy,.capability-grid article,.blueprint,.contact-resources a{padding:20px}.filters button{padding:10px 13px}.flow li{gap:10px}
+}
+@media(max-height:550px){
+  .operator-chat{bottom:12px;max-height:calc(100dvh - 24px)}.operator-chat header{padding:8px}.operator-chat-options{max-height:34dvh}.operator-chat-options button{min-height:44px;font-size:13px}.operator-chat-messages{height:120px;min-height:56px}.operator-chat-note{padding-bottom:8px}
+}
