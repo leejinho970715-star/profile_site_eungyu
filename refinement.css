@@ -105,3 +105,10 @@ footer .ai-resume-link{font-size:16px;letter-spacing:0;max-width:100%;text-align
 a:focus-visible,button:focus-visible{outline:2px solid var(--purple2);outline-offset:5px}
 @media(max-width:1000px){.featured-grid{grid-template-columns:1fr}.case-card{display:block}.compact-process .intro-slides{grid-template-columns:1fr}}
 @media(max-width:600px){.case-card{display:block}.case-content{padding:22px}.hero-actions{grid-column:1/-1}.hero-actions .inline-link{font-size:15px!important;padding:12px 16px!important}.compact-process .intro-step{grid-template-columns:1fr;padding:22px}.compact-process .intro-step img{width:100px;height:110px}.compact-process .intro-step h3{font-size:23px}.contact-direct .inline-link{font-size:16px!important}.work-filters button{font-size:16px;padding:12px 18px}}
+/* Universal previews are decorative and never capture pointer input. */
+.site-preview{z-index:200;width:min(300px,calc(100vw - 32px))}.site-preview img{height:min(170px,calc(100svh - 110px))}.site-preview span{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.site-preview{transition:none;transform:none}}
+
+/* Standalone qualifications, with no invented issue dates or credential IDs. */
+.certifications{padding-top:60px;padding-bottom:70px}.certifications>h2{font-size:clamp(30px,3vw,44px);line-height:1.35;margin:0 0 28px;letter-spacing:-.04em}.certification-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.certification-grid article{min-width:0;padding:28px;border:1px solid var(--line);border-radius:20px;background:#14131e}.certification-label{font-size:15px;color:#b3a5dc}.certification-grid h3{font-size:clamp(22px,2vw,29px);line-height:1.5;margin:12px 0 0;word-break:keep-all;overflow-wrap:anywhere}.certification-grid h3 b{display:inline-block;color:#b3a5dc;font-weight:500}
+@media(max-width:600px){.certification-grid{grid-template-columns:minmax(0,1fr);gap:16px}.certification-grid article{padding:24px}.certifications{padding-top:44px;padding-bottom:50px}}

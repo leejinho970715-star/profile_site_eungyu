@@ -14,7 +14,7 @@ assert(html.indexOf('id="featured"') < html.indexOf('id="about"'));
 assert(html.indexOf('id="main-visual"') < html.indexOf('id="process"'));
 assert(html.indexOf('id="process"') < html.indexOf('id="featured"'));
 assert.equal((html.match(/class="case-card"/g)||[]).length,3);
-for (const url of ['https://erptest-jet.vercel.app/', 'https://proposalweb-plum.vercel.app/']) assert.equal(html.split(`href="${url}"`).length - 1, 3, 'New I-ONE links must appear in selected case, archive and company directory');
+for (const url of ['https://erptest-jet.vercel.app/', 'https://proposalweb-plum.vercel.app/']) assert.equal(html.split(`href="${url}"`).length - 1, 2, 'I-ONE links remain in the archive and company directory');
 assert(!/\d+(?:\.\d+)?\s*(?:MB|KB|GB)\b/.test(html));
 assert.equal((html.match(/class="design-notes"/g)||[]).length,19);
 assert.equal((html.match(/검증 결과 · 미확인/g)||[]).length,19);

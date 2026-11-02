@@ -106,6 +106,12 @@
       if (personalPdf) documents.append(link(personalPdf));
     }
     toolsPage.append(el('h3', '프로젝트 상세 문서', 'subheading'), documents);
+    const certifications = source.querySelectorAll('.certification-grid h3');
+    if (certifications.length) {
+      toolsPage.append(el('h3', '보유 자격증', 'subheading'));
+      const names = el('p', [...certifications].map(text).join(' · '), 'page-note');
+      toolsPage.append(names);
+    }
 
     source.querySelectorAll('.case-card').forEach((card, i) => {
       const featured = page(`SELECTED CASE 0${i + 1}`, text(card.querySelector('h3')));
