@@ -45,14 +45,14 @@ for (const [title, url, image] of [
 }
 assert(html.includes('href="https://unusual-ago.vercel.app/"'));
 for (const match of html.matchAll(/(?:src|href|data-document)="(assets\/[^"]+)"/g)) {
-  assert(fs.existsSync(path.join(root, match[1])), `Missing asset: ${match[1]}`);
+  assert(fs.existsSync(path.join(root, match[1].split(/[?#]/)[0])), `Missing asset: ${match[1]}`);
 }
 for (const url of ['https://gpters-khaki.vercel.app/', 'https://n-seoul-main.vercel.app/intro.html', 'https://space-world-rosy.vercel.app/', 'https://synapse-labs-lmaw.vercel.app/', 'https://cloud-labs-brown.vercel.app/', 'https://n-seoul-tower.vercel.app/']) {
   assert(html.includes(`href="${url}"`), `Missing updated link: ${url}`);
 }
 for (const id of ['1Y1zDJps_9hbn9HsMFzslLdpoSL1ibTar', '1BS1de4a1T29yio-ib_vo8mzGgqly-SOj', '1HDqLg0HnyHBdH3jc2grOX9untQFQ4SlC']) assert(!html.includes(id));
 for (const [label, file] of [['LKBROTHERS', 'lee-eungyu-lkbrothers.pdf'], ['I-ONE Softbank', 'lee-eungyu-ione-softbank.pdf'], ['KDT 개인 프로젝트 PDF', 'lee-eungyu-personal.pdf'], ['Airbnb Marketing', 'lee-eungyu-airbnb-marketing.pdf'], ['N서울타워 결과보고서', 'lee-eungyu-n-seoul-tower-report.pdf']]) {
-  assert(html.includes(`href="assets/pdfs/${file}" target="_blank"`), `Missing direct PDF: ${label}`);
+  assert(html.replace(/\?v=\d+(?=")/g, '').includes(`href="assets/pdfs/${file}" target="_blank"`), `Missing direct PDF: ${label}`);
   assert.equal(fs.readFileSync(path.join(root, 'assets/pdfs', file)).subarray(0, 5).toString(), '%PDF-');
 }
 assert(!html.includes('1F2LgAqJVbchIqUzNDiqAiSnE5XYNs1sI'));
@@ -68,7 +68,7 @@ assert(archive.includes('N서울타워 팀프로젝트 결과보고서 PDF'));
 assert(archive.includes('assets/pdfs/lee-eungyu-n-seoul-tower-report.pdf'));
 assert.equal((archive.match(/<a /g)||[]).length, 2);
 const directoryLinks = [...directory.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*><span><strong>([^<]+)<\/strong>/g)].map(m => [m[2],m[1]]);
-assert.equal((directory.match(/data-og-image="assets\/site-previews\//g)||[]).length, 9);
+assert.equal((directory.match(/data-og-image="assets\/site-previews\//g)||[]).length, 10);
 for(const match of directory.matchAll(/data-og-image="([^"]+)"/g)) assert(fs.existsSync(path.join(root,match[1])));
 assert.deepEqual(directoryLinks, [
   ['SPLA LABS', 'https://spla-labs.vercel.app/'],
@@ -79,8 +79,9 @@ assert.deepEqual(directoryLinks, [
   ['아이원소프트뱅크', 'https://soft-bank-beta.vercel.app/'],
   ['이음스퀘어', 'https://eeumm.vercel.app/'],
   ['ERP 가상 컨설팅 웹', 'https://erptest-jet.vercel.app/'],
-  ['제안서 라이브러리', 'https://proposalweb-plum.vercel.app/']
+  ['제안서 라이브러리', 'https://proposalweb-plum.vercel.app/'],
+  ['CRM 대시보드', 'https://crm-sand-five.vercel.app/#home']
 ]);
 assert(html.indexOf('class="internship-sites"') > html.indexOf('id="internship-work"'));
 assert(html.indexOf('class="internship-sites"') < html.indexOf('id="personal-work"'));
-console.log('PASS: 16 projects, 9 company directory links, source order, assets, no FAVIOG references.');
+console.log('PASS: 16 projects, 10 company directory links, source order, assets, no FAVIOG references.');

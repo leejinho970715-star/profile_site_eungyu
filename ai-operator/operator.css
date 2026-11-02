@@ -44,3 +44,10 @@
   @media(max-width:800px){.hero{padding-top:48px}.hero h1{font-size:clamp(48px,8.8vw,76px)}.hero-role strong{font-size:28px}.workbench{max-width:580px}.section-heading h2{font-size:38px}}
   @media(max-width:560px){.hero h1{font-size:clamp(40px,10.7vw,60px);line-height:1.3}.hero-modifier{font-size:.53em}.hero-role{font-size:14px;line-height:1.8}.hero-role strong{display:block;margin-left:0}.hero-description{font-size:17px}.eyebrow{font-size:13px}.workbench{padding:9px}.workbench-top{padding:9px}.workbench-top>.latin{font-size:13px}.demo-label{font-size:11px}.stage-nav button{font-size:13px;min-height:59px}.stage-copy{min-height:194px;padding:16px}.stage-copy h2{font-size:23px}.stage-copy .eyebrow{font-size:11px}.positioning h2,.section-heading h2,.about h2,.contact h2{font-size:34px}.button{font-size:16px}.hero-signature>.latin{font-size:12px}.section-heading>p{font-size:16px}.blueprint h3{font-size:31px}.floating-label{font-size:11px;padding:6px 10px}.workbench-note{font-size:10px}.filters button,.automation-tabs button{font-size:15px}}
 }
+
+/* Shared OG artwork preview for linked company projects. */
+.site-preview { position: fixed; left: 0; top: 0; z-index: 60; width: min(360px, calc(100vw - 32px)); padding: 10px; border: 1px solid var(--violet); border-radius: 12px; background: #11101b; box-shadow: 0 20px 60px #000a; pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(8px) scale(.97); transition: opacity .2s, visibility .2s, transform .2s; }
+.site-preview.is-visible { opacity: 1; visibility: visible; transform: none; }
+.site-preview img { width: 100%; height: min(190px, calc(100svh - 100px)); object-fit: contain; background: #08080d; border-radius: 6px; }
+.site-preview span { display: block; padding: 10px 3px 2px; font-size: 11px; color: var(--violet); line-height: 1.5; }
+@media (hover: none) { .site-preview { display: none; } }
