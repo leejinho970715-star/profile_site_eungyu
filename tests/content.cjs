@@ -14,17 +14,20 @@ assert(html.indexOf('id="featured"') < html.indexOf('id="about"'));
 assert(html.indexOf('id="main-visual"') < html.indexOf('id="process"'));
 assert(html.indexOf('id="process"') < html.indexOf('id="featured"'));
 assert.equal((html.match(/class="case-card"/g)||[]).length,3);
-for (const url of ['https://erptest-jet.vercel.app/', 'https://proposalweb-plum.vercel.app/']) assert.equal(html.split(`href="${url}"`).length - 1, 2, 'I-ONE links remain in the archive and company directory');
+for (const url of ['https://erptest-jet.vercel.app/', 'https://proposalweb-plum.vercel.app/']) assert.equal(html.split(`href="${url}"`).length - 1, 1, 'I-ONE links have a single company-directory location');
 assert(!/\d+(?:\.\d+)?\s*(?:MB|KB|GB)\b/.test(html));
-assert.equal((html.match(/class="design-notes"/g)||[]).length,20);
-assert.equal((html.match(/작업 의도 · 역할 · 결과 보기/g)||[]).length,20);
+assert.equal((html.match(/class="design-notes"/g)||[]).length,17);
+assert(html.includes('과정·검증 범위 자세히 보기'));
 assert(!html.includes('설계 관점 · 가설 초안'));
-assert(html.includes('id="experience"') && html.includes('id="evidence"'));
+assert(html.includes('id="experience"') && !html.includes('id="evidence"'));
+assert(!html.includes('3,771회'));
+assert(html.includes('data-overflow-project'));
+assert(html.includes('id="personal-more"'));
 assert(html.includes('KH정보교육원'));
 assert(html.includes('https://blog.naver.com/PostList.naver?blogId=eungyulee_97&amp;categoryNo=1'));
 assert(html.includes('<h3>디자인 일기장</h3>'));
 assert(html.includes('<b>6개월</b><span>2개 기업<br>통합 디자인 인턴</span>'));
-assert(html.includes('엘케이브라더스 · 4개월'));
+assert(html.includes('통합 디자인 인턴 · 4개월</span><h3>엘케이브라더스'));
 assert(!html.includes('엘케이브라더스 · 2개월'));
 assert(!html.includes('웹에이전시') && !html.includes('웹 에이전시'));
 assert.equal((html.match(/data-work-category="/g)||[]).length,3);
@@ -48,7 +51,7 @@ for (const [title, url, image] of [
   ['HAXLAB', 'https://haxlab-ten.vercel.app/#/home', 'assets/haxlab.png'],
   ['CONNECT LABS', 'https://connect-labs-two.vercel.app/', 'assets/connect-labs.png']
 ]) {
-  const card = [...html.matchAll(/<article class="project">[\s\S]*?<\/article>/g)].map(m=>m[0]).find(c=>c.includes(`<h3>${title}</h3>`));
+  const card = [...html.matchAll(/<article class="project"[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]).find(c=>c.includes(`<h3>${title}</h3>`));
   assert(card && card.includes(`href="${url}"`) && card.includes(`src="${image}"`));
 }
 assert(html.includes('href="https://unusual-ago.vercel.app/"'));
@@ -82,6 +85,8 @@ assert.deepEqual(directoryLinks, [
   ['SPLA LABS', 'https://spla-labs.vercel.app/'],
   ['TODL', 'https://splalabs.xyz/todl'],
   ['엘케이브라더스', 'https://lkbrothers.vercel.app/'],
+  ['Tissue Box','https://spla-labs.vercel.app/tissue-box.html'],
+  ['뉴스레터','http://mi0307.dothome.co.kr/Spla%20Labs_news%20Letter%28en%29/index.html'],
   ['AX/DX 레벨 체크리스트', 'https://axdx-test.vercel.app/'],
   ['아이원디지털웨어', 'https://digital-ware-two.vercel.app/'],
   ['아이원소프트뱅크', 'https://soft-bank-beta.vercel.app/'],
@@ -92,4 +97,4 @@ assert.deepEqual(directoryLinks, [
 ]);
 assert(html.indexOf('class="internship-sites"') > html.indexOf('id="internship-work"'));
 assert(html.indexOf('class="internship-sites"') < html.indexOf('id="personal-work"'));
-console.log('PASS: 17 projects, 10 company directory links, source order, assets, no FAVIOG references.');
+console.log('PASS: 17 projects, 12 company directory links, source order, assets, no FAVIOG references.');

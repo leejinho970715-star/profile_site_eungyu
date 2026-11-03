@@ -78,7 +78,7 @@
   function show(node,x,y,origin) {
     if(!pointer.matches || node.closest('.site-preview')) return;
     const href=node.getAttribute('href') || '';
-    const menu=node.matches('[role="tab"],[data-tab],[data-filter],[data-stage],[data-blueprint],.menu-toggle') || node.closest('nav,[role="tablist"]');
+    const menu=node.matches('[role="tab"],[data-tab],[data-filter],[data-stage],[data-blueprint],.menu-toggle,.collection-more,.secondary-disclosure>summary') || node.closest('nav,[role="tablist"]');
     const social=!node.dataset.document && /(?:blog\.naver\.com|notion\.site|notion\.so)/.test(href);
     const socialTool=node.matches('.tool-item,.tool-list > span') && /^(Notion|네이버 블로그)$/i.test(node.textContent.trim());
     const chatControl=node.closest('.operator-chat,.portfolio-chat') || node.matches('.operator-chat-launcher,.chat-launcher');

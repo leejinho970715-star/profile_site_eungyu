@@ -1,5 +1,5 @@
 const motionAvailable = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
-document.querySelectorAll('.design-notes').forEach(detail => detail.addEventListener('toggle', () => {
+document.querySelectorAll('details').forEach(detail => detail.addEventListener('toggle', () => {
   if (motionAvailable) ScrollTrigger.refresh();
 }));
 const filterButtons = [...document.querySelectorAll('[data-filter]')];
@@ -20,6 +20,25 @@ function revealHashCategory() {
 }
 addEventListener('hashchange', revealHashCategory);
 revealHashCategory();
+
+const extraPersonal = [...document.querySelectorAll('[data-overflow-project]')];
+const personalMore = document.querySelector('#personal-more');
+function showPersonal(expanded) {
+  extraPersonal.forEach(card => {card.hidden = !expanded;});
+  personalMore?.setAttribute('aria-expanded', String(expanded));
+  if (personalMore) personalMore.textContent = expanded ? '추가 개인 프로젝트 접기' : `개인 프로젝트 ${extraPersonal.length}개 더 보기`;
+  if (motionAvailable) ScrollTrigger.refresh();
+}
+personalMore?.addEventListener('click', () => {
+  const expanded = personalMore.getAttribute('aria-expanded') !== 'true';
+  showPersonal(expanded);
+  if (expanded) extraPersonal[0]?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+});
+showPersonal(false);
+document.querySelectorAll('a[href="#internship-sites"]').forEach(link => link.addEventListener('click', () => {
+  document.querySelector('#company-directory').open = true;
+  if (motionAvailable) ScrollTrigger.refresh();
+}));
 document.querySelector('#copy-email')?.addEventListener('click', async () => {
   const status = document.querySelector('#copy-status');
   try { await navigator.clipboard.writeText('leejinho970715@gmail.com'); status.textContent = '이메일 주소를 복사했습니다.'; }

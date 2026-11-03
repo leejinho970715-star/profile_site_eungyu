@@ -17,11 +17,23 @@
   }));
   const filters = [...document.querySelectorAll('[data-filter]')];
   const cards = [...document.querySelectorAll('[data-category]')];
-  filters.forEach(button => button.addEventListener('click', () => {
-    filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    cards.forEach(card => {card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter;});
-    document.querySelector('#work-status').textContent = `${button.textContent} · ${cards.filter(card => !card.hidden).length}개의 작업을 소개합니다.`;
-  }));
+  const workMore = document.querySelector('#work-more');
+  let workCategory = 'all', expandedWork = false;
+  function showWork() {
+    filters.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.filter === workCategory)));
+    cards.forEach(card => {card.hidden = workCategory === 'all' ? !expandedWork && !card.hasAttribute('data-priority') : card.dataset.category !== workCategory;});
+    const shown = cards.filter(card => !card.hidden).length;
+    document.querySelector('#work-status').textContent = workCategory === 'all' ? `전체 ${cards.length}개 중 ${shown}개 표시 · 개인 프로덕트, 팀 협업, 업무 지원과 콘텐츠 작업` : `${filters.find(item => item.dataset.filter === workCategory).textContent} · ${shown}개의 작업`;
+    workMore.hidden = workCategory !== 'all';
+    workMore.setAttribute('aria-expanded', String(expandedWork));
+    workMore.textContent = expandedWork ? '추가 작업 접기' : `전체 작업 ${cards.length}개 보기`;
+  }
+  filters.forEach(button => button.addEventListener('click', () => {workCategory = button.dataset.filter; expandedWork = false; showWork();}));
+  workMore.addEventListener('click', () => {
+    expandedWork = !expandedWork; showWork();
+    if (expandedWork) cards.find(card => !card.hasAttribute('data-priority'))?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });
+  showWork();
   const tabs = [...document.querySelectorAll('[data-blueprint]')];
   function activate(tab) {
     tabs.forEach(item => {
