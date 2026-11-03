@@ -1,0 +1,19 @@
+/* A border-only orbit makes unopened controls discoverable without covering text. */
+@property --cue-angle{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes cue-orbit{from{--cue-angle:0deg}to{--cue-angle:360deg}}
+:is(.secondary-disclosure:not([open])>summary,.design-notes:not([open])>summary,.collection-more[aria-expanded="false"],button[role="tab"][aria-selected="false"],button[data-filter][aria-pressed="false"],button[data-stage][aria-pressed="false"],button[data-blueprint][aria-selected="false"],.chat-launcher[aria-expanded="false"],.operator-chat-launcher[aria-expanded="false"],.menu-toggle[aria-expanded="false"],.portrait,.award-title){position:relative;isolation:isolate}
+:is(.secondary-disclosure:not([open])>summary,.design-notes:not([open])>summary,.collection-more[aria-expanded="false"],button[role="tab"][aria-selected="false"],button[data-filter][aria-pressed="false"],button[data-stage][aria-pressed="false"],button[data-blueprint][aria-selected="false"],.chat-launcher[aria-expanded="false"],.operator-chat-launcher[aria-expanded="false"],.menu-toggle[aria-expanded="false"],.portrait,.award-title)::before{
+ content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;padding:2px;
+ background:conic-gradient(from var(--cue-angle),transparent 0deg 205deg,#7875ee55 240deg,#b99aff 270deg,#dcfbff 294deg,#8ae4f5 310deg,transparent 345deg 360deg);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+ filter:drop-shadow(0 0 4px #b49bff);animation:cue-orbit 5s linear infinite;
+}
+.design-notes>summary{border-radius:16px}
+:is(.secondary-disclosure>summary,.design-notes>summary,.collection-more):hover{color:#eee8ff}
+:is(button[role="tab"],button[data-filter],button[data-stage],button[data-blueprint]):focus-visible{outline:2px solid #d6c6ff;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){
+ :is(.secondary-disclosure>summary,.design-notes>summary,.collection-more,button[role="tab"],button[data-filter],button[data-stage],button[data-blueprint],.chat-launcher,.operator-chat-launcher,.menu-toggle,.portrait,.award-title)::before{animation:none;--cue-angle:45deg}
+}
+@media print{
+ :is(.secondary-disclosure>summary,.design-notes>summary,.collection-more,button[role="tab"],button[data-filter],button[data-stage],button[data-blueprint],.chat-launcher,.operator-chat-launcher,.menu-toggle,.portrait,.award-title)::before{display:none!important}
+}

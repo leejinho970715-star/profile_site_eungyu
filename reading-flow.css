@@ -50,3 +50,19 @@
 .operator-page .secondary-disclosure{border-radius:2px;border-color:#66709f;background:#111831}.operator-page .secondary-disclosure>summary{font-family:NeoDunggeunmo,Pretendard,sans-serif}.operator-page .collection-more{border-color:#9baad0}.work [data-overflow-project],.work-card{scroll-margin-top:100px}
 @media(max-width:700px){.secondary-disclosure>summary{padding:16px;font-size:16px}.disclosure-body{padding:0 16px 20px}.about-grid{grid-template-columns:1fr}.about .portrait{height:240px;max-width:200px}.case-content{padding:20px}.case-content dd{font-size:16px}.career-evidence{padding-block:40px}.project-copy>p{font-size:16px}.internship-sites{padding:12px 0}.ione-study>h4{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.secondary-disclosure>summary>span{transition:none}}
+
+/* Open section headers need breathing room above their first divider and title. */
+.secondary-disclosure>summary{border-radius:inherit}
+.secondary-disclosure[open]>summary{border-bottom:1px solid #55536e;padding-top:24px;padding-bottom:24px;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.secondary-disclosure[open]>.disclosure-body{padding:30px 24px 36px}
+.disclosure-body>.section-head{border-top:0;padding-top:6px;margin-bottom:32px}
+.capability .cap-sticky{padding:20px 0 36px}
+.capability .cap-sticky .section-title{margin:0;line-height:1.35}
+.disclosure-body .tools-intro,.disclosure-body .story-intro{margin:16px 0 36px;gap:28px}
+.disclosure-body .section-title{line-height:1.4}
+.secondary-disclosure>summary>span[aria-hidden="true"]{font-size:0;transform:none}
+.secondary-disclosure>summary>span[aria-hidden="true"]::after{content:"＋";font-size:20px}
+.secondary-disclosure[open]>summary>span[aria-hidden="true"]::after{content:"−"}
+.work-card .secondary-disclosure[open]>summary{padding:14px}
+.work-card .secondary-disclosure[open]>.disclosure-body{padding:16px 14px 20px}
+@media(max-width:700px){.secondary-disclosure[open]>summary{padding:20px 16px}.secondary-disclosure[open]>.disclosure-body{padding:24px 16px 28px}.disclosure-body>.section-head{margin-bottom:26px}.capability .cap-sticky{padding:16px 0 30px}.disclosure-body .tools-intro,.disclosure-body .story-intro{margin:16px 0 30px}}
