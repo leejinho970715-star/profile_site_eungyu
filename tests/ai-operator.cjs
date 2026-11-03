@@ -8,7 +8,7 @@ assert(html.includes('다양한 역량을 연결하여 결과를 만드는'));
 assert(html.includes('<em class="hero-profession">AX/DX 프로덕트 디자이너</em>'));
 assert(html.includes('영상 · 콘텐츠 제작'));
 assert(html.includes('https://eight-tau-19.vercel.app/ai-operator/'));
-assert.equal((html.match(/class="work-card"/g)||[]).length, 17);
+assert.equal((html.match(/class="work-card"/g)||[]).length, 18);
 assert.equal((html.match(/data-category="product"/g)||[]).length, 13);
 for (const title of ['GPTers Renewal','N Seoul Tower','Space World','SYNAPSE LABS','CLOUD LABS','UNKNOWN','CONNECT LABS','ORBIT ART MUSEUM','HAXLAB','N서울타워 팀프로젝트']) assert(html.includes(`<h3>${title}</h3>`));
 assert(html.includes('기획 · 디자인 · 개발 · 마케팅을 잇는'));
@@ -34,4 +34,4 @@ const main = fs.readFileSync(path.join(root, 'index.html'), 'utf8').replaceAll('
 assert(main.includes('논리적 설계 위에'));
 assert(main.includes('<span>Supabase</span>'));
 assert(!/\d+(?:\.\d+)?\s*(?:MB|KB|GB)\b/.test(main));
-console.log('PASS: separate AI route, 17 works (13 product/web), career and design background, automation, Supabase, no size labels.');
+console.log('PASS: separate AI route, 18 works (13 product/web), career and design background, automation, Supabase, no size labels.');

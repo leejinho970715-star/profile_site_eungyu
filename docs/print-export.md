@@ -10,7 +10,7 @@ The print view reflects the current site. `assets/pdfs/lee-eungyu-profile-site.p
 2. Serve the repository at `http://127.0.0.1:4188/`, including correct SVG and ICO MIME types.
 3. Render `print.html` with Edge/Chromium's headless `--print-to-pdf` command, `--no-pdf-header-footer`, and an isolated temporary user-data directory. Wait for images to load (current 12s virtual-time budget).
 4. Run `python scripts/finalize-profile-pdf.py tmp/pdfs/raw.pdf assets/pdfs/lee-eungyu-profile-site.pdf`. It compresses embedded images without changing website assets and replaces local PDF resource URLs with public Vercel URLs.
-5. Render every PDF page with Poppler and check layout, images and text; verify A4 dimensions, page count, no local links, and all newly added content. The current expected count is 16; adjust deliberately after layout changes.
+5. Render every PDF page with Poppler and check layout, images and text; verify A4 dimensions, page count, no local links, and all newly added content. The current expected count is 17; adjust deliberately after layout changes.
 6. Run `node tests/content.cjs` and `node tests/print.cjs` before deploying.
 
 ## Automatic upload dates

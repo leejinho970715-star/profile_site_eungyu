@@ -41,7 +41,7 @@ writer.add_metadata({'/Title': '이은규 - UX/UI 프로필 포트폴리오', '/
 destination.parent.mkdir(parents=True, exist_ok=True)
 writer.write(destination)
 result = PdfReader(destination)
-assert len(result.pages) == 16, 'Unexpected pagination; inspect the rendered PDF.'
+assert len(result.pages) == 17, 'Unexpected pagination; inspect the rendered PDF.'
 uris = [str(a.get_object().get('/A', {}).get('/URI', '')) for page in result.pages for a in page.get('/Annots', [])]
 assert not any('127.0.0.1' in uri for uri in uris), 'Local URL left in PDF'
 print(f'PASS: {len(result.pages)} A4 pages, {len(uris)} links, {destination.stat().st_size:,} bytes')

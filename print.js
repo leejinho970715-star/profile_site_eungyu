@@ -122,10 +122,18 @@
       const resources = el('div', '', 'resource-links'); card.querySelectorAll('.case-actions a').forEach(a => resources.append(link(a))); featured.append(resources);
     });
 
-    const projects = [...source.querySelectorAll('.project')];
+    const product=source.querySelector('[data-personal-product]');
+    if(product){
+      const productPage=page('PERSONAL PRODUCT / DEMO', 'ENOTE-LABS · 이노트랩스');
+      productPage.append(image(product.querySelector('img'),'featured-image'));
+      product.querySelectorAll('.project-copy>p').forEach(p=>productPage.append(el('p',text(p),'page-note')));
+      const notes=el('div','','print-design-notes');notes.append(copy(product.querySelector('.design-notes dl')));productPage.append(notes);
+      const resources=el('div','','resource-links');resources.append(link(product.querySelector('.project-img')));resources.firstChild.textContent='제품 데모 살펴보기 ↗';productPage.append(resources);
+    }
+    const projects = [...source.querySelectorAll('.project:not([data-personal-product])')];
     for (let start = 0; start < projects.length; start += 4) {
       const archive = page('PROJECT ARCHIVE', `프로젝트 모아보기 ${start / 4 + 1} / ${Math.ceil(projects.length / 4)}`);
-      archive.append(el('p', '실무 8개(기업별 2묶음) · 개인 12개 · 팀 2개. 상세 설계 가설과 인터랙션은 웹사이트에서 확인할 수 있습니다.', 'page-note'));
+      archive.append(el('p', '실무 8개(기업별 2묶음) · 개인 13개(웹 12개·개인 프로덕트 1개) · 팀 2개. 상세 작업 기록과 인터랙션은 웹사이트에서 확인할 수 있습니다.', 'page-note'));
       const grid = el('div', '', 'archive-grid');
       projects.slice(start, start + 4).forEach(project => {
         const card = el('article', '', 'archive-card');

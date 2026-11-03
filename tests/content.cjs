@@ -6,7 +6,7 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 assert(html.includes('<b>8</b><span>실무 프로젝트<br>세부 항목 기준</span>'));
 assert(html.includes('01 실무 프로젝트 <b>8</b>'));
 assert(html.includes('aria-pressed="false">실무 8</button>'));
-assert(html.includes('aria-pressed="true">전체 22</button>'));
+assert(html.includes('aria-pressed="true">전체 23</button>'));
 assert(html.includes('실무 8개는 2개 기업 포트폴리오로 묶어 소개합니다.'));
 assert.equal((html.match(/class="intro-step(?: is-active)?"/g)||[]).length,4);
 assert(html.indexOf('id="main-visual"') < html.indexOf('id="featured"'));
@@ -16,8 +16,8 @@ assert(html.indexOf('id="process"') < html.indexOf('id="featured"'));
 assert.equal((html.match(/class="case-card"/g)||[]).length,3);
 for (const url of ['https://erptest-jet.vercel.app/', 'https://proposalweb-plum.vercel.app/']) assert.equal(html.split(`href="${url}"`).length - 1, 2, 'I-ONE links remain in the archive and company directory');
 assert(!/\d+(?:\.\d+)?\s*(?:MB|KB|GB)\b/.test(html));
-assert.equal((html.match(/class="design-notes"/g)||[]).length,19);
-assert.equal((html.match(/작업 의도 · 역할 · 결과 보기/g)||[]).length,19);
+assert.equal((html.match(/class="design-notes"/g)||[]).length,20);
+assert.equal((html.match(/작업 의도 · 역할 · 결과 보기/g)||[]).length,20);
 assert(!html.includes('설계 관점 · 가설 초안'));
 assert(html.includes('id="experience"') && html.includes('id="evidence"'));
 assert(html.includes('KH정보교육원'));
@@ -38,8 +38,8 @@ for(const title of ['서비스 · 프로덕트 기획','프로덕트 UX/UI 디�
 const introCss=fs.readFileSync(path.join(root,'intro.css'),'utf8');
 for(const match of introCss.matchAll(/url\("(assets\/[^\"]+)"\)/g)) assert(fs.existsSync(path.join(root,match[1])),`Missing CSS asset: ${match[1]}`);
 assert(!/faviog|favicon-generator|1OR2ymg7SXSJA9PBsSH4mOpVvsuBomlZ9/i.test(html));
-assert.equal((html.match(/class="project"/g) || []).length, 16);
-assert(html.includes('02 개인 프로젝트 <b>12</b>'));
+assert.equal((html.match(/class="project"/g) || []).length, 17);
+assert(html.includes('02 개인 프로젝트 <b>13</b>'));
 for (const [title, url, image] of [
 ['EMOTION LABS', 'https://emotion-labs.vercel.app/', 'assets/emotion-labs-v2.png'],
   ['UNKNOWN', 'https://unknown-eosin-seven.vercel.app/', 'assets/unknown-20260930.png'],
@@ -67,7 +67,7 @@ assert(!html.includes('1F2LgAqJVbchIqUzNDiqAiSnE5XYNs1sI'));
 assert(!html.includes('1Lksx22SdOy79sv8_UVfRO7Ye4VmF2l0_'));
 assert.equal((html.match(/href="assets\/pdfs\/lee-eungyu-n-seoul-tower-report.pdf"/g) || []).length, 3);
 const titles = [...html.matchAll(/<div class="project-copy reveal"><span>[^<]+<\/span><h3>([^<]+)<\/h3>/g)].map(m => m[1]);
-assert.deepEqual(titles, ['LKBROTHERS','I-ONE Softbank','GPTers Renewal','N Seoul Tower','Space World','SYNAPSE LABS','CLOUD LABS','UNUSUAL AGO','UNKNOWN','CONNECT LABS','EMOTION LABS','ORBIT ART MUSEUM','NOVA','HAXLAB','Airbnb Marketing','N서울타워 팀프로젝트']);
+assert.deepEqual(titles, ['LKBROTHERS','I-ONE Softbank','ENOTE-LABS (이노트랩스)','GPTers Renewal','N Seoul Tower','Space World','SYNAPSE LABS','CLOUD LABS','UNUSUAL AGO','UNKNOWN','CONNECT LABS','EMOTION LABS','ORBIT ART MUSEUM','NOVA','HAXLAB','Airbnb Marketing','N서울타워 팀프로젝트']);
 const directory = html.match(/<section class="internship-sites"[\s\S]*?<\/section>/)[0];
 const archive = html.match(/<div class="archive reveal">[^\n]+/)[0];
 assert(archive.includes('<span>KDT 프로젝트</span>'));
@@ -92,4 +92,4 @@ assert.deepEqual(directoryLinks, [
 ]);
 assert(html.indexOf('class="internship-sites"') > html.indexOf('id="internship-work"'));
 assert(html.indexOf('class="internship-sites"') < html.indexOf('id="personal-work"'));
-console.log('PASS: 16 projects, 10 company directory links, source order, assets, no FAVIOG references.');
+console.log('PASS: 17 projects, 10 company directory links, source order, assets, no FAVIOG references.');
