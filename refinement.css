@@ -150,3 +150,5 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--purple2);outline-of
 .ione-verification-note{color:var(--muted,#a3a0ad);font-size:16px;line-height:1.8;margin-top:28px;overflow-wrap:anywhere}
 
 .personal-product-heading{margin:38px 0 24px}.personal-product-heading h4{font-size:clamp(24px,3vw,32px);color:#c9b9f4;margin:0 0 12px}.personal-product-heading p{font-size:18px;color:#aaa8b7;line-height:1.7;overflow-wrap:anywhere}.personal-product-grid{margin-bottom:48px}.personal-product-grid .project-copy p{overflow-wrap:anywhere}
+
+.work [data-personal-product] .project-img{aspect-ratio:16/9}.work [data-personal-product] .project-img img{object-fit:contain;transform:none}
