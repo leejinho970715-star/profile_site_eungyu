@@ -118,7 +118,7 @@
       featured.append(el('p', text(card.querySelector('.case-tag')), 'kicker'), image(card.querySelector('img'), 'featured-image'), el('h3', text(card.querySelector('h4')), 'subheading'));
       const context = copy(card.querySelector('.case-content dl')); context.className = 'case-context'; featured.append(context);
       const notes = el('div', '', 'print-design-notes');
-      notes.append(el('h3', '설계 관점 · 가설 초안'), el('p', text(card.querySelector('.draft-notice')), 'draft-notice'), copy(card.querySelector('.design-notes dl'))); featured.append(notes);
+      notes.append(el('h3', '작업 의도 · 역할 · 결과'), copy(card.querySelector('.design-notes dl'))); featured.append(notes);
       const resources = el('div', '', 'resource-links'); card.querySelectorAll('.case-actions a').forEach(a => resources.append(link(a))); featured.append(resources);
     });
 
@@ -139,6 +139,16 @@
         card.append(resources); grid.append(card);
       }); archive.append(grid);
     }
+
+    const careerPage = page('SOCIAL EXPERIENCE', '사회 경험과 담당 업무');
+    const careerCards = el('div', '', 'print-career-list');
+    source.querySelectorAll('.career-grid article').forEach(card => careerCards.append(copy(card)));
+    careerPage.append(careerCards, el('p', text(source.querySelector('.evidence-source')), 'page-note'));
+    const evidencePage = page('INTENT / OUTPUT / EVIDENCE', '작업 의도와 확인한 결과');
+    const evidenceCards = el('div', '', 'print-evidence-list');
+    source.querySelectorAll('.outcome-grid article').forEach(card => {
+      const item=copy(card); card.querySelectorAll('p').forEach((p,i)=>{if(p.classList.contains('evidence-note'))item.querySelectorAll('p')[i].className='evidence-note';}); item.querySelectorAll('a').forEach(a=>a.href=new URL(a.getAttribute('href'), site).href); evidenceCards.append(item);
+    }); evidencePage.append(evidenceCards);
 
     const experience = page('EXPERIENCE & RECOGNITION', '실무 경험과 수상');
     const companyNotes = copy(source.querySelector('.experience-notes')); companyNotes.className = 'company-notes'; experience.append(companyNotes);

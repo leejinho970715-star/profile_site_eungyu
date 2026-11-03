@@ -13,6 +13,8 @@ assert.equal((html.match(/data-category="product"/g)||[]).length, 13);
 for (const title of ['GPTers Renewal','N Seoul Tower','Space World','SYNAPSE LABS','CLOUD LABS','UNKNOWN','CONNECT LABS','ORBIT ART MUSEUM','HAXLAB','N서울타워 팀프로젝트']) assert(html.includes(`<h3>${title}</h3>`));
 assert(html.includes('기획 · 디자인 · 개발 · 마케팅을 잇는'));
 assert(html.includes('사회복지 전공과 취업 매니저 경험을 통해'));
+assert(html.includes('통합 디자인 인턴 · 4개월</span><h3>엘케이브라더스'));
+assert(!html.includes('통합 디자인 인턴 · 2개월</span><h3>엘케이브라더스'));
 assert(!html.includes('IT 회사에서 웹기획·PM'));
 assert(html.includes('향후 확장 방향 · 수행 성과 아님'));
 assert(html.includes('N서울타워 팀프로젝트의 기획·PM'));
