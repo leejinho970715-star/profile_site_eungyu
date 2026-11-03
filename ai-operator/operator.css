@@ -94,3 +94,10 @@
 @media(max-width:480px){.career-grid article,.outcome-grid article{padding:20px}.career-grid h3,.outcome-grid h3{font-size:23px}.career-grid p,.outcome-grid p{font-size:16px}.evidence-metrics dd{font-size:23px}.career-evidence,.outcome-evidence{padding-top:52px;padding-bottom:52px}}
 
 .career-evidence>h2,.outcome-evidence>h2{font-family:NeoDunggeunmo,Pretendard,sans-serif}
+
+/* I-ONE problem-solving case: implemented changes and design intent. */
+.ione-study{padding-top:80px;padding-bottom:80px}.ione-study>h2{font-size:clamp(30px,3.5vw,48px);line-height:1.4;margin:0 0 24px;letter-spacing:-.04em}.ione-intro{font-size:19px;color:#bbbccc;line-height:1.8;max-width:1000px;margin:0 0 30px;word-break:keep-all;overflow-wrap:anywhere}.ione-improvements{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.ione-improvements article{min-width:0;padding:26px;border:1px solid #55536e;border-radius:18px;background:#121320}.ione-improvements span{font-size:14px;line-height:1.7;color:#b8b0e6}.ione-improvements h3{font-size:25px;line-height:1.5;margin:12px 0 20px;word-break:keep-all;overflow-wrap:anywhere}.ione-improvements p{font-size:17px;color:#bbbccc;line-height:1.8;margin:0 0 16px;word-break:keep-all;overflow-wrap:anywhere}.ione-improvements strong{display:block;color:#f0eef8;margin-bottom:4px}.ione-study-actions{display:flex;flex-wrap:wrap;gap:16px 28px;margin-top:20px}.growth-portfolio-link{max-width:100%;white-space:normal;text-align:center;overflow-wrap:anywhere}.footer{flex-wrap:wrap;gap:20px}
+@media(max-width:800px){.ione-improvements{grid-template-columns:minmax(0,1fr)}.ione-study{padding-top:60px;padding-bottom:60px}}
+@media(max-width:480px){.ione-improvements article{padding:20px}.ione-improvements h3{font-size:23px}.ione-improvements p{font-size:16px}.ione-study-actions{gap:12px}}
+
+.ione-verification-note{color:var(--muted,#a3a0ad);font-size:16px;line-height:1.8;margin-top:28px;overflow-wrap:anywhere}

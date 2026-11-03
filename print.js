@@ -140,6 +140,18 @@
       }); archive.append(grid);
     }
 
+    const ione = source.querySelector('#ione-renewal');
+    if (ione) {
+      const ionePage=page('DESIGN TO IMPACT / I-ONE SOFTBANK', '제품 이해를 돕는 디자인과 상담 전 탐색 설계');
+      ionePage.classList.add('print-ione');
+      ionePage.append(el('p', text(ione.querySelector('.ione-intro')), 'page-note'));
+      const changes=el('div','','print-ione-changes');
+      ione.querySelectorAll('.ione-improvements article').forEach(card=>changes.append(copy(card)));
+      const scope=el('p',text(ione.querySelector('.ione-verification-note')),'page-note');
+      const links=el('div','','resource-links');ione.querySelectorAll('.ione-study-actions a').forEach(a=>links.append(link(a)));
+      ionePage.append(changes,scope,links);
+    }
+
     const careerPage = page('SOCIAL EXPERIENCE', '사회 경험과 담당 업무');
     const careerCards = el('div', '', 'print-career-list');
     source.querySelectorAll('.career-grid article').forEach(card => careerCards.append(copy(card)));
