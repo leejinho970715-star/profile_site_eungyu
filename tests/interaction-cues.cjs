@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const path=require('node:path');
+const source=fs.readFileSync(path.join(__dirname,'..','interaction-cues.js'),'utf8');
+const fn=source.slice(source.indexOf('function outline('),source.indexOf('  function update()')).trim();
+const outline=vm.runInNewContext(`(${fn})`);
+const style=(tl,tr=tl,br=tl,bl=tl)=>({borderTopLeftRadius:tl,borderTopRightRadius:tr,borderBottomRightRadius:br,borderBottomLeftRadius:bl});
+const square=outline(100,40,style('0px'));
+assert(!square.includes('A'),'Pixel buttons keep square corners');
+const pill=outline(140,48,style('999px'));
+assert(pill.includes('A23.2,23.2'),'Pill radii clamp to half the actual height');
+const mixed=outline(150,60,style('18px','12px','6px','0px'));
+for(const radius of ['17.2','11.2','5.2'])assert(mixed.includes(`A${radius},${radius}`),'Individual corner radii are preserved');
+for(const shape of [square,pill,mixed,outline(160,60,style('50%'))])assert(!/NaN|Infinity/.test(shape));
+assert(!source.includes('.award-title'),'Awards are excluded from the animated-control selection');
+console.log('PASS: square, pill, percentage and asymmetric outlines; awards excluded.');

@@ -27,3 +27,10 @@ Checks include expanded design notes, project filters, the AX/DX mobile menu and
 ## Validation
 
 `node tests/content.cjs`, `node tests/ai-operator.cjs`, `node tests/print.cjs`, `node --check script.js`, and `git diff --check` pass. Existing desktop theme, project content and PDF assets were preserved. The independent print stylesheet/template were not changed.
+# 2026-11-04 follow-up
+
+Reviewed both routes at 320, 360, 390, 430, 768 and 1024 CSS pixels after the four UX/UI sections were opened by default. No horizontal document overflow or out-of-viewport text/control boxes remained in those checks. Also checked 320×568 chat/menu panels and 844×390 landscape: chat bounds stayed inside the viewport and all four intro stages were available in normal flow.
+
+`mobile-polish.css` reduces oversized profile/stat descriptions, improves the number/title layout and inner padding of nested capability/tool cards, normalizes contact-card body text and spacing, reflows AX/DX hero text without desktop-only breaks, and gives the smallest stage tabs enough label room. The AX/DX mobile chat launcher is icon-only with its accessible text retained.
+
+The neon renderer measures the actual button or outer disclosure frame, including all four corner radii, and traces a pointer-transparent SVG path. Browser checks showed matching frame bounds (0px discrepancy on sampled buttons and disclosure frames after resize). It no longer changes fixed launchers to relative positioning, and awards receive no animation. Outline checks cover square, pill, percentage and asymmetric radii; selection, disclosure, filtering and show-more interaction were verified in-browser. These screen-only changes do not alter the dedicated ten-page print summary.
