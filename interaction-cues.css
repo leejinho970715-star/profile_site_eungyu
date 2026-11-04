@@ -5,6 +5,8 @@
 .neon-cue path{fill:none;stroke-width:1.6px;vector-effect:non-scaling-stroke}
 .neon-cue-track{stroke:#ac9af4;opacity:.22}
 .neon-cue-runner{stroke:#d8ceff;stroke-linecap:round;stroke-dasharray:18 82;animation:cue-orbit 5s linear infinite;filter:drop-shadow(0 0 3px #a68aff)}
+/* Keep the same orbit visible over the operator page's thicker pixel borders. */
+.operator-page .neon-cue-runner{stroke-width:2.4px;stroke:#f0e9ff;filter:drop-shadow(0 0 4px #a68aff)}
 :is(.secondary-disclosure>summary,.design-notes>summary,.collection-more):hover{color:#eee8ff}
 :is(button[role="tab"],button[data-filter],button[data-stage],button[data-blueprint]):focus-visible{outline:2px solid #d6c6ff;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.neon-cue-runner{animation:none;stroke-dashoffset:-12}}
