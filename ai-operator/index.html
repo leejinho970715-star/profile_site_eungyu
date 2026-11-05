@@ -20,6 +20,8 @@
 <link rel="stylesheet" href="../interaction-cues.css?v=20261104-3">
 <script src="../interaction-cues.js?v=20261104-1" defer></script>
 <link rel="stylesheet" href="../mobile-polish.css?v=20261104-1">
+<link rel="stylesheet" href="../shortform.css?v=20261105-1">
+<script src="../shortform.js?v=20261105-1" defer></script>
 </head>
 <body class="operator-page">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -77,7 +79,47 @@
         <article class="work-card" data-category="product"><a class="work-cover" href="https://orbit-art-museum.vercel.app/" target="_blank" rel="noopener noreferrer"><img src="../assets/orbit-art-museum.png" width="1920" height="1080" alt="ORBIT ART MUSEUM 프로젝트 표지" loading="lazy"><span>라이브 사이트 ↗</span></a><div class="work-copy"><span class="card-number">PERSONAL / PRODUCT & WEB</span><h3>ORBIT ART MUSEUM</h3><p>디지털 미술 전시관을 주제로 한 3D 전시 웹 개발 프로젝트.</p></div></article>
       </div>
       <div class="archive-link"><p>디자인·개발·팀 프로젝트의 더 많은 결과물은<br>기존 UX/UI 포트폴리오에서 볼 수 있습니다.</p><a class="button" href="../index.html">기존 포트폴리오 둘러보기 ↗</a></div>
-    <button id="work-more" class="collection-more" type="button" aria-expanded="false" aria-controls="operator-project-grid">전체 작업 18개 보기</button></section><section id="capabilities" class="section shell" aria-labelledby="capabilities-title">
+    <button id="work-more" class="collection-more" type="button" aria-expanded="false" aria-controls="operator-project-grid">전체 작업 18개 보기</button></section>
+    <section id="shortform" class="section shell shortform" aria-labelledby="shortform-title">
+      <div class="shortform-heading"><p class="shortform-eyebrow">SHORT-FORM / AI VIDEO</p><h2 id="shortform-title">영상(숏폼) 제작 포트폴리오</h2><p>생성형 AI로 프레임별 이미지와 영상을 만들고, 대사·BGM·자막을 연결해 완성한 제품 소개 숏폼 4편입니다.</p></div>
+      <div class="shortform-grid">
+      <article class="shortform-card">
+        <video controls playsinline preload="none" poster="../assets/shorts/ione-all.jpg" width="720" height="1280" aria-label="I-ONE 제품 통합 숏폼 영상 재생" data-lenis-prevent>
+          <source src="../assets/shorts/ione-all.mp4" type="video/mp4">
+          <a href="../assets/shorts/ione-all.mp4">I-ONE 제품 통합 숏폼 영상 파일 열기</a>
+        </video>
+        <div class="shortform-caption"><p>제품 통합 소개</p><h3>I-ONE 제품 통합 숏폼</h3></div>
+      </article>
+      <article class="shortform-card">
+        <video controls playsinline preload="none" poster="../assets/shorts/wehago.jpg" width="720" height="1280" aria-label="WEHAGO 영상 재생" data-lenis-prevent>
+          <source src="../assets/shorts/wehago.mp4" type="video/mp4">
+          <a href="../assets/shorts/wehago.mp4">WEHAGO 영상 파일 열기</a>
+        </video>
+        <div class="shortform-caption"><p>제품별 소개 숏폼</p><h3>WEHAGO</h3></div>
+      </article>
+      <article class="shortform-card">
+        <video controls playsinline preload="none" poster="../assets/shorts/amaranth10.jpg" width="720" height="1280" aria-label="Amaranth 10 영상 재생" data-lenis-prevent>
+          <source src="../assets/shorts/amaranth10.mp4" type="video/mp4">
+          <a href="../assets/shorts/amaranth10.mp4">Amaranth 10 영상 파일 열기</a>
+        </video>
+        <div class="shortform-caption"><p>제품별 소개 숏폼</p><h3>Amaranth 10</h3></div>
+      </article>
+      <article class="shortform-card">
+        <video controls playsinline preload="none" poster="../assets/shorts/omniesol.jpg" width="720" height="1280" aria-label="OmniEsol 영상 재생" data-lenis-prevent>
+          <source src="../assets/shorts/omniesol.mp4" type="video/mp4">
+          <a href="../assets/shorts/omniesol.mp4">OmniEsol 영상 파일 열기</a>
+        </video>
+        <div class="shortform-caption"><p>제품별 소개 숏폼</p><h3>OmniEsol</h3></div>
+      </article>
+      </div>
+      <div class="shortform-process"><h3>숏폼 제작 작업 과정</h3><ol>
+        <li><span>01</span><div><h4>프레임별 이미지 생성</h4><p>GPT로 각 프레임에 사용할 이미지를 생성합니다.</p></div></li>
+        <li><span>02</span><div><h4>이미지를 영상으로 확장</h4><p>Grok으로 프레임별 영상을 생성합니다. 대사·BGM과 턴어라운드 이미지를 절대 참조하도록 하는 프롬프트를 작성합니다.</p></div></li>
+        <li><span>03</span><div><h4>영상 연결과 자막 생성</h4><p>프레임별 자막을 작성한 뒤 GPT로 생성 영상을 이어 붙이고, 각 프레임에 자막을 생성·적용합니다.</p></div></li>
+        <li><span>04</span><div><h4>최종 검토 및 편집</h4><p>연결된 영상과 자막을 최종 검토하고 편집합니다.</p></div></li>
+      </ol></div>
+    </section>
+<section id="capabilities" class="section shell" aria-labelledby="capabilities-title">
       <div class="section-heading"><div><p class="eyebrow">01 / CAPABILITIES</p><h2 id="capabilities-title">한 사람이 연결하는<br><em>여섯 가지 실행 역량.</em></h2></div><p>AI에게 맡길 일과 직접 판단할 일을 구분하고,<br>목적에 맞는 도구를 조합합니다.</p></div>
       <details class="secondary-disclosure"><summary>여섯 가지 역량 자세히 보기<span aria-hidden="true">＋</span></summary><div class="disclosure-body"><div class="capability-grid">
         <article><span class="card-number">01 / PLAN</span><h3>기획 · 정보 구조화</h3><p>사용자와 비즈니스 맥락을 이해하고, 요구사항과 서비스 흐름을 실행 가능한 작업으로 정리합니다.</p><ul class="tags"><li>리서치 보조</li><li>요구사항 정리</li><li>서비스 기획</li></ul></article>
