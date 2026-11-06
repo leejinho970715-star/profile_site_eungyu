@@ -66,3 +66,9 @@
 .work-card .secondary-disclosure[open]>summary{padding:14px}
 .work-card .secondary-disclosure[open]>.disclosure-body{padding:16px 14px 20px}
 @media(max-width:700px){.secondary-disclosure[open]>summary{padding:20px 16px}.secondary-disclosure[open]>.disclosure-body{padding:24px 16px 28px}.disclosure-body>.section-head{margin-bottom:26px}.capability .cap-sticky{padding:16px 0 30px}.disclosure-body .tools-intro,.disclosure-body .story-intro{margin:16px 0 30px}}
+.portfolio-perspective-note{flex-basis:100%;min-width:0;max-width:760px;margin:8px 0 0;color:#aaa7b9;font-size:14px;line-height:1.8;word-break:keep-all;overflow-wrap:break-word;font-family:Pretendard,sans-serif;font-weight:400;letter-spacing:0}
+.hero-actions>.portfolio-perspective-note{margin-top:4px}
+footer:has(>.portfolio-perspective-note){flex-wrap:wrap}
+footer>.portfolio-perspective-note{max-width:none;width:100%;margin-top:0}
+.operator-page .hero-copy>.portfolio-perspective-note{margin-top:20px}
+@media(max-width:600px){.portfolio-perspective-note{font-size:13px;line-height:1.85}}
