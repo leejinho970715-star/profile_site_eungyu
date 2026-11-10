@@ -72,3 +72,98 @@ footer:has(>.portfolio-perspective-note){flex-wrap:wrap}
 footer>.portfolio-perspective-note{max-width:none;width:100%;margin-top:0}
 .operator-page .hero-copy>.portfolio-perspective-note{margin-top:20px}
 @media(max-width:600px){.portfolio-perspective-note{font-size:13px;line-height:1.85}}
+
+.cheonri {
+  scroll-margin-top: 100px;
+}
+
+.cheonri-heading {
+  max-width: 760px;
+  margin-bottom: 28px;
+}
+
+.cheonri-heading h2 {
+  margin: 12px 0;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.25;
+  word-break: keep-all;
+}
+
+.cheonri-heading h2 span {
+  display: block;
+  margin-top: 6px;
+  font-size: .55em;
+}
+
+.cheonri-heading > p:last-child, .cheonri-process dd {
+  color: #b9bbce;
+  font-size: 16px;
+  line-height: 1.8;
+  word-break: keep-all;
+}
+
+.cheonri-gallery, .cheonri-process {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cheonri-gallery figure, .cheonri-process > div {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #55536e;
+  border-radius: 16px;
+  background: #11111b;
+}
+
+.operator-page :is(.cheonri-gallery figure, .cheonri-process > div) {
+  border-color: #66709f;
+  border-radius: 2px;
+  background: #111831;
+}
+
+.cheonri-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: #1e1e1e;
+}
+
+.cheonri-gallery figcaption, .cheonri-process > div {
+  padding: 16px 20px;
+}
+
+.cheonri-gallery h3, .cheonri-process dt {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.cheonri-gallery a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cheonri-gallery a:focus-visible {
+  outline: 2px solid #d8ceff;
+  outline-offset: -3px;
+}
+
+.cheonri-gallery figcaption span {
+  color: #d6caef;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cheonri-process { margin: 20px 0 0; }
+.cheonri-process dd { margin: 0; }
+
+@media (max-width: 700px) {
+  .cheonri-gallery, .cheonri-process { grid-template-columns: minmax(0, 1fr); }
+  .cheonri-gallery img { aspect-ratio: auto; }
+}
