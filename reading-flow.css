@@ -163,6 +163,44 @@ footer>.portfolio-perspective-note{max-width:none;width:100%;margin-top:0}
 .cheonri-process { margin: 20px 0 0; }
 .cheonri-process dd { margin: 0; }
 
+.portfolio-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(28px, 5vw, 80px);
+  scroll-margin-top: 100px;
+}
+
+.portfolio-summary-heading h2 {
+  margin: 16px 0 24px;
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+.portfolio-summary p {
+  margin: 0 0 16px;
+  color: #b9bbce;
+  font-size: 17px;
+  line-height: 1.9;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.portfolio-summary .eyebrow {
+  color: #b7a7dd;
+  font-size: 13px;
+}
+
+.portfolio-summary-body { min-width: 0; max-width: 860px; }
+.portfolio-summary-body > div + div { margin-top: 32px; padding-top: 28px; border-top: 1px solid #55536e; }
+.portfolio-summary-body h3 { margin: 0 0 16px; font-size: 21px; line-height: 1.5; word-break: keep-all; }
+
+@media (max-width: 700px) {
+  .portfolio-summary { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .portfolio-summary p { font-size: 16px; line-height: 1.85; }
+  .portfolio-summary-body h3 { font-size: 20px; }
+}
+
 @media (max-width: 700px) {
   .cheonri-gallery, .cheonri-process { grid-template-columns: minmax(0, 1fr); }
   .cheonri-gallery img { aspect-ratio: auto; }
