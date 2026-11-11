@@ -163,6 +163,29 @@ footer>.portfolio-perspective-note{max-width:none;width:100%;margin-top:0}
 .cheonri-process { margin: 20px 0 0; }
 .cheonri-process dd { margin: 0; }
 
+.cheonri-modal {
+  width: min(1500px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+  border: 1px solid #88809e;
+  border-radius: 16px;
+  color: #f0edf8;
+  background: #11111b;
+  cursor: zoom-out;
+}
+
+.cheonri-modal::backdrop { background: #05050ee6; }
+.cheonri-modal header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.cheonri-modal h2 { margin: 0; font-size: 20px; line-height: 1.5; }
+.cheonri-modal button { flex-shrink: 0; min-height: 44px; padding: 8px 16px; border: 1px solid #88809e; border-radius: 999px; color: inherit; background: #252133; font: inherit; cursor: pointer; }
+.cheonri-modal > img { display: block; width: 100%; max-height: calc(100dvh - 180px); object-fit: contain; }
+.cheonri-modal > p { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: #b9bbce; }
+.cheonri-modal button:focus-visible { outline: 2px solid #d8ceff; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .cheonri-modal { padding: 14px; width: calc(100% - 20px); }
+  .cheonri-modal h2 { font-size: 17px; }
+}
+
 .portfolio-summary {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
