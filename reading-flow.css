@@ -194,6 +194,7 @@ footer>.portfolio-perspective-note{max-width:none;width:100%;margin-top:0}
 .portfolio-summary-body { min-width: 0; max-width: 860px; }
 .portfolio-summary-body > div + div { margin-top: 32px; padding-top: 28px; border-top: 1px solid #55536e; }
 .portfolio-summary-body h3 { margin: 0 0 16px; font-size: 21px; line-height: 1.5; word-break: keep-all; }
+.channel-record p > strong { display: block; margin-bottom: 8px; color: #f0edf8; }
 
 @media (max-width: 700px) {
   .portfolio-summary { grid-template-columns: minmax(0, 1fr); gap: 16px; }

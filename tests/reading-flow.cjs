@@ -11,7 +11,10 @@ for(const html of [ux,ax]){
   assert(html.includes('interaction-cues.css'),'Unopened controls have a shared visual cue');
 }
 assert.equal((ux.match(/ open data-default-open/g)||[]).length,4,'The four requested UX/UI sections start open');
-assert(!/<details[^>]*\sopen(?:\s|>)/.test(ax),'AX/DX secondary records remain closed unless requested');
+assert.equal((ax.match(/ open data-default-open/g)||[]).length,2,'The two requested AX/DX sections start open');
+for(const title of ['여섯 가지 역량 자세히 보기','분야별 사용 도구 보기']){
+  assert(ax.includes(`<details class="secondary-disclosure" open data-default-open><summary>${title}`));
+}
 assert(!ux.includes('3,771회'),'Unrelated blog metrics do not appear on UX/UI');
 assert(ax.includes('channel-record'),'Channel record remains available on AX/DX');
 assert.equal((ux.match(/ data-overflow-project/g)||[]).length,10,'All additional personal projects remain reachable');
