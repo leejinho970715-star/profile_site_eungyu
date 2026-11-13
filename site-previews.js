@@ -42,7 +42,7 @@
     if (node.dataset.document) return {src:new URL(node.dataset.document,location.href).href,kind:'문서 미리보기',label};
     const href=node.getAttribute('href') || '';
     if (href.startsWith('mailto:') || node.id==='copy-email') return {src:asset('assets/contact-design-journal.png'),kind:'연락 안내',label};
-    if (/\/ai-operator\/?$/.test(href)) return {src:asset('ai-operator/pixel-operator.png'),kind:'AX/DX 이력서 미리보기',label};
+    if (/\/ai-operator\/?$/.test(href)) return {src:asset('ai-operator/pixel-operator.png'),kind:'서비스 기획·프로덕트 디자인 이력서 미리보기',label};
     if (href.includes('print.html') || href.includes('lee-eungyu-profile-site.pdf')) return {src:asset('assets/profile-20260924.png'),kind:'프로필 문서 미리보기',label};
     if (href && !href.startsWith('#') && destinations.has(normalize(href))) return {...destinations.get(normalize(href)),label};
     if (href.includes('.pdf')) {
