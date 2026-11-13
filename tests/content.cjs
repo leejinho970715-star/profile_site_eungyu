@@ -48,7 +48,7 @@ for (const [title, url, image] of [
   ['UNKNOWN', 'https://unknown-eosin-seven.vercel.app/', 'assets/unknown-20260930.png'],
   ['ORBIT ART MUSEUM', 'https://orbit-art-museum.vercel.app/', 'assets/orbit-art-museum.png'],
   ['NOVA', 'https://virtual-trading-platform-rho.vercel.app/nova/', 'assets/nova.png'],
-  ['HAXLAB', 'https://haxlab-ten.vercel.app/#/home', 'assets/haxlab.png'],
+  ['HAXLAB', 'https://haxlab-ten.vercel.app/', 'assets/haxlab.png'],
   ['CONNECT LABS', 'https://connect-labs-two.vercel.app/', 'assets/connect-labs.png']
 ]) {
   const card = [...html.matchAll(/<article class="project"[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]).find(c=>c.includes(`<h3>${title}</h3>`));
@@ -79,7 +79,7 @@ assert(archive.includes('N서울타워 팀프로젝트 결과보고서 PDF'));
 assert(archive.includes('assets/pdfs/lee-eungyu-n-seoul-tower-report.pdf'));
 assert.equal((archive.match(/<a /g)||[]).length, 2);
 const directoryLinks = [...directory.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*><span><strong>([^<]+)<\/strong>/g)].map(m => [m[2],m[1]]);
-assert.equal((directory.match(/data-og-image="assets\/site-previews\//g)||[]).length, 10);
+assert.equal((directory.match(/data-og-image="assets\/site-previews\//g)||[]).length, 12);
 for(const match of directory.matchAll(/data-og-image="([^"]+)"/g)) assert(fs.existsSync(path.join(root,match[1])));
 assert.deepEqual(directoryLinks, [
   ['SPLA LABS', 'https://spla-labs.vercel.app/'],

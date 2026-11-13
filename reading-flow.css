@@ -218,6 +218,8 @@ footer>.portfolio-perspective-note{max-width:none;width:100%;margin-top:0}
 .portfolio-summary-body > div + div { margin-top: 32px; padding-top: 28px; border-top: 1px solid #55536e; }
 .portfolio-summary-body h3 { margin: 0 0 16px; font-size: 21px; line-height: 1.5; word-break: keep-all; }
 .channel-record p > strong { display: block; margin-bottom: 8px; color: #f0edf8; }
+.company-sites { min-width: 0; padding: 24px; }
+@media (max-width: 700px) { .company-sites { padding: 20px 16px; } }
 
 .planning-role {
   position: relative;
