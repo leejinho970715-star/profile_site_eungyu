@@ -4,14 +4,13 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'ai-operator/index.html'), 'utf8');
 assert(html.includes('<title>AX/DX 프로덕트 디자이너 · AI 오퍼레이터 | 이은규</title>'));
-assert(html.includes('다양한 역량을 연결하여 결과를 만드는'));
-assert(html.includes('<em class="hero-profession">AX/DX 프로덕트 디자이너</em>'));
+assert(html.includes('<span>사용자를 이해하고,</span><em>서비스의 흐름과 화면을 설계합니다.</em>'));
 assert(html.includes('영상 · 콘텐츠 제작'));
 assert(html.includes('https://eight-tau-19.vercel.app/ai-operator/'));
 assert.equal((html.match(/class="work-card"/g)||[]).length, 18);
 assert.equal((html.match(/data-category="product"/g)||[]).length, 13);
 for (const title of ['GPTers Renewal','N Seoul Tower','Space World','SYNAPSE LABS','CLOUD LABS','UNKNOWN','CONNECT LABS','ORBIT ART MUSEUM','HAXLAB','N서울타워 팀프로젝트']) assert(html.includes(`<h3>${title}</h3>`));
-assert(html.includes('기획 · 디자인 · 개발 · 마케팅을 잇는'));
+assert(html.includes('웹·앱 서비스 기획 · AX/DX 프로덕트 디자인'));
 assert(html.includes('사회복지 전공과 취업 매니저 경험을 바탕으로'));
 assert(html.includes('통합 디자인 인턴 · 4개월</span><h3>엘케이브라더스'));
 assert(!html.includes('통합 디자인 인턴 · 2개월</span><h3>엘케이브라더스'));
@@ -34,7 +33,8 @@ for (const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
   assert(fs.existsSync(path.resolve(root, 'ai-operator', url)), `Missing local asset: ${url}`);
 }
 const main = fs.readFileSync(path.join(root, 'index.html'), 'utf8').replaceAll('\r\n','\n');
-assert(main.includes('논리적 설계 위에'));
+assert(main.includes('사용자를 이해하고,'));
+assert(main.includes('서비스의 흐름과 화면을 설계합니다.'));
 assert(main.includes('<span>Supabase</span>'));
 assert(!/\d+(?:\.\d+)?\s*(?:MB|KB|GB)\b/.test(main));
 console.log('PASS: separate AI route, 18 works (13 product/web), career and design background, automation, Supabase, no size labels.');
