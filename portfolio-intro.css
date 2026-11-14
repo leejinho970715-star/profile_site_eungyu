@@ -124,7 +124,7 @@ body { margin: 0; }
 }
 
 .space-card-operator { --accent: #b8d5ff; background: #121629; }
-.space-card-growth { --accent: #c2ef98; background: #102019; }
+.space-card-growth { --accent: #b9e7ff; background: #131529; }
 .space-card:hover { transform: translateY(-5px); border-color: var(--accent); }
 :is(.space-card, .space-motion):focus-visible { outline: 3px solid #eedfff; outline-offset: 4px; }
 
