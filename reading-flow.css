@@ -239,6 +239,17 @@ footer>.portfolio-perspective-note{max-width:none;width:100%;margin-top:0}
 .shared-hero-slogan > em { font-style: normal; }
 @media (max-width: 720px) { .hero h1.shared-hero-slogan { font-size: clamp(30px, 7.5vw, 48px); } }
 .service-planning { scroll-margin-top: 100px; }
+.ai-workflow { scroll-margin-top: 100px; }
+.ai-workflow-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0 0 24px; padding: 0; }
+.ai-workflow-steps li { padding: 14px; border: 1px dashed #66709f; font-size: 15px; line-height: 1.7; color: #c6f76f; }
+.ai-workflow-cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 24px; }
+.ai-workflow-cases article { min-width: 0; padding: 24px; border: 1px solid #66709f; background: #111831; }
+.ai-workflow-cases h3 { margin: 12px 0 18px; font-size: 24px; line-height: 1.5; word-break: keep-all; }
+.ai-workflow-cases p { color: #b9bbce; font-size: 16px; line-height: 1.85; margin: 0 0 18px; word-break: keep-all; overflow-wrap: break-word; }
+.ai-workflow-cases .ai-workflow-tools { color: #c6f76f; font-size: 14px; }
+.ai-workflow-cases .evidence-link { display: inline-block; padding-block: 10px; line-height: 1.6; }
+@media (max-width: 900px) { .ai-workflow-cases { grid-template-columns: minmax(0, 1fr); } .ai-workflow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .ai-workflow-steps { grid-template-columns: minmax(0, 1fr); } .ai-workflow-cases article { padding: 20px; } }
 .planning-heading { max-width: 850px; margin-bottom: 32px; }
 .planning-heading h2 { margin: 16px 0; font-size: clamp(28px, 3.5vw, 48px); line-height: 1.35; word-break: keep-all; }
 .planning-heading > p:last-child { color: #b9bbce; font-size: 17px; line-height: 1.8; }
