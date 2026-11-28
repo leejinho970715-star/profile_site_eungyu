@@ -13,7 +13,7 @@
 .shortform-arrows button:disabled{opacity:.35;cursor:default}
 .shortform :is(.shortform-grid,.shortform-arrows button):focus-visible{outline:2px solid #d8ceff;outline-offset:4px}
 .operator-page .shortform-arrows button{border-radius:2px;border-color:#66709f;background:#181f40}
-.shortform-card video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;background:#09090e}
+.shortform-card video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;object-position:center;background:#09090e}
 .shortform-caption{padding:18px}
 .shortform-caption p{margin:0 0 6px;color:#b6b3c2;font-size:14px;line-height:1.6}
 .shortform-caption h3{font-size:18px;line-height:1.5;margin:0;overflow-wrap:anywhere}
