@@ -7,8 +7,8 @@ assert(html.includes('<title>서비스 기획 · 프로덕트 디자인 · AI �
 assert(html.includes('<span>사용자를 이해하고,</span><em>서비스의 흐름과 화면을 설계합니다.</em>'));
 assert(html.includes('영상 · 콘텐츠 제작'));
 assert(html.includes('https://eight-tau-19.vercel.app/ai-operator/'));
-assert.equal((html.match(/class="work-card"/g)||[]).length, 19);
-assert.equal((html.match(/data-category="product"/g)||[]).length, 14);
+assert.equal((html.match(/class="work-card"/g)||[]).length, 20);
+assert.equal((html.match(/data-category="product"/g)||[]).length, 15);
 for (const title of ['GPTers Renewal','N Seoul Tower','Space World','SYNAPSE LABS','CLOUD LABS','UNKNOWN','CONNECT LABS','ORBIT ART MUSEUM','HAXLAB','N서울타워 팀프로젝트']) assert(html.includes(`<h3>${title}</h3>`));
 assert(html.includes('<p class="planning-role">서비스 기획 · 프로덕트 디자인 · AI 오퍼레이터</p>'));
 assert(html.includes('AI를 활용해 기획부터 구현까지 연결하는 <strong>이은규</strong>'));
@@ -38,4 +38,4 @@ assert(main.includes('사용자를 이해하고,'));
 assert(main.includes('서비스의 흐름과 화면을 설계합니다.'));
 assert(main.includes('<span>Supabase</span>'));
 assert(!/\d+(?:\.\d+)?\s*(?:MB|KB|GB)\b/.test(main));
-console.log('PASS: separate AI route, 19 works (14 product/web), career and design background, automation, Supabase, no size labels.');
+console.log('PASS: separate AI route, 20 works (15 product/web), career and design background, automation, Supabase, no size labels.');
