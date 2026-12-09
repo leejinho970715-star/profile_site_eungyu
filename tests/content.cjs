@@ -50,7 +50,7 @@ for (const [title, url, image] of [
   ['NOVA', 'https://virtual-trading-platform-rho.vercel.app/nova/', 'assets/nova.png'],
   ['HAXLAB', 'https://haxlab-ten.vercel.app/', 'assets/haxlab.png'],
   ['DID MALL', 'https://didmall.vercel.app/', 'assets/did-mall.webp'],
-  ['SYDM STUDIO', 'https://sydmstudio.vercel.app/', 'assets/site-previews/sydm-studio.png'],
+  ['SYDM STUDIO', 'https://sydmstudio.vercel.app/', 'assets/sydm-studio-cover.webp'],
   ['CONNECT LABS', 'https://connect-labs-two.vercel.app/', 'assets/connect-labs.png']
 ]) {
   const card = [...html.matchAll(/<article class="project"[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]).find(c=>c.includes(`<h3>${title}</h3>`));
