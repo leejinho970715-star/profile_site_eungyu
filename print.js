@@ -121,7 +121,7 @@
     const projects = [...source.querySelectorAll('.project:not([data-personal-product])')].filter(card=>!selectedLinks.has(card.querySelector('.project-img').getAttribute('href')));
     for (let start = 0; start < projects.length; start += 7) {
       const archive = page('PROJECT ARCHIVE', `프로젝트 모아보기 ${start / 7 + 1} / ${Math.ceil(projects.length / 7)}`);
-      archive.append(el('p', '실무 8개(기업별 2묶음) · 개인 15개(웹 14개·개인 프로덕트 1개) · 팀 2개. 상세 작업 기록과 인터랙션은 웹사이트에서 확인할 수 있습니다.', 'page-note'));
+      archive.append(el('p', '실무 8개(기업별 2묶음) · 개인 16개(웹 15개·개인 프로덕트 1개) · 팀 2개. 상세 작업 기록과 인터랙션은 웹사이트에서 확인할 수 있습니다.', 'page-note'));
       const grid = el('div', '', 'archive-grid compact-archive');
       projects.slice(start, start + 7).forEach(project => {
         const card = el('article', '', 'archive-card');
