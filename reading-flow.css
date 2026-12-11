@@ -279,3 +279,12 @@ footer>.portfolio-perspective-note{max-width:none;width:100%;margin-top:0}
   .cheonri-gallery, .cheonri-process { grid-template-columns: minmax(0, 1fr); }
   .cheonri-gallery img { aspect-ratio: auto; }
 }
+.capability-detail strong { display: block; margin-bottom: 6px; color: #ddd5f4; font-size: .94em; }
+.capability-sentence { display: block; }
+.capability-sentence + .capability-sentence { margin-top: 6px; }
+.capability-detail { margin-block: 18px 0; word-break: keep-all; overflow-wrap: anywhere; }
+.search-capability-notes { margin-top: 20px; }
+@media (max-width: 600px) {
+  .cap-list .capability-detail, .capability-grid .capability-detail { font-size: 16px; line-height: 1.85; }
+  .capability-detail strong { margin-bottom: 8px; }
+}
