@@ -5,7 +5,7 @@
 .game-ui-heading > p:last-child { color: #b6b3c2; font-size: 17px; line-height: 1.8; }
 .game-ui-card { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; gap: 32px; padding: 28px; border: 1px solid #55536e; border-radius: 20px; background: #12121c; }
 .game-ui-cover { display: block; overflow: hidden; border-radius: 12px; border: 1px solid #55536e; }
-.game-ui-cover img { display: block; width: 100%; height: auto; aspect-ratio: 1200/630; object-fit: cover; }
+.game-ui-cover img { display: block; width: 100%; height: auto; aspect-ratio: 1728/910; object-fit: cover; }
 .game-ui-copy { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
 .game-ui-copy > span { color: #b7a7dd; font-size: 12px; letter-spacing: .05em; }
 .game-ui-copy h3 { margin: 12px 0 20px; color: #e4dbff; font-size: 28px; line-height: 1.4; }
