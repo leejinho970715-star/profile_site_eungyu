@@ -18,3 +18,10 @@
 @media (max-width: 800px) { .game-ui-card { grid-template-columns: minmax(0,1fr); gap: 24px; padding: 22px; } }
 @media (max-width: 480px) { .game-ui-card { padding: 18px; gap: 22px; } .game-ui-copy h3 { font-size: 25px; } }
 @media print { .game-ui-card { background: white; border-color: #bbb; break-inside: avoid; } }
+
+/* Match the UX/UI section layout within the operator page. */
+.operator-page .game-ui-copy .inline-link { display: inline-block; padding: 10px 0; border-bottom: 1px solid #a99acb; color: #ddd2fa; font-weight: 600; text-decoration: none; }
+.operator-page .game-ui-copy .inline-link:hover { color: #fff; border-color: #fff; }
+.operator-page .game-ui-copy .inline-link:focus-visible { outline: 2px solid #d7c9f1; outline-offset: 4px; }
+.operator-page .game-ui-copy .game-ai-note { padding-top: 18px; border-top: 1px solid #55536e; margin-top: 20px; }
+.operator-page .game-ui-copy .game-ai-note strong { display: block; margin-bottom: 6px; color: #d7c9f1; }
