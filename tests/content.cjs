@@ -49,7 +49,7 @@ for (const [title, url, image] of [
   ['ORBIT ART MUSEUM', 'https://orbit-art-museum.vercel.app/', 'assets/orbit-art-museum.png'],
   ['NOVA', 'https://virtual-trading-platform-rho.vercel.app/nova/', 'assets/nova.png'],
   ['HAXLAB', 'https://haxlab-ten.vercel.app/', 'assets/haxlab.png'],
-  ['NEXA-ROBOTICS', 'https://nexa-robotics-three.vercel.app/', 'assets/nexa-robotics.webp'],
+  ['NEXA-ROBOTICS', 'https://nexa-robotics-three.vercel.app/', 'assets/nexa-robotics-20261216.webp'],
   ['RAILWAY POPUP', 'https://nsrp-next-leejinho970715-stars-projects.vercel.app/', 'assets/railway-popup.webp'],
   ['DID MALL', 'https://didmall.vercel.app/', 'assets/did-mall.webp'],
   ['SYDM STUDIO', 'https://sydmstudio.vercel.app/', 'assets/sydm-studio-cover.webp'],
