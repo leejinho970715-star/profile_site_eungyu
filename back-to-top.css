@@ -6,4 +6,20 @@
 .back-to-top-nav[hidden] { display: none !important; }
 .operator-page .back-to-top { border: 2px solid #b9b8ef; border-radius: 2px; background: #252b53; color: #e8ffc4; font-family: NeoDunggeunmo,Pretendard,sans-serif; box-shadow: 3px 3px 0 #080b18; }
 .operator-page .back-to-top:hover { background: #373e6a; }
+@media (max-width: 800px) {
+  header.nav { background: #0c0b14f5; }
+  .nav > .back-to-top-nav, .operator-page .header > .back-to-top-nav { display: block; position: static; flex: 0 0 44px; width: 44px; margin: 0 0 0 auto; z-index: auto; }
+  .nav > .back-to-top-nav[hidden], .operator-page .header > .back-to-top-nav[hidden] { display: block !important; visibility: hidden; pointer-events: none; }
+  .back-to-top { width: 44px; height: 44px; border-radius: 12px; box-shadow: none; font-size: 10px; }
+  .back-to-top > span:first-child { font-size: 19px; }
+  .operator-page .header { position: sticky; top: 0; z-index: 91; background: #10162cf5; padding-block: 12px; gap: 10px; }
+  .operator-page .header .menu-toggle { margin-left: 0; padding-inline: 10px; }
+  .operator-page .header .brand { min-width: 0; gap: 8px; }
+  .operator-page .header .brand > span { font-size: 12px; }
+  .operator-page .header .brand img { width: 28px; height: 28px; }
+  .operator-page .mobile-menu { position: fixed; top: 70px; left: var(--space); right: var(--space); width: auto; margin: 0; z-index: 92; max-height: calc(100dvh - 86px); overflow-y: auto; }
+}
+@media (max-width: 380px) {
+  .operator-page .header .brand small { display: none; }
+}
 @media print { .back-to-top-nav { display: none !important; } }
