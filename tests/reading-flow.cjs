@@ -17,7 +17,7 @@ for(const title of ['여섯 가지 역량 자세히 보기','분야별 사용 �
 }
 assert(!ux.includes('3,771회'),'Unrelated blog metrics do not appear on UX/UI');
 assert(ax.includes('channel-record'),'Channel record remains available on AX/DX');
-assert.equal((ux.match(/ data-overflow-project/g)||[]).length,14,'All additional personal projects remain reachable');
+assert.equal((ux.match(/ data-overflow-project/g)||[]).length,15,'All additional personal projects remain reachable');
 assert.equal((ax.match(/ data-priority/g)||[]).length,6,'Six varied AX/DX examples appear first');
 const print=fs.readFileSync(path.join(root,'print.js'),'utf8');
 assert(print.includes('selectedLinks.has'),'Printed archive omits repeated selected projects');
