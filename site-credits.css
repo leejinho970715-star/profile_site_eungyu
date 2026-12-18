@@ -1,0 +1,17 @@
+.site-credits {
+  min-width: 0;
+  max-width: 100%;
+  color: inherit;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: .02em;
+  overflow-wrap: anywhere;
+}
+.site-credits p { margin: 0; }
+.intro-credits {
+  position: relative;
+  padding: 20px 24px 28px;
+  color: #c4c1cc;
+  text-align: center;
+}
