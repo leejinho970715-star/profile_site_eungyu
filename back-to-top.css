@@ -7,6 +7,14 @@
 .operator-page .back-to-top { border: 2px solid #b9b8ef; border-radius: 2px; background: #252b53; color: #e8ffc4; font-family: NeoDunggeunmo,Pretendard,sans-serif; box-shadow: 3px 3px 0 #080b18; }
 .operator-page .back-to-top:hover { background: #373e6a; }
 @media (max-width: 800px) {
+  header.nav > .chat-launcher, .operator-page .header > .operator-chat-launcher { position: static; inset: auto; flex: 0 0 44px; width: 44px; height: 44px; min-height: 44px; padding: 5px; margin: 0 0 0 auto; gap: 0; justify-content: center; box-shadow: none; }
+  header.nav > .chat-launcher img { width: 32px; height: 32px; }
+  .operator-page .header > .operator-chat-launcher .pixel-bot { width: 28px; height: 28px; flex: 0 0 28px; }
+  header.nav > .chat-launcher span, .operator-page .header > .operator-chat-launcher > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nav > .chat-launcher + .back-to-top-nav, .operator-page .header > .operator-chat-launcher + .back-to-top-nav { margin-left: 8px; }
+  .operator-page .header .brand { flex: 1 1 auto; }
+  .operator-page .header .brand small { display: none; }
+  header.nav { column-gap: 8px; }
   header.nav { background: #0c0b14f5; }
   .nav > .back-to-top-nav, .operator-page .header > .back-to-top-nav { display: block; position: static; flex: 0 0 44px; width: 44px; margin: 0 0 0 auto; z-index: auto; }
   .nav > .back-to-top-nav[hidden], .operator-page .header > .back-to-top-nav[hidden] { display: block !important; visibility: hidden; pointer-events: none; }

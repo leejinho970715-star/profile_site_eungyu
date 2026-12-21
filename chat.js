@@ -29,7 +29,7 @@
     const reply = document.createElement('div');
     reply.className = 'chat-bubble';
     const message = document.createElement('p');
-    message.textContent = text;
+    message.textContent = text.replace(/다\.\s+/g, '다.\n');
     const link = document.createElement('a');
     link.textContent = label + ' ↗';
     link.href = href;

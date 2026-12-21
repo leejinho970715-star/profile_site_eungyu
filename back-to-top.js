@@ -8,11 +8,15 @@
   const mobile = matchMedia('(max-width: 800px)');
   const header = document.querySelector('header.nav,header.header');
   const originalParent = navigation.parentNode;
+  const launcherParent = launcher?.parentNode;
+  const launcherSibling = launcher?.nextSibling;
   function mount() {
     if (mobile.matches && header) {
       header.insertBefore(navigation, header.querySelector('.menu-toggle'));
+      if (launcher) header.insertBefore(launcher, navigation);
     } else {
       originalParent.append(navigation);
+      if (launcher && launcherParent) launcherParent.insertBefore(launcher, launcherSibling);
     }
     position();
   }

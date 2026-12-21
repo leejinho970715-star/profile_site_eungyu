@@ -1,4 +1,5 @@
 /* Small-screen spacing and readable nested cards. */
+.chat-bubble p, .operator-chat-bubble p { white-space: pre-line; }
 [data-character-project] .project-copy > p,
 [data-character-project] .work-copy > p {
  margin: 0;

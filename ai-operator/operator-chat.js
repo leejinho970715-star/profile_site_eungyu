@@ -20,7 +20,7 @@
     const [text,label,href]=answers[button.dataset.guide];
     const question=document.createElement('p');question.className='operator-chat-bubble operator-chat-question';question.textContent=button.textContent;
     const reply=document.createElement('div');reply.className='operator-chat-bubble';
-    const message=document.createElement('p');message.textContent=text;
+    const message=document.createElement('p');message.textContent=text.replace(/다\.\s+/g,'다.\n');
     const link=document.createElement('a');link.href=href;link.textContent=label+' ↗';
     if(href.includes('.pdf')){link.target='_blank';link.rel='noopener noreferrer';}
     if(href.startsWith('#'))link.addEventListener('click',()=>open(false));
