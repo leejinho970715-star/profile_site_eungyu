@@ -19,7 +19,7 @@
     if (!destinations.has(normalize(link.href)) || link.dataset.ogImage) destinations.set(normalize(link.href), entry);
   });
   destinations.set(normalize('https://haxlab-ten.vercel.app/'), {src:asset('assets/site-previews/haxlab.png'),kind:'OG IMAGE'});
-  const files = {'lee-eungyu-ione-softbank.pdf':'ione-cover-full-20260923.png','lee-eungyu-lkbrothers.pdf':'lkbrothers-202609.webp','lee-eungyu-personal.pdf':'profile-20260924.png','lee-eungyu-n-seoul-tower-report.pdf':'n-seoul-team.webp','lee-eungyu-airbnb-marketing.pdf':'airbnb.webp'};
+  const files = {'lee-eungyu-ione-softbank.pdf':'ione-cover-full-20260923.png','lee-eungyu-lkbrothers.pdf':'lkbrothers-202609.webp','lee-eungyu-n-seoul-tower-report.pdf':'n-seoul-team.webp','lee-eungyu-airbnb-marketing.pdf':'airbnb.webp'};
   // Discover PDF cover artwork from existing cards instead of guessing filenames.
   document.querySelectorAll('.project, .experience-list article').forEach(card => {
     const art=card.querySelector('img');

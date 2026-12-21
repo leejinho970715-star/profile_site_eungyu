@@ -6,7 +6,7 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 assert(html.includes('<b>8</b><span>실무 프로젝트<br>세부 항목 기준</span>'));
 assert(html.includes('01 실무 프로젝트 <b>8</b>'));
 assert(html.includes('aria-pressed="false">실무 8</button>'));
-assert(html.includes('aria-pressed="true">전체 28</button>'));
+assert(html.includes('aria-pressed="true">전체 29</button>'));
 assert(html.includes('실무 8개는 2개 기업 포트폴리오로 묶어 소개합니다.'));
 assert.equal((html.match(/class="intro-step(?: is-active)?"/g)||[]).length,4);
 assert(html.indexOf('id="main-visual"') < html.indexOf('id="featured"'));
@@ -41,8 +41,8 @@ for(const title of ['서비스 · 프로덕트 기획','프로덕트 UX/UI 디�
 const introCss=fs.readFileSync(path.join(root,'intro.css'),'utf8');
 for(const match of introCss.matchAll(/url\("(assets\/[^\"]+)"\)/g)) assert(fs.existsSync(path.join(root,match[1])),`Missing CSS asset: ${match[1]}`);
 assert(!/faviog|favicon-generator|1OR2ymg7SXSJA9PBsSH4mOpVvsuBomlZ9/i.test(html));
-assert.equal((html.match(/class="project"/g) || []).length, 22);
-assert(html.includes('02 개인 프로젝트 <b>18</b>'));
+assert.equal((html.match(/class="project"/g) || []).length, 23);
+assert(html.includes('02 개인 프로젝트 <b>19</b>'));
 for (const [title, url, image] of [
 ['EMOTION LABS', 'https://emotion-labs.vercel.app/', 'assets/emotion-labs-v2.png'],
   ['UNKNOWN', 'https://unknown-eosin-seven.vercel.app/', 'assets/unknown-20260930.png'],
@@ -67,7 +67,7 @@ for (const url of ['https://gpters-khaki.vercel.app/', 'https://n-seoul-main.ver
   assert(html.includes(`href="${url}"`), `Missing updated link: ${url}`);
 }
 for (const id of ['1Y1zDJps_9hbn9HsMFzslLdpoSL1ibTar', '1BS1de4a1T29yio-ib_vo8mzGgqly-SOj', '1HDqLg0HnyHBdH3jc2grOX9untQFQ4SlC']) assert(!html.includes(id));
-for (const [label, file] of [['LKBROTHERS', 'lee-eungyu-lkbrothers.pdf'], ['I-ONE Softbank', 'lee-eungyu-ione-softbank.pdf'], ['KDT 개인 프로젝트 PDF', 'lee-eungyu-personal.pdf'], ['Airbnb Marketing', 'lee-eungyu-airbnb-marketing.pdf'], ['N서울타워 결과보고서', 'lee-eungyu-n-seoul-tower-report.pdf']]) {
+for (const [label, file] of [['LKBROTHERS', 'lee-eungyu-lkbrothers.pdf'], ['I-ONE Softbank', 'lee-eungyu-ione-softbank.pdf'], ['Airbnb Marketing', 'lee-eungyu-airbnb-marketing.pdf'], ['N서울타워 결과보고서', 'lee-eungyu-n-seoul-tower-report.pdf']]) {
   assert(html.replace(/\?v=\d+(?=")/g, '').includes(`href="assets/pdfs/${file}" target="_blank"`), `Missing direct PDF: ${label}`);
   assert.equal(fs.readFileSync(path.join(root, 'assets/pdfs', file)).subarray(0, 5).toString(), '%PDF-');
 }
@@ -75,14 +75,16 @@ assert(!html.includes('1F2LgAqJVbchIqUzNDiqAiSnE5XYNs1sI'));
 assert(!html.includes('1Lksx22SdOy79sv8_UVfRO7Ye4VmF2l0_'));
 assert.equal((html.match(/href="assets\/pdfs\/lee-eungyu-n-seoul-tower-report.pdf"/g) || []).length, 3);
 const titles = [...html.matchAll(/<div class="project-copy reveal"><span>[^<]+<\/span><h3>([^<]+)<\/h3>/g)].map(m => m[1]);
-assert.deepEqual(titles, ['LKBROTHERS','I-ONE Softbank','ENOTE-LABS (이노트랩스)','GPTers Renewal','N Seoul Tower','Space World','SYNAPSE LABS','CLOUD LABS','UNUSUAL AGO','UNKNOWN','CONNECT LABS','EMOTION LABS','ORBIT ART MUSEUM','NOVA','HAXLAB','SYDM STUDIO','DID MALL','RAILWAY POPUP','NEXA-ROBOTICS','우동한사발','Airbnb Marketing','N서울타워 팀프로젝트']);
+assert.deepEqual(titles, ['LKBROTHERS','I-ONE Softbank','ENOTE-LABS (이노트랩스)','GPTers Renewal','N Seoul Tower','Space World','SYNAPSE LABS','CLOUD LABS','UNUSUAL AGO','UNKNOWN','CONNECT LABS','EMOTION LABS','ORBIT ART MUSEUM','NOVA','HAXLAB','SYDM STUDIO','DID MALL','RAILWAY POPUP','NEXA-ROBOTICS','우동한사발','Roomly','Airbnb Marketing','N서울타워 팀프로젝트']);
 const directory = html.match(/<section class="internship-sites"[\s\S]*?<\/section>/)[0];
 const archive = html.match(/<div class="archive reveal">[^\n]+/)[0];
 assert(archive.includes('<span>KDT 프로젝트</span>'));
-assert(archive.includes('KDT 개인 프로젝트 PDF'));
+assert(!html.includes('lee-eungyu-personal.pdf'));
+assert(html.includes('href="https://roomly-three-rouge.vercel.app/"'));
+assert(html.includes('src="assets/roomly-cover.png"'));
 assert(archive.includes('N서울타워 팀프로젝트 결과보고서 PDF'));
 assert(archive.includes('assets/pdfs/lee-eungyu-n-seoul-tower-report.pdf'));
-assert.equal((archive.match(/<a /g)||[]).length, 2);
+assert.equal((archive.match(/<a /g)||[]).length, 1);
 const directoryLinks = [...directory.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*><span><strong>([^<]+)<\/strong>/g)].map(m => [m[2],m[1]]);
 assert.equal((directory.match(/data-og-image="assets\/site-previews\//g)||[]).length, 12);
 for(const match of directory.matchAll(/data-og-image="([^"]+)"/g)) assert(fs.existsSync(path.join(root,match[1])));
@@ -102,4 +104,4 @@ assert.deepEqual(directoryLinks, [
 ]);
 assert(html.indexOf('class="internship-sites"') > html.indexOf('id="internship-work"'));
 assert(html.indexOf('class="internship-sites"') < html.indexOf('id="personal-work"'));
-console.log('PASS: 22 projects, 12 company directory links, source order, assets, no FAVIOG references.');
+console.log('PASS: 23 projects, 12 company directory links, source order, assets, no FAVIOG references.');
