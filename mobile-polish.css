@@ -1,4 +1,17 @@
 /* Small-screen spacing and readable nested cards. */
+[data-character-project] .project-copy > p,
+[data-character-project] .work-copy > p {
+ margin: 0;
+ line-height: 1.8;
+ word-break: keep-all;
+ overflow-wrap: anywhere;
+}
+[data-character-project] .project-copy > p + p,
+[data-character-project] .work-copy > p + p { margin-top: 12px; }
+@media(max-width:720px){
+ [data-character-project] .project-copy > p,
+ [data-character-project] .work-copy > p { font-size: 15px; }
+}
 @media(max-width:720px){
  body:not(.operator-page) .body{font-size:17px;line-height:1.85;word-break:keep-all;overflow-wrap:anywhere}
  .stats{margin:28px 0;gap:18px}
