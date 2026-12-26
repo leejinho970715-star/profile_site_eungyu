@@ -94,7 +94,7 @@ assert.deepEqual(directoryLinks, [
   ['TODL', 'https://splalabs.xyz/todl'],
   ['엘케이브라더스', 'https://lkbrothers.vercel.app/'],
   ['Tissue Box','https://spla-labs.vercel.app/tissue-box.html'],
-  ['뉴스레터','http://mi0307.dothome.co.kr/Spla%20Labs_news%20Letter%28en%29/index.html'],
+  ['SPLA LABS 뉴스레터','https://leejinho970715-star.github.io/SPLA-LABS/newsletter/'],
   ['AX/DX 레벨 체크리스트', 'https://axdx-test.vercel.app/'],
   ['아이원디지털웨어', 'https://digital-ware-two.vercel.app/'],
   ['아이원소프트뱅크', 'https://soft-bank-beta.vercel.app/'],
