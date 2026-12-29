@@ -34,8 +34,8 @@ for (const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
   assert(fs.existsSync(path.resolve(root, 'ai-operator', url)), `Missing local asset: ${url}`);
 }
 const main = fs.readFileSync(path.join(root, 'index.html'), 'utf8').replaceAll('\r\n','\n');
-assert(main.includes('사용자를 이해하고,'));
-assert(main.includes('서비스의 흐름과 화면을 설계합니다.'));
+assert(main.includes('서비스를 기획하고,'));
+assert(main.includes('사용 경험을 디자인합니다.'));
 assert(main.includes('<span>Supabase</span>'));
 assert(!/\d+(?:\.\d+)?\s*(?:MB|KB|GB)\b/.test(main));
 console.log('PASS: separate AI route, 27 works (22 product/web), career and design background, automation, Supabase, no size labels.');
