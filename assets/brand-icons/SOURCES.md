@@ -29,3 +29,7 @@ Trademarks belong to their respective owners. Icons identify tools used by the p
 The new marketing group reuses the existing tool-group, tool-item and 44px tool-icon patterns. It spans both columns on desktop and wraps its non-interactive labeled badges on smaller screens. No theme recoloring is applied to service logos.
 
 Supabase (2026-10-28): official vector logo from https://raw.githubusercontent.com/supabase/supabase/master/apps/www/public/images/supabase-logo-icon.svg. The same unmodified local SVG is used in both portfolios. No database or backend service configuration was changed.
+
+Pickle and Muse (2026-12-30) — unchanged official site icons for the AI tools list.
+- Pickle: https://www.pickle.com/favicon.png
+- Muse: https://muse.ai/images/favicon/app-squiggle.svg

@@ -140,3 +140,6 @@
  .eyebrow, .overline, .company-sites header > span,
  .project-copy > span, .archive > div > span, .work-group-head > span {letter-spacing:.05em;}
 }
+
+.tool-icon.ti-pickle{background-image:url("assets/brand-icons/pickle.png");border-width:2px}
+.tool-icon.ti-muse{background-image:url("assets/brand-icons/muse.svg");border-width:4px}
