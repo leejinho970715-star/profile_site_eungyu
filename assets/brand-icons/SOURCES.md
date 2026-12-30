@@ -33,3 +33,6 @@ Supabase (2026-10-28): official vector logo from https://raw.githubusercontent.c
 Pickle and Muse (2026-12-30) — unchanged official site icons for the AI tools list.
 - Pickle: https://www.pickle.com/favicon.png
 - Muse: https://muse.ai/images/favicon/app-squiggle.svg
+
+- Neon: https://neon.com/brand/neon-logomark-light-color.svg
+- Threads: https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/threads.svg (Simple Icons)

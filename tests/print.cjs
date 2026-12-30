@@ -19,7 +19,9 @@ assert(css.includes('.print-toolbar,#print-status,noscript{display:none!importan
 assert(html.includes('<h3>온라인 마케팅 채널 자동화</h3>'));
 assert.equal((html.match(/class="tool-group(?: tool-group-marketing)? reveal"/g) || []).length, 5);
 const marketing = html.match(/<article class="tool-group tool-group-marketing reveal">[\s\S]*?<\/article>/)[0];
-for (const label of ['네이버 블로그', '인스타그램', 'X', '링크드인', 'Buffer', 'Codex']) assert(marketing.includes(`<span>${label}</span>`));
+for (const label of ['네이버 블로그', '인스타그램', 'Threads', 'MUSE', 'X', '링크드인', 'Buffer', 'Codex']) assert(marketing.includes(`<span>${label}</span>`));
 assert(html.includes('<span>Higgsfield</span>'));
-for (const file of ['codex-terminal.svg', 'higgsfield.svg', 'naver-blog.ico', 'instagram.png', 'x.png', 'linkedin.png', 'buffer.png']) assert(fs.existsSync(path.join(root, 'assets/brand-icons', file)));
+for (const file of ['codex-terminal.svg', 'higgsfield.svg', 'naver-blog.ico', 'instagram.png', 'x.png', 'linkedin.png', 'buffer.png', 'threads.svg', 'muse.svg', 'pickle.png', 'neon.svg']) assert(fs.existsSync(path.join(root, 'assets/brand-icons', file)));
+assert(marketing.includes('대시보드') && marketing.includes('성과 관리'));
+assert(html.includes('<span>Supabase</span></div><div class="tool-item"><i class="tool-icon ti-neon'));
 console.log('PASS: PDF and print entrypoints, document readiness, A4 styles, marketing and icon assets.');
