@@ -1,0 +1,27 @@
+.index-name{margin:12px auto 0;color:#e7deff;font-weight:600;letter-spacing:-.03em;font-size:clamp(17px,1.6vw,24px)}
+@media(max-width:700px){.space-card .space-thumbnail{aspect-ratio:2.45}.space-thumbnail img{object-position:center 44%}}
+.more-proof{width:min(90%,1300px);margin:18px auto;min-width:0}
+.more-proof>summary{cursor:pointer;font-size:clamp(15px,1.2vw,19px);font-weight:600;color:inherit;list-style:none;border:1px solid #a599ca61;display:flex;align-items:center;justify-content:space-between;gap:10px;line-height:1.45;border-radius:18px;padding:18px 22px;word-break:keep-all}
+.more-proof>summary::-webkit-details-marker{display:none}
+.more-proof>summary:after{content:'＋';font-size:20px}
+.more-proof[open]>summary:after{content:'−'}
+.more-proof>summary:hover{background:#a599ca17}
+.more-proof>.section{max-width:100%;padding-block:54px}
+.more-proof.extra-grid{grid-column:1/-1;width:100%}
+.extra-grid[open]{display:grid;gap:28px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.extra-grid summary{grid-column:1/-1}
+#fashion-lab{touch-action:pan-y pinch-zoom}
+#fashion-lab .brand-tabs{display:grid;grid-template-columns:1fr 1.35fr 1.18fr;gap:5px;margin:18px 0}
+.brand-tabs button{border:1px solid #a599ca61;background:transparent;color:inherit;padding:9px 2px;font-size:clamp(11px,1vw,14px);line-height:1.2;min-height:44px;letter-spacing:-.04em;border-radius:14px;cursor:pointer;font-family:inherit;font-weight:650}
+.brand-tabs button[aria-selected=true]{background:#c6b7fc;color:#121119}
+.brand-panel[hidden]{display:none!important}
+.brand-panel p{font-size:15px;line-height:1.65;word-break:keep-all;margin:16px 0;color:#dfdce8}
+#fashion-lab h3{overflow-wrap:anywhere}
+#story,.section.capability,#tools:has(>.secondary-disclosure){padding-block:20px;min-height:auto}
+@media(min-width:761px) and (max-width:1000px){#featured .featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.extra-grid[open]{grid-template-columns:1fr}#fashion-lab .case-content{padding-inline:15px}.more-proof>summary{padding:14px 16px}}
+@media print{.more-proof>summary{display:none}#fashion-lab .brand-panel[hidden]{display:block!important}.brand-tabs{display:none!important}}
+
+@media(min-width:761px){#operator-project-grid:has(>.work-card[data-priority]:not([hidden])):not(:has(>.work-card:not([data-priority]):not([hidden]))){grid-template-columns:repeat(2,minmax(0,1fr))}}
+.brand-tabs button:focus-visible{outline:2px solid white;outline-offset:2px}
+@media(max-width:500px){.hero .planning-role br{display:none}.hero .planning-role{word-break:keep-all;text-wrap:pretty}.hero .planning-role br+*{margin-left:.2em}}

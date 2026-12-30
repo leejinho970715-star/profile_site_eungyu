@@ -62,7 +62,7 @@
     const cover = page('PROFILE PORTFOLIO', '이은규');
     cover.classList.add('cover-page');
     cover.append(el('p', '서비스 기획자 · UX/UI 디자이너', 'cover-role'));
-    cover.append(el('p', '논리적 설계 위에\n감각을 더하는 디자인.', 'cover-statement'));
+    cover.append(el('p', '사용자의 문제를 발견하고,\n서비스로 해결합니다.', 'cover-statement'));
     cover.append(image(source.querySelector('.hero-astronaut img'), 'cover-astronaut'));
     cover.append(el('p', 'AI 업무 자동화 · 온라인 마케팅 채널 운영 · 성과 관리 대시보드 제작', 'cover-quote'));
     cover.append(el('p', '사용자가 어디서 망설이는지 살펴보고 서비스의 흐름과 화면을 설계합니다. 출시 후에는 AI로 블로그와 SNS 콘텐츠 제작을 돕고, 검토한 글은 예약 발행합니다. 채널별 지표를 자동으로 집계하는 대시보드를 만들어 다음 콘텐츠의 주제와 형식을 정합니다.', 'cover-intro'));
@@ -113,6 +113,7 @@
       const context = copy(card.querySelector('.case-content dl')); context.className = 'case-context'; featured.append(context);
       const notes = el('div', '', 'print-design-notes');
       notes.append(el('h3', '작업 의도 · 역할 · 결과'), copy(card.querySelector('.design-notes dl'))); featured.append(notes);
+      if(card.id==='fashion-lab')featured.append(el('p','DID MALL · 해체주의 룩북 / UNUSUAL AGO · MBTI 유형 / MOOD WEAR · 감정 기반 코디','page-note'));
       const resources = el('div', '', 'resource-links'); card.querySelectorAll('.case-actions a').forEach(a => resources.append(link(a))); featured.append(resources);
     });
 
