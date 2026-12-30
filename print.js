@@ -61,19 +61,27 @@
     const about = source.querySelector('#about');
     const cover = page('PROFILE PORTFOLIO', '이은규');
     cover.classList.add('cover-page');
-    cover.append(el('p', '프로덕트 UX/UI 기획 디자이너', 'cover-role'));
+    cover.append(el('p', '서비스 기획자 · UX/UI 디자이너', 'cover-role'));
     cover.append(el('p', '논리적 설계 위에\n감각을 더하는 디자인.', 'cover-statement'));
     cover.append(image(source.querySelector('.hero-astronaut img'), 'cover-astronaut'));
-    cover.append(el('p', '“왜?”에는 기획으로, “어떻게?”에는 UI로 답합니다.', 'cover-quote'));
-    cover.append(el('p', text(about.querySelector('.body')), 'cover-intro'));
+    cover.append(el('p', 'AI 업무 자동화 · 온라인 마케팅 채널 운영 · 성과 관리 대시보드 제작', 'cover-quote'));
+    cover.append(el('p', '사용자가 어디서 망설이는지 살펴보고 서비스의 흐름과 화면을 설계합니다. 출시 후에는 AI로 블로그와 SNS 콘텐츠 제작을 돕고, 검토한 글은 예약 발행합니다. 채널별 지표를 자동으로 집계하는 대시보드를 만들어 다음 콘텐츠의 주제와 형식을 정합니다.', 'cover-intro'));
     const stats = copy(about.querySelector('.stats')); stats.className = 'print-stats'; cover.append(stats);
     const info = el('div', '', 'cover-info');
     info.append(el('p', 'leejinho970715@gmail.com'), el('p', 'eight-tau-19.vercel.app'), el('p', `포트폴리오 PDF 기준일 · ${updated}`)); cover.append(info);
 
-    const toolsPage = page('TOOLS & WORKFLOW', '아이디어를 현실로 만드는 도구들');
+    const toolsPage = page('TOOLS & WORKFLOW', '기획부터 채널 운영과 성과 관리까지');
     toolsPage.classList.add('tools-page');
     toolsPage.append(el('p',[...source.querySelectorAll('.cap-list h3')].map(text).join(' · '),'page-note'));
-    toolsPage.append(el('p', text(source.querySelector('.tools-intro>.body')), 'page-note'));
+    const workflow = el('div', '', 'workflow-steps');
+    for (const [title, summary] of [
+      ['01  AI 업무 자동화','AI로 채널별 글 초안과 이미지 후보를 준비하고, 발행 전에는 직접 검토합니다.'],
+      ['02  온라인 마케팅 채널 운영','블로그와 SNS의 독자에 맞게 글을 다듬고, Buffer로 연동 가능한 채널의 게시 일정을 관리합니다.'],
+      ['03  성과 관리 자동화','채널별 지표를 자동 집계하는 대시보드를 제작해 게시물 반응을 비교하고 다음 기획에 반영합니다.']
+    ]) {
+      const step = el('div'); step.append(el('h3', title), el('p', summary)); workflow.append(step);
+    }
+    toolsPage.append(workflow);
     const tools = el('div', '', 'tools-grid');
     source.querySelectorAll('.tool-group').forEach(group => {
       const item = el('div'); item.append(el('h4', text(group.querySelector('h3'))));
@@ -101,7 +109,7 @@
 
     source.querySelectorAll('.case-card').forEach((card, i) => {
       const featured = page(`SELECTED CASE 0${i + 1}`, text(card.querySelector('h3')));
-      featured.append(el('p', text(card.querySelector('.case-tag')), 'kicker'), image(card.querySelector('img'), 'featured-image'), el('h3', text(card.querySelector('h4')), 'subheading'));
+      featured.classList.add("featured-page"); featured.append(el('p', text(card.querySelector('.case-tag')), 'kicker'), image(card.querySelector('img'), 'featured-image'), el('h3', text(card.querySelector('h4')), 'subheading'));
       const context = copy(card.querySelector('.case-content dl')); context.className = 'case-context'; featured.append(context);
       const notes = el('div', '', 'print-design-notes');
       notes.append(el('h3', '작업 의도 · 역할 · 결과'), copy(card.querySelector('.design-notes dl'))); featured.append(notes);
@@ -147,7 +155,7 @@
       ionePage.append(changes,scope,links);
     }
 
-    output.append(toolsPage);
+    cover.after(toolsPage);
     const careerPage = page('SOCIAL EXPERIENCE', '사회 경험과 담당 업무');
     const careerCards = el('div', '', 'print-career-list');
     source.querySelectorAll('.career-grid article').forEach(card => careerCards.append(copy(card)));
@@ -166,6 +174,17 @@
       footer.append(el('span', 'LEE EUNGYU · UX/UI PORTFOLIO'), el('span', `${String(i + 1).padStart(2, '0')} / ${pages.length}`)); section.append(footer);
     });
     await document.fonts.ready;
+    // Bound embedded raster sizes in the printed document.
+    for(const img of output.querySelectorAll('img:not(.cover-astronaut)')){
+      await img.decode().catch(()=>{});
+      if(img.naturalWidth<800)continue;
+      const canvas=document.createElement('canvas');
+      const scale=Math.min(1,(img.classList.contains('featured-image')?1400:800)/img.naturalWidth);
+      canvas.width=Math.round(img.naturalWidth*scale);canvas.height=Math.round(img.naturalHeight*scale);
+      const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      img.src=canvas.toDataURL('image/jpeg',.88);
+    }
     await Promise.all([...output.querySelectorAll('img')].map(img => img.decode().catch(() => {})));
     document.documentElement.dataset.printReady = 'true';
     status.textContent = `${pages.length}페이지의 A4 인쇄용 문서가 준비되었습니다. 포트폴리오 PDF 기준일: ${updated}. 다운로드 요약본 생성일: ${snapshotDate}.`;

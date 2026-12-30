@@ -22,3 +22,22 @@
 .compact-archive{grid-template-columns:1fr;gap:3mm;margin-top:4mm}.compact-archive .archive-card{display:grid;grid-template-columns:40mm minmax(0,1fr);gap:1mm 4mm;padding:2mm 0;border:0;border-bottom:1px solid #ddd;border-radius:0;min-height:28mm}.compact-archive .archive-card img{grid-row:1/6;width:40mm;height:23mm;margin:0;object-fit:contain}.compact-archive .archive-card h3{font-size:11pt;margin:0}.compact-archive .archive-card>p{font-size:8pt;line-height:1.5;margin:0}.compact-archive .archive-card>a{font-size:8pt;margin:0}.compact-archive .archive-card>.kicker{font-size:7pt}.compact-archive .archive-links:empty{display:none}
 .print-career-list article{padding:3mm 0;margin-bottom:2mm}.print-career-list p{font-size:9pt;line-height:1.6}.print-career-list h3{font-size:12pt}.print-page .awards-grid{margin-top:3mm}.print-page .awards-grid img{height:50mm}.print-page .awards-grid h3{font-size:9pt}
 @media screen and (max-width:600px){.compact-archive .archive-card{grid-template-columns:100px minmax(0,1fr)}.compact-archive .archive-card img{width:100px;height:auto}.print-page .awards-grid img{height:auto}}
+
+.cover-page .cover-quote{color:#60437e;line-height:1.5}
+.workflow-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4mm;margin:0 0 6mm}
+.workflow-steps>div{border-top:2px solid #76539c;padding-top:3mm;word-break:keep-all}
+.workflow-steps h3{font-size:10pt;color:#60437e;margin:0 0 2mm}
+.workflow-steps p{font-size:9pt;line-height:1.55;margin:0}
+.tools-page .tools-grid{gap:2.5mm}
+.tools-page .tools-grid>div{padding:3mm 4mm;min-height:0}
+.tools-page h4{margin:0 0 1.5mm;font-size:10pt}
+.tools-page .print-tool-badges{gap:1.5mm 3mm}
+@media screen and (max-width:650px){.workflow-steps{grid-template-columns:1fr}.workflow-steps p{font-size:15px}}
+
+@media print,screen and (min-width:851px){
+ .featured-page .featured-image{height:64mm;margin:2mm 0}
+ .featured-page .page-heading{margin-bottom:3mm;padding-bottom:3mm}
+ .featured-page .case-context,.featured-page .print-design-notes dl{gap:1.2mm 2mm;line-height:1.45}
+ .featured-page .subheading,.featured-page .print-design-notes,.featured-page .resource-links{margin-top:3mm}
+ .featured-page .print-design-notes{padding-top:2mm}
+}
