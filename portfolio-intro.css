@@ -102,7 +102,7 @@ body { margin: 0; }
 
 .space-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start;
   gap: clamp(12px, 2vw, 24px);
   width: 100%;
   max-width: 1180px;
@@ -129,7 +129,7 @@ body { margin: 0; }
 .space-card:hover { transform: translateY(-5px); border-color: var(--accent); }
 :is(.space-card, .space-motion):focus-visible { outline: 3px solid #eedfff; outline-offset: 4px; }
 
-.space-thumbnail { position: relative; aspect-ratio: 1200 / 630; overflow: hidden; }
+.space-thumbnail { position: relative; flex: none; width: 100%; aspect-ratio: 1200 / 630; overflow: hidden; }
 .space-thumbnail img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; } @media (max-width: 740px) { .space-thumbnail { aspect-ratio: 1200 / 630; } .space-thumbnail img { height: auto; object-fit: cover; } }
 .space-card-design img { object-position: center 15%; }
 .space-card-index {
