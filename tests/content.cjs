@@ -8,7 +8,7 @@ const titles=[...html.matchAll(/class="case-tag">[^<]*<\/span><h3>([^<]+)/g)].ma
 assert.deepEqual(titles,['3D ROOM STUDIO','N서울타워','FASHION DISCOVERY LAB','HAXLAB','NOVA','NEXA-ROBOTICS','MARKET_HUB'])
 assert.equal((html.match(/class="intro-step(?: is-active)?"/g)||[]).length,4)
 assert.deepEqual([...html.matchAll(/role="tab" id="[^"]+" [^>]+>([^<]+)/g)].map(m=>m[1]),['IKEA ROOM STUDIO','Roomly','DEFORM CODE','TYPEFIT16','MOOD WEAR'])
-assert.equal((html.match(/<dt>개선 포인트/g)||[]).length,7)
+assert.equal((html.match(/<dt>개선 포인트/g)||[]).length,10)
 assert.equal((html.match(/class="project"/g)||[]).length,0)
 for(const img of html.matchAll(/(?:src|data-image)="(assets\/[^"]+)"/g))assert(fs.existsSync(path.join(root,img[1].split('?')[0])),img[1])
 assert(html.includes('mailto:leejinho970715@gmail.com'))

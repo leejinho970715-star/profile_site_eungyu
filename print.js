@@ -102,11 +102,17 @@
     }
 
     source.querySelectorAll('.case-card').forEach((card, i) => {
-      const featured = page(`SELECTED CASE 0${i + 1}`, text(card.querySelector('h3')));
-      featured.classList.add("featured-page"); featured.append(el('p', text(card.querySelector('.case-tag')), 'kicker'), image(card.querySelector('img'), 'featured-image'));
-      const context = copy(card.querySelector('.case-content dl')); context.className = 'case-context'; featured.append(context);
-      card.querySelectorAll('.brand-panel').forEach(panel=>featured.append(el('p',text(panel.querySelector('a')).replace(' 보기 ↗','')+' · '+text(panel.querySelector('p')),'page-note')));
-      const resources = el('div', '', 'resource-links'); card.querySelectorAll('.case-actions a').forEach(a => resources.append(link(a))); featured.append(resources);
+      const panels = [...card.querySelectorAll('.brand-panel')];
+      for (const entry of panels.length ? panels : [card]) {
+        const title = panels.length ? text(source.getElementById(entry.getAttribute('aria-labelledby'))) : text(card.querySelector('h3'));
+        const featured = page('SELECTED CASE 0' + (i+1), title);
+        featured.classList.add('featured-page');
+        const preview = card.querySelector('img').cloneNode();
+        if (entry.dataset.image) { preview.src = entry.dataset.image; preview.alt = entry.dataset.alt; }
+        featured.append(el('p', text(card.querySelector('.case-tag')), 'kicker'), image(preview, 'featured-image'));
+        const context = copy(entry.querySelector('dl')); context.className = 'case-context'; featured.append(context);
+        const resources = el('div', '', 'resource-links'); entry.querySelectorAll('.case-actions a').forEach(a => resources.append(link(a))); featured.append(resources);
+      }
     });
 
     cover.after(toolsPage);

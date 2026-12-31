@@ -28,9 +28,9 @@
 #featured .case-card{display:flex;flex-direction:column;min-width:0}
 #featured .case-content,#operator-project-grid .work-card,#operator-project-grid .work-copy{display:flex;flex-direction:column;flex:1;min-width:0}
 #featured .case-content>h4{margin-bottom:16px}
-#featured .case-content>dl,dl.flow{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px 10px;font-size:clamp(15px,1.06vw,17px);margin:10px 0 22px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
-#featured .case-content>dl dt,dl.flow dt{font:inherit;color:#c8b9ff;font-weight:700;margin:0}
-#featured .case-content>dl dd,dl.flow dd{font:inherit;margin:0;color:#f2f0f7}
+#featured .case-content dl,dl.flow{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px 10px;font-size:clamp(15px,1.06vw,17px);margin:10px 0 22px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+#featured .case-content dl dt,dl.flow dt{font:inherit;color:#c8b9ff;font-weight:700;margin:0}
+#featured .case-content dl dd,dl.flow dd{font:inherit;margin:0;color:#f2f0f7}
 #featured .case-content>.case-actions,#featured .brand-panel:not([hidden]),#operator-project-grid .case-go{margin-top:auto}
 #featured .case-actions{display:flex;align-items:stretch;width:100%;padding:0}
 #featured .case-actions a,#operator-project-grid .case-go,#main-visual .hero-actions a,#contact .portfolio-export-actions a{display:flex;align-items:center;justify-content:center;background:#c6b7fc;color:#161220;border:0;border-radius:14px;min-height:50px;width:100%;font-size:16px;padding:12px 10px;letter-spacing:-.025em;font-weight:750;text-decoration:none;line-height:1.4}
@@ -55,7 +55,7 @@
 #operator-project-grid .work-cover img{object-fit:contain;background:#11152c}
 @media(min-width:1001px){#featured #market-hub{display:grid;grid-template-columns:1fr 1fr;align-items:center}#featured #market-hub img{margin:0}}
 @media(min-width:761px) and (max-width:1000px){#featured #market-hub{display:flex;grid-column:1/-1}#featured #market-hub img{width:75%}}
-@media(max-width:760px){#featured #market-hub{display:flex;flex-direction:column}#work .small-works{grid-template-columns:1fr}#featured .case-content>dl,dl.flow{grid-template-columns:4.4em minmax(0,1fr);gap:10px 6px}#main-visual .hero-actions a{width:calc(50% - 8px);flex:1 1 calc(50% - 8px);font-size:14px;padding-inline:4px;white-space:nowrap}#main-visual .hero-actions{gap:8px;display:flex;flex-wrap:wrap}#main-visual .planning-role{width:100%;flex-basis:100%}}
+@media(max-width:760px){#featured #market-hub{display:flex;flex-direction:column}#work .small-works{grid-template-columns:1fr}#featured .case-content dl,dl.flow{grid-template-columns:4.4em minmax(0,1fr);gap:10px 6px}#main-visual .hero-actions a{width:calc(50% - 8px);flex:1 1 calc(50% - 8px);font-size:14px;padding-inline:4px;white-space:nowrap}#main-visual .hero-actions{gap:8px;display:flex;flex-wrap:wrap}#main-visual .planning-role{width:100%;flex-basis:100%}}
 @media(max-width:390px){#featured .case-content{padding:18px 14px}#featured .brand-tabs button{font-size:11px;letter-spacing:-.055em}}
 
 body:has(#main-visual) :is(.inline-link,.chat-options button,.chat-close,.modal-close,.back-to-top,.chat-launcher,.award-title,.secondary-disclosure>summary,.intro-heading a,.nav a:not(.logo),footer a:not(.logo)){
@@ -70,7 +70,7 @@ body:has(#main-visual) .award-title{width:100%;text-align:left}
 #main-visual .hero-actions a:first-of-type,#featured .case-actions a,#contact .portfolio-export-actions a,#contact .contact-direct a.inline-link{background:#c6b7fc;color:#161220;border:0}
 #main-visual .hero-actions a:hover,#featured .case-actions a:hover,#contact .portfolio-export-actions a:hover,#contact .contact-direct a.inline-link:hover{background:#eee9ff;color:#161220}
 #featured .case-content h3{margin-bottom:16px}
-#featured .case-content>dl{margin-top:0}
+#featured .case-content dl{margin-top:0}
 #featured .brand-tabs button{background:#302b40;color:#fff}
 #featured .brand-tabs button[aria-selected=true]{background:#ddd3ff;color:#1a142b}
 #contact .portfolio-export-actions{width:min(100%,310px)}
@@ -140,4 +140,6 @@ body:has(#main-visual) .glance-metrics .award-title{display:block;width:100%;mar
 }
 @media print{.at-a-glance .glance-head{display:grid!important;grid-template-columns:minmax(0,1fr) 34mm;gap:0 6mm}.at-a-glance .glance-head img.resume-photo{grid-column:2;grid-row:1/4;height:34mm;width:34mm}.at-a-glance .glance-head p{grid-column:1;font-size:12pt}}
 
-#featured .case-content>dl{grid-template-columns:5.4em minmax(0,1fr);word-break:keep-all;overflow-wrap:anywhere}#featured #fashion-lab .brand-tabs{grid-template-columns:1.28fr 1fr 1.13fr}#featured #fashion-lab .brand-tabs button{padding-inline:2px;white-space:nowrap;font-size:clamp(10px,2.6vw,12px);letter-spacing:-.04em} @media(max-width:360px){#featured #fashion-lab .brand-tabs button{font-size:9px}}
+#featured .case-content dl{grid-template-columns:5.4em minmax(0,1fr);word-break:keep-all;overflow-wrap:anywhere}#featured #fashion-lab .brand-tabs{grid-template-columns:1.28fr 1fr 1.13fr}#featured #fashion-lab .brand-tabs button{padding-inline:2px;white-space:nowrap;font-size:clamp(10px,2.6vw,12px);letter-spacing:-.04em} @media(max-width:360px){#featured #fashion-lab .brand-tabs button{font-size:9px}}
+
+#featured .case-content .brand-panel:not([hidden]){margin-top:0}#featured .brand-panel dl{margin-bottom:18px}

@@ -13,7 +13,7 @@ for(const html of [ux,ax]){
  for(const link of html.matchAll(/href="#([^"]+)"/g))assert(html.includes('id="'+link[1]+'"'),link[1])
 }
 for(const name of ['문제 정의','기획 의도','해결 과정','결과']){
- assert.equal(ux.split('<dt>'+name+'</dt>').length-1,7)
+ assert.equal(ux.split('<dt>'+name+'</dt>').length-1,10)
  assert.equal(ax.split('<dt>'+name+'</dt>').length-1,4)
 }
 const print=fs.readFileSync(path.join(root,'print.js'),'utf8');
