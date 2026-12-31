@@ -54,3 +54,6 @@
 .cover-page .print-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:3mm}.cover-page .print-stats b{font-size:19pt}
 
 .cover-page .cover-photo{width:49mm;height:49mm;right:16mm;top:26mm;object-fit:contain;border-radius:4mm}@media screen and (max-width:760px){.cover-page .cover-photo{position:static;width:128px;height:128px}}
+
+.process-page .print-step{display:inline-block;width:48%;vertical-align:top;margin:0 1% 5mm 0;break-inside:avoid}.process-page .print-step h3{font-size:10.5pt;margin:0 0 1.5mm}.process-page .print-step p{font-size:8.5pt;margin:0 0 2mm}.process-page .print-step img{width:100%;height:auto}
+.cover-page .cover-statement{font-size:19pt;word-break:keep-all}
