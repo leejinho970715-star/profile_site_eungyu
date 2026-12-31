@@ -7,7 +7,7 @@ const printHtml = fs.readFileSync(path.join(root, 'print.html'), 'utf8');
 const script = fs.readFileSync(path.join(root, 'print.js'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'print.css'), 'utf8');
 assert.equal((html.match(/href="print.html"/g) || []).length, 1);
-assert(html.includes('href="assets/pdfs/lee-eungyu-profile-site.pdf?v=seven2" download'));
+assert(html.includes('href="assets/pdfs/lee-eungyu-profile-site.pdf?v=headshot1" download'));
 assert.equal(fs.readFileSync(path.join(root, 'assets/pdfs/lee-eungyu-profile-site.pdf')).subarray(0, 5).toString(), '%PDF-');
 assert(printHtml.includes('id="print-document" type="button" disabled'));
 assert(script.includes('window.print()'));

@@ -63,7 +63,7 @@
     cover.classList.add('cover-page');
     cover.append(el('p', '서비스 기획자 · UX/UI 디자이너', 'cover-role'));
     cover.append(el('p', '사용자의 문제를 발견하고,\n서비스로 해결합니다.', 'cover-statement'));
-    cover.append(image(source.querySelector('.hero-astronaut img'), 'cover-astronaut'));
+    cover.append(image(source.querySelector('.resume-photo'), 'cover-astronaut cover-photo'));
     cover.append(el('p', 'AI 업무 자동화 · 온라인 마케팅 채널 운영 · 성과 관리 대시보드 제작', 'cover-quote'));
     cover.append(el('p', '사용자가 멈추는 지점을 관찰하고 시제품으로 확인합니다. 서비스 기획부터 UX/UI 디자인과 웹 구현까지 직접 맡습니다.', 'cover-intro'));
     const stats=el('div');about.querySelectorAll('.glance-metrics>div').forEach(x=>{let metric=el('div');metric.append(el('b',text(x.querySelector('b'))),el('span',text(x.querySelector('strong'))));stats.append(metric)}); stats.className = 'print-stats'; cover.append(stats);
