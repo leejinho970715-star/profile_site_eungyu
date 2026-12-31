@@ -40,7 +40,7 @@
 #featured .case-actions a:is(:hover,:focus-visible),#main-visual .hero-actions a:is(:hover,:focus-visible),#operator-project-grid .case-go:is(:hover,:focus-visible){background:white;color:#171422}
 #featured [data-switcher]{touch-action:pan-y pinch-zoom}
 #featured [data-switcher] .brand-tabs{margin:0 0 10px}
-#featured [data-switcher=rooms] .brand-tabs{grid-template-columns:1.45fr 1fr}
+#featured [data-switcher=rooms] .brand-tabs button{white-space:nowrap}#featured [data-switcher=rooms] .brand-tabs{display:grid;grid-template-columns:minmax(max-content,1.65fr) minmax(max-content,1fr);gap:6px}
 #featured .brand-panel>p{font-size:15px;margin:0 0 14px;line-height:1.6;color:#d2c5ff}
 #featured .brand-tabs button{border-color:#776d91}
 #featured .brand-tabs button[aria-selected=true]{background:#463d63;color:#fff;border-color:#cec0ff}
