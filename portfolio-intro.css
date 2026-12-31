@@ -33,7 +33,7 @@ body { margin: 0; }
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #080713ad, #08071360 45%, #080713db);
+  background: linear-gradient(180deg, #080713c2, #08071389 45%, #080713e3);
 }
 
 .space-page {
@@ -87,6 +87,7 @@ body { margin: 0; }
 }
 
 .space-heading { text-align: center; }
+.space-heading .index-name { margin-top:clamp(28px,3.3vw,52px); }
 .space-heading h1 {
   margin: 0;
   font-size: clamp(32px, 5.1vw, 78px);
