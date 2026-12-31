@@ -72,3 +72,21 @@ html.og{overflow:hidden;scrollbar-width:none}
 .project-group-title h3{font-family:NeoDunggeunmo,Pretendard,sans-serif;font-weight:400;font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0}
 @media(max-width:940px){.case-cover,.lead .case-cover,.shot img{width:100%;aspect-ratio:auto;height:auto;object-fit:contain}}
 .project-group-title+.project-pair{margin-top:0}
+
+/* Personal product planning notes */
+.plan-book,.plan-info{border:1px solid var(--line);background:#171d3a;word-break:keep-all;overflow-wrap:anywhere}
+.plan-book{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px;margin:0 0 22px}
+.plan-book+.project-pair{margin-top:0}
+.plan-book strong{font-size:21px}
+.plan-book p,.plan-info p{color:var(--muted);font-size:14px;line-height:1.7;margin:6px 0 0}
+.plan-book .btn{flex:none}
+.plan-info{margin:16px 0;font-size:15px;padding:0 15px}
+.plan-info summary{cursor:pointer;padding:14px 0;color:var(--accent);font-weight:700}
+.plan-info summary:hover,.plan-info a:hover{color:white}
+.plan-info h4{margin:0 0 14px;border-top:1px solid var(--line);padding-top:16px;font-size:18px}
+.plan-info dl{grid-template-columns:1fr;gap:3px;margin:0}
+.plan-info dd{margin-bottom:12px}
+.plan-preview{display:block;width:100%;padding:0;background:none;border:0;cursor:zoom-in}
+.plan-preview img{display:block;width:100%;height:auto}
+.plan-info a{display:inline-block;color:var(--accent);padding:12px 0 16px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.plan-book{flex-direction:column;align-items:stretch;padding:17px}.plan-info{padding:0 12px}.plan-info summary{font-size:14px}}
