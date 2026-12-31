@@ -17,7 +17,7 @@ for(const name of ['문제 정의','기획 의도','해결 과정','결과']){
  assert.equal(ax.split('<dt>'+name+'</dt>').length-1,4)
 }
 const print=fs.readFileSync(path.join(root,'print.js'),'utf8');
-assert(print.includes('selectedLinks.has'),'Printed archive omits repeated selected projects');
+assert(!print.includes('selectedLinks'),'No personal archive in print')
 assert(!print.includes("page('PROFILE & RESUME'"),'No repeated resume-image page');
 assert(!print.includes("page('INTENT / OUTPUT / EVIDENCE'"),'No repeated evidence page');
 console.log('PASS: summaries and visible four-step projects')

@@ -109,39 +109,6 @@
       const resources = el('div', '', 'resource-links'); card.querySelectorAll('.case-actions a').forEach(a => resources.append(link(a))); featured.append(resources);
     });
 
-    const selectedLinks=new Set([...source.querySelectorAll('.case-actions a')].map(a=>a.getAttribute('href')));
-    const projects = [...source.querySelectorAll('.project:not([data-personal-product])')].filter(card=>!selectedLinks.has(card.querySelector('.mini-site').getAttribute('href')));
-    for (let start = 0; start < projects.length; start += 7) {
-      const archive = page('PROJECT ARCHIVE', `프로젝트 모아보기 ${start / 7 + 1} / ${Math.ceil(projects.length / 7)}`);
-      archive.append(el('p', '대표작과 겹치지 않는 두 가지 개인 작업입니다.', 'page-note'));
-      const grid = el('div', '', 'archive-grid compact-archive');
-      projects.slice(start, start + 7).forEach(project => {
-        const card = el('article', '', 'archive-card');
-        card.append(image(project.querySelector('img')), el('span', text(project.querySelector('.project-copy>span')), 'kicker'), el('h3', text(project.querySelector('h3'))), el('p', text(project.querySelector('.project-copy>p'))));
-        const resources = el('div', '', 'archive-links');
-        const primary = project.querySelector('.mini-site');
-        const primaryLink = el('a', primary.href?.includes('.pdf') ? '포트폴리오 PDF ↗' : '라이브 사이트 ↗');
-        primaryLink.href = new URL(primary.getAttribute('href'), site).href;
-        card.append(primaryLink);
-        project.querySelectorAll('.project-resources a').forEach(a => {if(!a.getAttribute('href').startsWith('#'))resources.append(link(a));});
-        card.append(resources); grid.append(card);
-      }); archive.append(grid);
-    }
-
-    const selectedPages=[...output.querySelectorAll('.featured-page')];
-    const archivePage=output.querySelector('.archive-grid')?.closest('.print-page');
-    if(archivePage)selectedPages.push(archivePage);
-    for(let i=0;i<selectedPages.length;i+=2){
-      const first=selectedPages[i],second=selectedPages[i+1];
-      first.classList.add('case-pair');
-      for(const part of [first,second]){
-        if(!part)continue;
-        const group=el('article','','pair-entry');
-        group.append(...part.childNodes);
-        first.append(group);
-        if(part!==first)part.remove();
-      }
-    }
     cover.after(toolsPage);
     const careerPage = page('SOCIAL EXPERIENCE', '사회 경험과 담당 업무');
     const careerCards = el('div', '', 'print-career-list');

@@ -139,3 +139,5 @@ body:has(#main-visual) .glance-metrics .award-title{display:block;width:100%;mar
  .glance-head>span{font-size:14px}
 }
 @media print{.at-a-glance .glance-head{display:grid!important;grid-template-columns:minmax(0,1fr) 34mm;gap:0 6mm}.at-a-glance .glance-head img.resume-photo{grid-column:2;grid-row:1/4;height:34mm;width:34mm}.at-a-glance .glance-head p{grid-column:1;font-size:12pt}}
+
+#featured .case-content>dl{grid-template-columns:5.4em minmax(0,1fr);word-break:keep-all;overflow-wrap:anywhere}#featured #fashion-lab .brand-tabs{grid-template-columns:1.28fr 1fr 1.13fr}#featured #fashion-lab .brand-tabs button{padding-inline:2px;white-space:nowrap;font-size:clamp(10px,2.6vw,12px);letter-spacing:-.04em} @media(max-width:360px){#featured #fashion-lab .brand-tabs button{font-size:9px}}
