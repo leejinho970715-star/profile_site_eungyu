@@ -66,3 +66,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 @media(min-width:941px){.lead .case-cover{align-self:center;height:auto;aspect-ratio:16/9;width:calc(100% - 36px);margin-inline:18px;border:2px solid #30395a}}
 html.og .header,html.og .actions{display:none!important}html.og .hero{padding:44px 0}
 html.og{overflow:hidden;scrollbar-width:none}
+
+.project-group-title{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:54px 0 20px;padding-bottom:12px;border-bottom:2px solid var(--accent)}
+.project-group-title span{font-family:NeoDunggeunmo,Pretendard,sans-serif;font-size:14px;letter-spacing:.08em;color:var(--accent)}
+.project-group-title h3{font-family:NeoDunggeunmo,Pretendard,sans-serif;font-weight:400;font-size:clamp(26px,4vw,38px);line-height:1.1;margin:0}
+@media(max-width:940px){.case-cover,.lead .case-cover,.shot img{width:100%;aspect-ratio:auto;height:auto;object-fit:contain}}
+.project-group-title+.project-pair{margin-top:0}
