@@ -2,43 +2,6 @@ const motionAvailable = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 
 document.querySelectorAll('details').forEach(detail => detail.addEventListener('toggle', () => {
   if (motionAvailable) ScrollTrigger.refresh();
 }));
-const filterButtons = [...document.querySelectorAll('[data-filter]')];
-const workCategories = [...document.querySelectorAll('[data-work-category]')];
-function filterWork(category) {
-  filterButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
-  workCategories.forEach(group => { group.hidden = category !== 'all' && group.dataset.workCategory !== category; });
-  const count = workCategories.filter(group => !group.hidden).reduce((sum, group) => sum + (group.dataset.workCategory === 'internship' ? 8 : group.querySelectorAll('.project').length), 0);
-  const label = {all:'전체',internship:'실무',personal:'개인',team:'팀'}[category];
-  const groupingNote = category === 'all' || category === 'internship' ? ' · 실무 8개는 2개 기업 포트폴리오로 묶어 소개합니다.' : '';
-  document.querySelector('#filter-status').textContent = label + ' 프로젝트 ' + count + '개' + groupingNote;
-  requestAnimationFrame(() => { if (motionAvailable) ScrollTrigger.refresh(); });
-}
-filterButtons.forEach(button => button.addEventListener('click', () => filterWork(button.dataset.filter)));
-function revealHashCategory() {
-  const target = ['internship-work','personal-work','team-work'].find(id => location.hash === '#' + id);
-  if (target) filterWork(target.split('-')[0]);
-}
-addEventListener('hashchange', revealHashCategory);
-revealHashCategory();
-
-const extraPersonal = [...document.querySelectorAll('[data-overflow-project]')];
-const personalMore = document.querySelector('#personal-more');
-function showPersonal(expanded) {
-  extraPersonal.forEach(card => {card.hidden = !expanded;});
-  personalMore?.setAttribute('aria-expanded', String(expanded));
-  if (personalMore) personalMore.textContent = expanded ? '추가 개인 프로젝트 접기' : `개인 프로젝트 ${extraPersonal.length}개 더 보기`;
-  if (motionAvailable) ScrollTrigger.refresh();
-}
-personalMore?.addEventListener('click', () => {
-  const expanded = personalMore.getAttribute('aria-expanded') !== 'true';
-  showPersonal(expanded);
-  if (expanded) extraPersonal[0]?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-});
-showPersonal(false);
-document.querySelectorAll('a[href="#internship-sites"]').forEach(link => link.addEventListener('click', () => {
-  document.querySelector('#company-directory').open = true;
-  if (motionAvailable) ScrollTrigger.refresh();
-}));
 document.querySelector('#copy-email')?.addEventListener('click', async () => {
   const status = document.querySelector('#copy-status');
   try { await navigator.clipboard.writeText('leejinho970715@gmail.com'); status.textContent = '이메일 주소를 복사했습니다.'; }
@@ -193,10 +156,6 @@ if(!reduced && motionAvailable){
   document.querySelectorAll('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>gsap.to(cursor,{scale:3,duration:.2}));el.addEventListener('mouseleave',()=>gsap.to(cursor,{scale:1,duration:.2}))});
   document.querySelectorAll('.magnetic').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.14,y:(e.clientY-r.top-r.height/2)*.14,duration:.3})});el.addEventListener('mouseleave',()=>gsap.to(el,{x:0,y:0,duration:.5,ease:'elastic.out(1,.4)'}))});
 }else document.querySelectorAll('.image-reveal').forEach(el=>el.style.clipPath='none');
-
-const tabs=[...document.querySelectorAll('.story-tabs button')];
-const panels=[...document.querySelectorAll('.story-panel')];
-tabs.forEach(tab=>tab.addEventListener('click',()=>{tabs.forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false')});panels.forEach(p=>{p.classList.remove('active');p.style.opacity=0});tab.classList.add('active');tab.setAttribute('aria-selected','true');const p=document.querySelector('#'+tab.dataset.tab);p.classList.add('active');if(reduced||!motionAvailable)p.style.opacity=1;else gsap.fromTo(p,{opacity:0,y:25},{opacity:1,y:0,duration:.6,ease:'power3.out'});if(motionAvailable)ScrollTrigger.refresh()}));
 
 const profileModal=document.querySelector('#profile-modal');
 const profileClose=profileModal?.querySelector('.modal-close');

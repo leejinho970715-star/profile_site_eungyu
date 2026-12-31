@@ -65,8 +65,8 @@
     cover.append(el('p', '사용자의 문제를 발견하고,\n서비스로 해결합니다.', 'cover-statement'));
     cover.append(image(source.querySelector('.hero-astronaut img'), 'cover-astronaut'));
     cover.append(el('p', 'AI 업무 자동화 · 온라인 마케팅 채널 운영 · 성과 관리 대시보드 제작', 'cover-quote'));
-    cover.append(el('p', '사용자가 어디서 망설이는지 살펴보고 서비스의 흐름과 화면을 설계합니다. 출시 후에는 AI로 블로그와 SNS 콘텐츠 제작을 돕고, 검토한 글은 예약 발행합니다. 채널별 지표를 자동으로 집계하는 대시보드를 만들어 다음 콘텐츠의 주제와 형식을 정합니다.', 'cover-intro'));
-    const stats = copy(about.querySelector('.stats')); stats.className = 'print-stats'; cover.append(stats);
+    cover.append(el('p', '사용자가 멈추는 지점을 관찰하고 시제품으로 확인합니다. 서비스 기획부터 UX/UI 디자인과 웹 구현까지 직접 맡습니다.', 'cover-intro'));
+    const stats=el('div');about.querySelectorAll('.glance-metrics>div').forEach(x=>{let metric=el('div');metric.append(el('b',text(x.querySelector('b'))),el('span',text(x.querySelector('strong'))));stats.append(metric)}); stats.className = 'print-stats'; cover.append(stats);
     const info = el('div', '', 'cover-info');
     info.append(el('p', 'leejinho970715@gmail.com'), el('p', 'eight-tau-19.vercel.app'), el('p', `포트폴리오 PDF 기준일 · ${updated}`)); cover.append(info);
 
@@ -94,13 +94,7 @@
         badge.append(icon, el('span', text(tool.querySelector('span')))); badges.append(badge);
       }); item.append(badges); tools.append(item);
     }); toolsPage.append(tools);
-    const documents = el('div', '', 'resource-links');
-    source.querySelectorAll('.document-links a').forEach(a => documents.append(link(a)));
-    if (!documents.children.length) {
-      source.querySelectorAll('.archive a[href$=".pdf"]').forEach(a => documents.append(link(a)));
-    }
-    toolsPage.append(el('h3', '프로젝트 상세 문서', 'subheading'), documents);
-    const certifications = source.querySelectorAll('.certification-grid h3');
+    const certifications = source.querySelectorAll('.glance-metrics #certifications p');
     if (certifications.length) {
       toolsPage.append(el('h3', '보유 자격증', 'subheading'));
       const names = el('p', [...certifications].map(text).join(' · '), 'page-note');
@@ -109,33 +103,23 @@
 
     source.querySelectorAll('.case-card').forEach((card, i) => {
       const featured = page(`SELECTED CASE 0${i + 1}`, text(card.querySelector('h3')));
-      featured.classList.add("featured-page"); featured.append(el('p', text(card.querySelector('.case-tag')), 'kicker'), image(card.querySelector('img'), 'featured-image'), el('h3', text(card.querySelector('h4')), 'subheading'));
+      featured.classList.add("featured-page"); featured.append(el('p', text(card.querySelector('.case-tag')), 'kicker'), image(card.querySelector('img'), 'featured-image'));
       const context = copy(card.querySelector('.case-content dl')); context.className = 'case-context'; featured.append(context);
-      const notes = el('div', '', 'print-design-notes');
-      notes.append(el('h3', '작업 의도 · 역할 · 결과'), copy(card.querySelector('.design-notes dl'))); featured.append(notes);
-      if(card.id==='fashion-lab')featured.append(el('p','DID MALL · 해체주의 룩북 / UNUSUAL AGO · MBTI 유형 / MOOD WEAR · 감정 기반 코디','page-note'));
+      card.querySelectorAll('.brand-panel').forEach(panel=>featured.append(el('p',text(panel.querySelector('a')).replace(' 보기 ↗','')+' · '+text(panel.querySelector('p')),'page-note')));
       const resources = el('div', '', 'resource-links'); card.querySelectorAll('.case-actions a').forEach(a => resources.append(link(a))); featured.append(resources);
     });
 
-    const products=source.querySelectorAll('[data-personal-product]');
-    for (const product of products){
-      const productPage=page('PERSONAL PRODUCT', text(product.querySelector('h3')));
-      productPage.append(image(product.querySelector('img'),'featured-image'));
-      product.querySelectorAll('.project-copy>p').forEach(p=>productPage.append(el('p',text(p),'page-note')));
-      const notes=el('div','','print-design-notes');notes.append(copy(product.querySelector('.design-notes dl')));productPage.append(notes);
-      const resources=el('div','','resource-links');resources.append(link(product.querySelector('.project-img')));resources.firstChild.textContent='제품 살펴보기 ↗';productPage.append(resources);
-    }
     const selectedLinks=new Set([...source.querySelectorAll('.case-actions a')].map(a=>a.getAttribute('href')));
-    const projects = [...source.querySelectorAll('.project:not([data-personal-product])')].filter(card=>!selectedLinks.has(card.querySelector('.project-img').getAttribute('href')));
+    const projects = [...source.querySelectorAll('.project:not([data-personal-product])')].filter(card=>!selectedLinks.has(card.querySelector('.mini-site').getAttribute('href')));
     for (let start = 0; start < projects.length; start += 7) {
       const archive = page('PROJECT ARCHIVE', `프로젝트 모아보기 ${start / 7 + 1} / ${Math.ceil(projects.length / 7)}`);
-      archive.append(el('p', '실무 8개(기업별 2묶음) · 개인 24개(웹 21개·개인 프로덕트 3개) · 팀 2개. 상세 작업 기록과 인터랙션은 웹사이트에서 확인할 수 있습니다.', 'page-note'));
+      archive.append(el('p', '대표작과 겹치지 않는 두 가지 개인 작업입니다.', 'page-note'));
       const grid = el('div', '', 'archive-grid compact-archive');
       projects.slice(start, start + 7).forEach(project => {
         const card = el('article', '', 'archive-card');
         card.append(image(project.querySelector('img')), el('span', text(project.querySelector('.project-copy>span')), 'kicker'), el('h3', text(project.querySelector('h3'))), el('p', text(project.querySelector('.project-copy>p'))));
         const resources = el('div', '', 'archive-links');
-        const primary = project.querySelector('.project-img');
+        const primary = project.querySelector('.mini-site');
         const primaryLink = el('a', primary.href?.includes('.pdf') ? '포트폴리오 PDF ↗' : '라이브 사이트 ↗');
         primaryLink.href = new URL(primary.getAttribute('href'), site).href;
         card.append(primaryLink);
@@ -144,30 +128,32 @@
       }); archive.append(grid);
     }
 
-    const ione = source.querySelector('#ione-renewal');
-    if (ione) {
-      const ionePage=page('DESIGN TO IMPACT / I-ONE SOFTBANK', '제품 이해를 돕는 디자인과 상담 전 탐색 설계');
-      ionePage.classList.add('print-ione');
-      ionePage.append(el('p', text(ione.querySelector('.ione-intro')), 'page-note'));
-      const changes=el('div','','print-ione-changes');
-      ione.querySelectorAll('.improvement-item').forEach(card=>changes.append(copy(card)));
-      const scope=el('p',text(ione.querySelector('.ione-verification-note')),'page-note');
-      const links=el('div','','resource-links');const pdf=ione.closest('.project').querySelector('.project-img');links.append(link(pdf));links.firstChild.textContent='실무 포트폴리오 PDF ↗';
-      ionePage.append(changes,scope,links);
+    const selectedPages=[...output.querySelectorAll('.featured-page')];
+    const archivePage=output.querySelector('.archive-grid')?.closest('.print-page');
+    if(archivePage)selectedPages.push(archivePage);
+    for(let i=0;i<selectedPages.length;i+=2){
+      const first=selectedPages[i],second=selectedPages[i+1];
+      first.classList.add('case-pair');
+      for(const part of [first,second]){
+        if(!part)continue;
+        const group=el('article','','pair-entry');
+        group.append(...part.childNodes);
+        first.append(group);
+        if(part!==first)part.remove();
+      }
     }
-
     cover.after(toolsPage);
     const careerPage = page('SOCIAL EXPERIENCE', '사회 경험과 담당 업무');
     const careerCards = el('div', '', 'print-career-list');
-    source.querySelectorAll('.career-grid article').forEach(card => careerCards.append(copy(card)));
-    careerPage.append(careerCards);
+    source.querySelectorAll('.glance-cards article').forEach(card => careerCards.append(copy(card)));
+    careerPage.append(careerCards,el('p',text(about.querySelector('.glance-other')),'page-note'));
     const awards=el('div','','awards-grid');source.querySelectorAll('.award-title').forEach(award=>{
       const item=el('article');const img=el('img');img.src=new URL(award.dataset.document,site).href;img.alt=award.dataset.title;
       item.append(img,el('h3',award.dataset.title));awards.append(item);
     });careerPage.append(el('h3','수상과 연락처','subheading'),awards,el('p','프로젝트·채용 문의: leejinho970715@gmail.com','page-note'));
     const contacts=el('div','','resource-links');source.querySelectorAll('.contact-resource').forEach(resource=>{const a=link(resource);a.textContent=text(resource.querySelector('h3'));contacts.append(a);});
     const axLink=source.querySelector('footer .ai-resume-link'),growth=source.querySelector('footer .growth-portfolio-link');if(axLink)contacts.append(link(axLink));if(growth)contacts.append(link(growth));careerPage.append(contacts);
-    careerPage.append(el('p','상세 프로필·전체 실무 사이트·추가 작업은 웹사이트와 원문 PDF에서 확인할 수 있습니다.','page-note'));
+    careerPage.append(el('p','실제 서비스와 인터랙션은 온라인 포트폴리오에서 확인할 수 있습니다.','page-note'));
 
     const pages = [...output.children];
     pages.forEach((section, i) => {

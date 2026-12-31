@@ -1,6 +1,5 @@
 (()=>{
- const card=document.querySelector('#fashion-lab')
- if(card){
+ document.querySelectorAll('[data-switcher]').forEach(card=>{
   const tabs=[...card.querySelectorAll('[role=tab]')],panels=[...card.querySelectorAll('.brand-panel')],photo=card.querySelector('img')
   let active=0,start
   function select(n,focus=false){
@@ -31,7 +30,7 @@
    start=null
    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.6)select(active+(dx<0?1:-1))
   },{passive:true})
- }
+ })
  function reveal(hash){
   if(!hash||hash==='#')return
   let target=document.getElementById(hash.slice(1)),changed=false

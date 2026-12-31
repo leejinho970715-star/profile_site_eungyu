@@ -41,3 +41,14 @@
  .featured-page .subheading,.featured-page .print-design-notes,.featured-page .resource-links{margin-top:3mm}
  .featured-page .print-design-notes{padding-top:2mm}
 }
+
+.case-pair .pair-entry{margin:0 0 6mm}
+.case-pair .page-heading{margin:0 0 2mm;padding:0 0 2mm}
+.case-pair .page-heading h2{margin:0;font-size:20pt}
+.case-pair .pair-entry .featured-image{display:block;width:100%;height:47mm;object-fit:contain;margin:2mm auto}
+.case-pair .pair-entry .case-context{font-size:9.5pt;line-height:1.35;margin:2mm 0;gap:1mm}
+.case-pair .pair-entry .page-note,.case-pair .pair-entry .kicker{margin:1mm 0;font-size:9pt}
+.case-pair .pair-entry .resource-links{margin:2mm 0}
+.case-pair .archive-card img{height:35mm;object-fit:contain}
+
+.cover-page .print-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:3mm}.cover-page .print-stats b{font-size:19pt}

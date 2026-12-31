@@ -15,25 +15,6 @@
     document.querySelector('#stage-title').textContent = title;
     document.querySelector('#stage-description').textContent = description;
   }));
-  const filters = [...document.querySelectorAll('[data-filter]')];
-  const cards = [...document.querySelectorAll('[data-category]')];
-  const workMore = document.querySelector('#work-more');
-  let workCategory = 'all', expandedWork = false;
-  function showWork() {
-    filters.forEach(item => item.setAttribute('aria-pressed', String(item.dataset.filter === workCategory)));
-    cards.forEach(card => {card.hidden = workCategory === 'all' ? !expandedWork && !card.hasAttribute('data-priority') : card.dataset.category !== workCategory;});
-    const shown = cards.filter(card => !card.hidden).length;
-    document.querySelector('#work-status').textContent = workCategory === 'all' ? `전체 ${cards.length}개 중 ${shown}개 표시 · 개인 프로덕트, 팀 협업, 업무 지원과 콘텐츠 작업` : `${filters.find(item => item.dataset.filter === workCategory).textContent} · ${shown}개의 작업`;
-    workMore.hidden = workCategory !== 'all';
-    workMore.setAttribute('aria-expanded', String(expandedWork));
-    workMore.textContent = expandedWork ? '추가 작업 접기' : `전체 작업 ${cards.length}개 보기`;
-  }
-  filters.forEach(button => button.addEventListener('click', () => {workCategory = button.dataset.filter; expandedWork = false; showWork();}));
-  workMore.addEventListener('click', () => {
-    expandedWork = !expandedWork; showWork();
-    if (expandedWork) cards.find(card => !card.hasAttribute('data-priority'))?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-  });
-  showWork();
   const tabs = [...document.querySelectorAll('[data-blueprint]')];
   function activate(tab) {
     tabs.forEach(item => {
@@ -59,7 +40,7 @@
   menuButton.addEventListener('click', () => {const open = menu.hidden; menu.hidden = !open; menuButton.setAttribute('aria-expanded', String(open));});
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
   document.addEventListener('keydown', event => {if (event.key === 'Escape' && !menu.hidden) {closeMenu(); menuButton.focus();}});
-  document.querySelector('#copy-email').addEventListener('click', async () => {
+  document.querySelector('#copy-email')?.addEventListener('click', async () => {
     try {await navigator.clipboard.writeText('leejinho970715@gmail.com'); document.querySelector('#copy-status').textContent = '이메일 주소를 복사했습니다.';}
     catch {document.querySelector('#copy-status').textContent = '복사하지 못했습니다. 아래 주소를 직접 선택하거나 이메일 보내기를 이용해주세요.';}
   });
