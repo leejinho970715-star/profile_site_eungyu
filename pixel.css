@@ -123,3 +123,34 @@ html.og{overflow:hidden;scrollbar-width:none}
 .room-spec summary{color:var(--violet)}
 .room-spec h4{font-size:16px;border:0;margin:0 0 5px;padding-top:10px}
 .room-spec p{margin:0 0 10px;color:var(--ink)}
+
+.career-line{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;font-size:16px;margin:0 0 20px}
+.career-line strong,.lead dd strong,.review-link{color:var(--accent)}
+.career-line a:hover,.review-link:hover{text-decoration:underline}
+.career-line a{border-left:3px solid var(--violet);padding-left:10px}
+.lead .chips li:first-child{background:var(--accent);color:#10142b;font-weight:bold}
+.key-line{font-size:16px;line-height:1.65;color:#eff0ff;margin:10px 0;text-wrap:pretty}
+.review-link{font-size:15px;font-weight:700}
+.plan-info>summary+dl{border-top:1px solid var(--line);padding-top:16px}
+.plan-info summary{color:#bfc7f8}
+.plan-info summary:hover,.plan-info[open]>summary{color:var(--accent)}
+#projects .case-study{padding-top:40px}
+#projects .project-pair{margin-top:0}
+@media(max-width:600px){.career-line{font-size:14px;gap:8px 12px}.key-line{font-size:15px}.case-content .plan-info{margin:12px 0}.plan-info summary{padding:12px 0}}
+@media screen and (min-width:720px) and (max-width:860px){
+ .project-pair,.project-grid,.steps,.tool-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .glance-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .case-content .brand-tabs{flex-wrap:wrap}
+}
+@media screen and (max-width:719px){
+ .section{padding:38px 0}
+ .section-heading{gap:8px;margin-bottom:20px}
+ .hero{gap:28px;padding:26px 0 38px}
+ .hero h1{margin:12px 0 16px}
+ .career-line{margin-top:8px}
+ .glance-cards{gap:0}
+ .glance-cards article{padding:14px 0}
+ .tool-group header p{display:none}
+ .tool-group{padding:14px}
+ .tool-group header{margin-bottom:8px}
+}

@@ -68,7 +68,7 @@
     cover.append(el('p', 'N서울타워 6인 팀을 이끌며 현장 조사부터 중간발표 설문까지 진행했습니다. KDT UX/UI 부문 최우수상을 받았습니다.', 'cover-intro'));
     const stats=el('div');about.querySelectorAll('.glance-metrics>div').forEach(x=>{let metric=el('div');metric.append(el('b',text(x.querySelector('b'))),el('span',text(x.querySelector('strong'))));stats.append(metric)}); stats.className = 'print-stats'; cover.append(stats);
     const info = el('div', '', 'cover-info');
-    info.append(el('p', 'eight-tau-19.vercel.app'), el('p', `포트폴리오 PDF 기준일 · ${updated}`)); cover.append(info);
+    info.append(el('p', 'eungyu-lee.vercel.app'), el('p', `포트폴리오 PDF 기준일 · ${updated}`)); cover.append(info);
 
     const toolsPage = page('TOOLS', '사용 도구');
     toolsPage.classList.add('tools-page');
