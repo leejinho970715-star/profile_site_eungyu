@@ -62,26 +62,16 @@
     const cover = page('PROFILE PORTFOLIO', '이은규');
     cover.classList.add('cover-page');
     cover.append(el('p', 'UX/UI 디자이너 · 서비스 기획자', 'cover-role'));
-    cover.append(el('p', '사용자의 문제를 발견하고,\n직접 구현해 검증합니다.', 'cover-statement'));
+    cover.append(el('p', '사용자의 문제를 발견하고,\n직접 구현해 확인합니다.', 'cover-statement'));
     cover.append(image(source.querySelector('.resume-photo'), 'cover-astronaut cover-photo'));
-    cover.append(el('p', 'AI 업무 자동화 · 온라인 마케팅 채널 운영 · 성과 관리 대시보드 제작', 'cover-quote'));
-    cover.append(el('p', 'N서울타워 6인 팀을 이끌며 현장 조사부터 사용성 평가까지 이끌었습니다. KDT UX/UI 부문 최우수상을 받았습니다.', 'cover-intro'));
+    cover.append(el('p', '사용자 조사 · 서비스 기획 · UI 디자인 · 웹 구현', 'cover-quote'));
+    cover.append(el('p', 'N서울타워 6인 팀을 이끌며 현장 조사부터 중간발표 설문까지 진행했습니다. KDT UX/UI 부문 최우수상을 받았습니다.', 'cover-intro'));
     const stats=el('div');about.querySelectorAll('.glance-metrics>div').forEach(x=>{let metric=el('div');metric.append(el('b',text(x.querySelector('b'))),el('span',text(x.querySelector('strong'))));stats.append(metric)}); stats.className = 'print-stats'; cover.append(stats);
     const info = el('div', '', 'cover-info');
-    info.append(el('p', 'leejinho970715@gmail.com'), el('p', 'eight-tau-19.vercel.app'), el('p', `포트폴리오 PDF 기준일 · ${updated}`)); cover.append(info);
+    info.append(el('p', 'eight-tau-19.vercel.app'), el('p', `포트폴리오 PDF 기준일 · ${updated}`)); cover.append(info);
 
-    const toolsPage = page('TOOLS & WORKFLOW', '기획부터 채널 운영과 성과 관리까지');
+    const toolsPage = page('TOOLS', '사용 도구');
     toolsPage.classList.add('tools-page');
-    toolsPage.append(el('p',[...source.querySelectorAll('.cap-list h3')].map(text).join(' · '),'page-note'));
-    const workflow = el('div', '', 'workflow-steps');
-    for (const [title, summary] of [
-      ['01  AI 업무 자동화','AI로 채널별 글 초안과 이미지 후보를 준비하고, 발행 전에는 직접 검토합니다.'],
-      ['02  온라인 마케팅 채널 운영','블로그와 SNS의 독자에 맞게 글을 다듬고, Buffer로 연동 가능한 채널의 게시 일정을 관리합니다.'],
-      ['03  성과 관리 자동화','채널별 지표를 자동 집계하는 대시보드를 제작해 게시물 반응을 비교하고 다음 기획에 반영합니다.']
-    ]) {
-      const step = el('div'); step.append(el('h3', title), el('p', summary)); workflow.append(step);
-    }
-    toolsPage.append(workflow);
     const tools = el('div', '', 'tools-grid');
     source.querySelectorAll('.tool-group').forEach(group => {
       const item = el('div'); item.append(el('h4', text(group.querySelector('h3'))));
@@ -105,9 +95,9 @@
       const panels = [...card.querySelectorAll('.brand-panel')];
       for (const entry of panels.length ? panels : [card]) {
         const title = panels.length ? text(source.getElementById(entry.getAttribute('aria-labelledby'))) : text(card.querySelector('h3'));
-        const featured = page('SELECTED CASE 0' + (i+1), title);
+        const featured = page('PROJECT 0' + (i+1), title);
         featured.classList.add('featured-page');
-        const preview = card.querySelector('img').cloneNode();
+        const preview = card.querySelector('.case-cover').cloneNode();
         if (entry.dataset.image) { preview.src = entry.dataset.image; preview.alt = entry.dataset.alt; }
         featured.append(el('p', text(card.querySelector('.case-tag')), 'kicker'), image(preview, 'featured-image'));
         const context = copy(entry.querySelector('dl')); context.className = 'case-context'; featured.append(context);
@@ -115,7 +105,17 @@
       }
     });
 
+    const process = page('CASE STUDY', 'N서울타워 설계 과정');
+    process.classList.add('process-page');
+    source.querySelectorAll('.step').forEach(step => {
+      const block = el('div', '', 'print-step');
+      const shot = step.querySelector('.shot img');
+      block.append(el('h3', text(step.querySelector('.step-head b')) + '  ' + text(step.querySelector('h3')) + ' (' + text(step.querySelector('.who')) + ')'), el('p', text(step.querySelector(':scope > p'))));
+      if (shot) block.append(image(shot));
+      process.append(block);
+    });
     cover.after(toolsPage);
+    output.querySelector('.featured-page').after(process);
     const careerPage = page('SOCIAL EXPERIENCE', '사회 경험과 담당 업무');
     const careerCards = el('div', '', 'print-career-list');
     source.querySelectorAll('.glance-cards article').forEach(card => careerCards.append(copy(card)));
@@ -123,9 +123,8 @@
     const awards=el('div','','awards-grid');source.querySelectorAll('.award-title').forEach(award=>{
       const item=el('article');const img=el('img');img.src=new URL(award.dataset.document,site).href;img.alt=award.dataset.title;
       item.append(img,el('h3',award.dataset.title));awards.append(item);
-    });careerPage.append(el('h3','수상과 연락처','subheading'),awards,el('p','프로젝트·채용 문의: leejinho970715@gmail.com','page-note'));
-    const contacts=el('div','','resource-links');source.querySelectorAll('.contact-resource').forEach(resource=>{const a=link(resource);a.textContent=text(resource.querySelector('h3'));contacts.append(a);});
-    const axLink=source.querySelector('footer .resume-switch a:first-child'),growth=source.querySelector('footer .resume-switch a:last-child');if(axLink)contacts.append(link(axLink));if(growth)contacts.append(link(growth));careerPage.append(contacts);
+    });careerPage.append(el('h3','수상과 연락처','subheading'),awards);
+    const contacts=el('div','','resource-links');source.querySelectorAll('footer .resume-switch a').forEach(a=>contacts.append(link(a)));careerPage.append(contacts);
     careerPage.append(el('p','실제 서비스와 인터랙션은 온라인 포트폴리오에서 확인할 수 있습니다.','page-note'));
 
     const pages = [...output.children];

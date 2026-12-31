@@ -1,158 +1,129 @@
 <!doctype html>
-<html lang="ko"><head>
+<html lang="ko">
+<head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <script>
-    // Start each page entry at the main visual, before fragment navigation runs.
-    history.scrollRestoration = 'manual';
-    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
-    window.scrollTo({top:0,left:0,behavior:'instant'});
-    addEventListener('pageshow', () => window.scrollTo({top:0,left:0,behavior:'instant'}));
-  </script>
-  <meta name="description" content="사용자 조사로 문제를 정의하고 요구사항을 정리하고 서비스 흐름과 화면을 설계해 검증까지 연결하는 UX/UI 디자이너·서비스 기획자 이은규">
-  <meta name="theme-color" content="#08080d">
+  <title>이은규 - UX/UI 디자인·서비스 기획 프로필</title>
+  <meta name="description" content="사용자 조사로 문제를 정의하고 서비스 흐름과 화면을 설계해 직접 구현하는 UX/UI 디자이너·서비스 기획자 이은규">
+  <meta name="theme-color" content="#0b0e25">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://eight-tau-19.vercel.app/">
   <meta property="og:title" content="이은규 — UX/UI 디자이너·서비스 기획자">
-  <meta property="og:description" content="사용자 조사로 문제를 정의하고 요구사항을 정리하고 서비스 흐름과 화면을 설계해 검증까지 연결하는 UX/UI 디자이너·서비스 기획자 이은규의 포트폴리오">
-  <meta property="og:image" content="https://eight-tau-19.vercel.app/assets/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="이은규 UX/UI 디자이너·서비스 기획자 포트폴리오">
+  <meta property="og:description" content="사용자 조사로 문제를 정의하고 서비스 흐름과 화면을 설계해 직접 구현하는 UX/UI 디자이너·서비스 기획자 이은규">
+  <meta property="og:image" content="https://eight-tau-19.vercel.app/assets/pixel/og.png">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="이은규 — UX/UI 디자이너·서비스 기획자">
-  <meta name="twitter:description" content="사용자 조사로 문제를 정의하고 요구사항을 정리하고 서비스 흐름과 화면을 설계해 검증까지 연결하는 UX/UI 디자이너·서비스 기획자 이은규의 포트폴리오">
-  <meta name="twitter:image" content="https://eight-tau-19.vercel.app/assets/og-image.png">
-  <title>이은규 - UX/UI 디자인·서비스 기획 프로필</title>
+  <link rel="canonical" href="https://eight-tau-19.vercel.app/">
   <link rel="icon" type="image/png" href="assets/uxui-symbol.png">
-  <link rel="apple-touch-icon" href="assets/uxui-symbol.png">
-  <link rel="stylesheet" as="style" crossorigin="" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="logo.css?v=20260916-5">
-  <link rel="stylesheet" href="responsive.css?v=20260923-2">
-  <link rel="stylesheet" href="intro.css?v=20261230-2">
-  <link rel="stylesheet" href="refinement.css?v=20261104-1">
-  <link rel="stylesheet" href="home-print.css?v=20261014-1" media="print">
-<link rel="stylesheet" href="reading-flow.css?v=20261231-restore">
-<link rel="stylesheet" href="interaction-cues.css?v=20261104-2">
-<script src="interaction-cues.js?v=20261104-1" defer=""></script>
-<link rel="stylesheet" href="mobile-polish.css?v=sentence-flow-2">
-<link rel="stylesheet" href="game-ui-design.css?v=20261214-4">
-<link rel="stylesheet" href="shortform.css?v=20261128-1">
-
-
-<link rel="stylesheet" href="back-to-top.css?v=header-chat-1">
-<script src="back-to-top.js?v=header-chat-1" defer=""></script>
-<link rel="stylesheet" href="site-credits.css?v=20261219-1">
-<style>
-.project-copy p.service-decision{margin:14px 0 18px;padding:3px 0 3px 14px;border-left:2px solid var(--purple2);font-size:14px;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
-.service-decision strong{display:block;color:var(--purple2);margin-bottom:4px}
-</style>
-<script defer="" src="sentence-flow.js"></script><link rel="stylesheet" href="focus.css?v=roles31"></head>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="pixel.css?v=1">
+  <script src="pixel.js?v=1" defer></script>
+</head>
 <body>
-  <canvas id="stars" aria-hidden="true"></canvas><canvas id="scroll-stars" aria-hidden="true"></canvas><div class="aurora" aria-hidden="true"></div><div class="cursor" aria-hidden="true"></div>
-  <header class="nav"><a class="logo" href="#top"><img src="assets/uxui-symbol.png" alt=""><span>LEE EUNGYU</span></a><nav><a href="#featured">SELECTED</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav></header>
+  <a class="skip-link" href="#projects">프로젝트로 바로 가기</a>
+  <header class="header shell">
+    <a class="brand" href="#top"><img src="assets/uxui-symbol.png" alt="" width="40" height="40"><span>LEE EUNGYU<small>UX/UI DESIGN / SERVICE PLANNING</small></span></a>
+    <nav aria-label="주요 메뉴"><a href="#projects">프로젝트</a><a href="#case-study">설계 과정</a><a href="#about">소개</a><a href="#resume">이력서</a></nav>
+    <button class="btn guide-toggle" type="button" aria-controls="portfolio-chat" aria-expanded="false">GUIDE</button>
+  </header>
+
   <main id="top">
-    <section id="main-visual" class="hero section">
-      <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-      <p class="eyebrow reveal">PRODUCT UX/UI DESIGNER · SERVICE PLANNER</p>
-      <h1 class="shared-hero-slogan"><span class="line"><span>사용자의 문제를 발견하고,</span></span><span class="line purple"><span>직접 구현해 검증합니다.</span></span></h1>
-      <div class="hero-foot reveal"><div><strong>이은규</strong><span>LEE EUNGYU</span></div><p>사용자가 멈춘 곳에서<br>설계를 다시 봅니다.</p><span class="scroll">SCROLL TO EXPLORE ↓</span></div>
-      <div class="hero-actions"><p class="planning-role">사용자 조사부터 UX/UI 설계와 웹 구현까지 맡는 디자이너·기획자 이은규입니다.</p><a class="inline-link" href="#featured">대표작 7개 보기 ↓</a><a class="inline-link" href="print.html" target="_blank" rel="noopener noreferrer">이력서 PDF ↗</a></div>
-      <div class="hero-astronaut"><img src="assets/uxui-astronaut-20260924.png" width="1024" height="1536" fetchpriority="high" alt="스타일러스와 UI 와이어프레임을 들고 있는 얼굴 없는 3D 우주인 디자이너"></div>
-    </section><section id="experience" class="at-a-glance role-0" aria-labelledby="glance-title"><div class="glance-inner" id="about"><div class="glance-head"><img class="resume-photo" src="assets/eungyu-lee.jpg" width="400" height="400" alt="이은규 프로필 사진"><span>UX/UI 디자이너 · 서비스 기획자</span><h2 id="glance-title">안녕하세요, 이은규입니다.</h2><p><strong>6인 팀을 이끌며 문제와 요구사항을 정리하고, 방문객의 예약 경험과 화면 흐름을 설계했습니다.</strong><br>마케팅팀 인턴으로 웹과 콘텐츠를 제작했고, 개인 프로젝트에서는 문제 정의부터 UX/UI 설계·검증까지 기획한 서비스를 직접 구현했습니다.</p></div><div class="glance-metrics"><div><b>6<small>개월</small></b><strong>두 기업 디자인 인턴</strong><p>엘케이브라더스 4개월<br>아이원소프트뱅크 2개월</p></div><div><b>8<small>개</small></b><strong>인턴 기간 중 담당한 작업</strong><p>웹·랜딩 페이지와 콘텐츠 디자인</p></div><div id="certifications"><b>2<small>개</small></b><strong>보유 자격증</strong><p>사회조사분석사 2급<br>컴퓨터활용능력 2급</p></div><div><b>2<small>건</small></b><strong>수상 이력</strong><p><button class="award-title" type="button" data-document="assets/experience-award.webp" data-title="일경험 우수사례 공모전 장려상" aria-haspopup="dialog" aria-controls="profile-modal">미래내일 일경험 우수사례 공모전 장려상 ↗</button><button class="award-title" type="button" data-document="assets/kdt-award.webp" data-title="UX/UI 팀프로젝트 최우수상" aria-haspopup="dialog" aria-controls="profile-modal">KDT UX/UI 팀 프로젝트 최우수상 ↗</button></p></div></div><div class="glance-cards"><article><h3>UX/UI 디자인·서비스 기획과 검증</h3><p>N서울타워 6인 팀 리드로서 요구사항을 정리하고 UX 흐름을 설계해, 14명의 평가 결과를 분석하고 예약 진입을 다음 개선 과제로 정했습니다.</p></article><article><h3>엘케이브라더스</h3><b>디자이너 인턴 · 4개월</b><p>Web3 서비스의 웹과 랜딩 페이지, 뉴스레터·브로슈어·SNS 콘텐츠를 디자인했습니다.</p></article><article><h3>아이원소프트뱅크</h3><b>디자이너 인턴 · 2개월</b><p>B2B 제품 소개 화면, ERP 진단 체크리스트, 회사소개서와 제안서를 디자인했습니다.</p></article></div><p class="glance-other">이전 경력　KH정보교육원 취업매니저 · 8개월　<span>취업 상담과 특강 운영, 면접 가이드 제작</span></p></div></section>
-
-
-    <section id="process" class="process-intro" aria-label="기획에서 실행까지 네 단계">
-      <div class="intro-sticky">
-        <div class="intro-heading"><span>기획에서 실행까지 · 이은규의 작업 방식</span><a href="#featured">대표 프로젝트로 건너뛰기 ↓</a></div>
-        <div class="intro-slides">
-          <article class="intro-step is-active"><img src="assets/clay-planning.png" alt="사용자 조사와 서비스 흐름을 표현한 3D 기획 에셋"><div><span class="intro-number">01 / 04</span><h2>문제 찾기</h2><h3>사용자가 어디서 멈추는지 묻습니다.</h3></div></article>
-          <article class="intro-step"><img src="assets/clay-design.png" alt="UI 화면과 디자인 시스템 3D 에셋"><div><span class="intro-number">02 / 04</span><h2>흐름 설계</h2><h3>다음 행동이 보이도록 정보의 순서를 정합니다.</h3></div></article>
-          <article class="intro-step"><img src="assets/clay-frontend.png" alt="프론트엔드 개발 3D 에셋"><div><span class="intro-number">03 / 04</span><h2>화면 구현</h2><h3>직접 써볼 수 있는 시제품을 만듭니다.</h3></div></article>
-          <article class="intro-step"><img src="assets/clay-ai.png" alt="AI 에이전트 활용 3D 에셋"><div><span class="intro-number">04 / 04</span><h2>사용성 확인</h2><h3>사용자가 망설인 지점을 다시 고칩니다.</h3></div></article>
+    <section id="main-visual" class="hero shell">
+      <div class="hero-copy">
+        <p class="eyebrow">PRODUCT UX/UI DESIGNER · SERVICE PLANNER</p>
+        <h1>사용자의 문제를<br>발견하고,<br><em>직접 구현해<br>확인합니다.</em></h1>
+        <p class="hero-role">UX/UI 디자이너 · 서비스 기획자<strong>이은규</strong></p>
+        <p class="hero-description">사용자 조사부터 UX/UI 설계와 웹 구현까지 맡습니다.</p>
+        <div class="actions"><a class="btn primary" href="#projects">프로젝트 7개 보기 ↓</a><a class="btn" href="print.html" target="_blank" rel="noopener noreferrer">이력서 PDF ↗</a></div>
+      </div>
+      <div class="workbench" aria-label="작업 방식 네 단계">
+        <div class="workbench-top"><span>▦ DESIGNER.EXE</span><small>단계별 작업 방식</small></div>
+        <div class="orbital-visual"><img src="assets/pixel/space-console.webp" width="1400" height="788" alt="행성 앞 콘솔에서 작업하는 픽셀 우주인"><span>SPACE × DESIGN</span></div>
+        <div class="stage-nav" role="group" aria-label="작업 단계">
+          <button type="button" data-stage="0" aria-pressed="true"><span>01</span>문제 찾기</button><button type="button" data-stage="1" aria-pressed="false"><span>02</span>흐름 설계</button><button type="button" data-stage="2" aria-pressed="false"><span>03</span>화면 구현</button><button type="button" data-stage="3" aria-pressed="false"><span>04</span>사용성 확인</button>
         </div>
-        <div class="intro-bottom"><span>스크롤로 다음 단계를 만나보세요 ↓</span><div class="intro-progress"><i></i></div></div>
+        <div class="stage-copy" aria-live="polite"><h2 id="stage-title">사용자가 어디서 멈추는지 묻습니다.</h2><p id="stage-text">인터뷰, 현장 방문, 경쟁 분석으로 불편이 생기는 지점을 찾습니다.</p></div>
       </div>
     </section>
 
-    <section id="featured" class="section featured" aria-labelledby="featured-title">
-      <div class="section-head"><span>SELECTED CASES</span><span>UX/UI 디자인·서비스 기획 · 실무 · 검증</span></div>
-      <h2 id="featured-title" class="section-title">대표 프로젝트</h2>
-      
-      <div class="featured-grid"><article class="case-card" id="tower-team"><div class="tower-visual"><img src="assets/n-seoul-team.webp" alt="N서울타워 프로젝트 표지" loading="lazy" width="1920" height="1080"><div class="tower-highlights"><strong>KDT UX/UI 부문 최우수상</strong><span>6인 팀 리드</span><span>14명 사용성 평가</span></div></div><div class="case-content"><span class="case-tag">01 / 6인 팀 · 팀 리드 · UX 기획 · UI 디자인</span><h3>N서울타워</h3><dl><dt>문제 정의</dt><dd>방문객은 대기 시간을 가늠하기 어렵고 예약 방법을 여러 화면에서 찾아야 했습니다.</dd><dt>기획 의도</dt><dd>방문 전에는 예약을, 현장에서는 대기 중 즐길 거리를 쉽게 찾도록 했습니다.</dd><dt>팀 리드·기획 역할</dt><dd>현장 조사 후 늘어난 과제에 맞춰 6인 팀의 일정과 역할을 재조정하고 결정 사항을 회의록으로 공유했습니다.</dd><dt>UX 기획</dt><dd>페르소나와 방문 여정을 수정하고 이용 정보에서 N PASS 혜택과 예약으로 이어지는 흐름을 설계했습니다.</dd><dt>UI 디자인</dt><dd>레스토랑 상세 화면과 이미지·영상을 직접 제작하고 레스토랑·인트로 개발을 지원했습니다.</dd><dt>사용자 검증</dt><dd>평가 체크리스트를 만들고 14명의 응답을 분석해 발표했습니다.</dd><dt>결과</dt><dd>정보 탐색은 14명, 예약 버튼 찾기는 9명이 쉽다고 답했습니다. KDT UX/UI 부문 최우수상을 받았습니다.</dd><dt>개선 포인트</dt><dd>예약 진입을 우선 과제로 정했습니다. 버튼 고정 전후의 첫 클릭 위치를 비교할 계획입니다.</dd></dl><div class="case-actions"><a class="inline-link" href="https://n-seoul-tower.vercel.app/" target="_blank" rel="noopener noreferrer">서비스 보기 ↗</a><a class="inline-link" target="_blank" rel="noopener" href="assets/pdfs/lee-eungyu-n-seoul-tower-report.pdf">결과보고서 PDF ↗</a></div></div></article><article id="featured-ikea" class="case-card" data-switcher="rooms"><img src="assets/ikea-studio.jpg" alt="IKEA ROOM STUDIO 프로젝트 화면" loading="lazy"><div class="case-content"><span class="case-tag">02 / 개인 · 3D 서비스 기획·구현</span><h3>3D ROOM STUDIO</h3><div class="brand-tabs" role="tablist" aria-label="프로젝트 전환"><button type="button" role="tab" id="rooms-tab-0" aria-controls="rooms-view-0" tabindex="0" aria-selected="true">IKEA ROOM STUDIO</button><button type="button" role="tab" id="rooms-tab-1" aria-controls="rooms-view-1" tabindex="-1" aria-selected="false">Roomly</button></div><div class="brand-panel" id="rooms-view-0" role="tabpanel" aria-labelledby="rooms-tab-0" data-image="assets/ikea-studio.jpg" data-alt="IKEA ROOM STUDIO 프로젝트 미리보기"><dl><dt>문제 정의</dt><dd>가구 치수만으로는 문이 열리고 사람이 지날 공간이 남을지 판단하기 어렵습니다.</dd><dt>기획 의도</dt><dd>구매 전에 내 방에서 제품의 크기와 동선을 확인하도록 했습니다.</dd><dt>사용자 검증</dt><dd>평수에 맞춘 방에서 문과 창문을 조절하고 가구와 인물을 같은 축척으로 배치합니다.</dd><dt>결과</dt><dd>배치안을 이미지·PDF로 공유하고 IKEA 제품 페이지로 이동할 수 있습니다.</dd><dt>개선 포인트</dt><dd>문과 가구가 겹칠 때 경고하면 배치 오류가 줄어드는지 검증합니다.</dd></dl><div class="case-actions"><a target="_blank" rel="noopener noreferrer" href="https://nordic-room-studio.vercel.app/">IKEA 스튜디오 보기 ↗</a></div></div><div class="brand-panel" id="rooms-view-1" role="tabpanel" aria-labelledby="rooms-tab-1" data-image="assets/roomly-cover.png" data-alt="Roomly 프로젝트 미리보기" hidden=""><dl><dt>문제 정의</dt><dd>도면만으로는 벽을 옮긴 뒤의 동선을 상상하기 어렵습니다.</dd><dt>기획 의도</dt><dd>건물과 층별 구조를 자유롭게 비교하도록 했습니다.</dd><dt>사용자 검증</dt><dd>벽과 층을 편집하고 인물을 배치하도록 설계했습니다.</dd><dt>결과</dt><dd>지운 층을 복구하고 배치안을 이미지·PDF로 공유할 수 있습니다.</dd><dt>개선 포인트</dt><dd>층별 미리보기로 원하는 층을 찾는 시간을 비교합니다.</dd></dl><div class="case-actions"><a target="_blank" rel="noopener noreferrer" href="https://roomly-three-rouge.vercel.app/">Roomly 보기 ↗</a></div></div></div></article><article class="case-card" id="market-hub"><img src="assets/market-hub-og.png" width="1200" height="630" alt="마켓 허브 마케팅 성과 대시보드와 다섯 가지 핵심 지표" loading="lazy"><div class="case-content"><span class="case-tag">03 / 개인 · 마케팅 분석 기획·구현</span><h3>MARKET_HUB</h3><dl><dt>문제 정의</dt><dd>광고 지표를 계산해도 어느 단계에서 고객이 이탈했는지, 무엇을 먼저 바꿔야 할지 판단하기 어렵습니다.</dd><dt>기획 의도</dt><dd>마케터가 성과를 읽고 다음 실험의 우선순위를 정하도록 기획했습니다.</dd><dt>사용자 검증</dt><dd>입력한 광고 데이터로 핵심 지표 5개를 계산하고 AI가 수치의 의미와 다음 실험을 제안하도록 연결했습니다.</dd><dt>결과</dt><dd>한 화면에서 계산 결과와 A/B 테스트 가설을 구분해 검토할 수 있습니다.</dd><dt>개선 포인트</dt><dd>실험 전후 지표와 채택한 가설을 함께 기록해 제안이 실제 개선으로 이어졌는지 추적합니다.</dd></dl><div class="case-actions"><a href="https://markethub-beta-three.vercel.app/" target="_blank" rel="noopener">대시보드 보기 ↗</a></div></div></article><article id="fashion-lab" class="case-card brief-case" data-switcher="fashion"><img src="assets/deformcode-cover.jpg" alt="DEFORM CODE 프로젝트 화면" loading="lazy"><div class="case-content"><span class="case-tag">04 / 개인 · 브랜드 기획·디자인·구현</span><h3>FASHION DISCOVERY LAB</h3><div class="brand-tabs" role="tablist" aria-label="프로젝트 전환"><button type="button" role="tab" id="fashion-tab-0" aria-controls="fashion-view-0" tabindex="0" aria-selected="true">DEFORM CODE</button><button type="button" role="tab" id="fashion-tab-1" aria-controls="fashion-view-1" tabindex="-1" aria-selected="false">TYPEFIT16</button><button type="button" role="tab" id="fashion-tab-2" aria-controls="fashion-view-2" tabindex="-1" aria-selected="false">MOOD WEAR</button></div><div class="brand-panel" id="fashion-view-0" role="tabpanel" aria-labelledby="fashion-tab-0" data-image="assets/deformcode-cover.jpg" data-alt="DEFORM CODE 프로젝트 미리보기"><dl><dt>문제 정의</dt><dd>디테일의 이름을 모르면 비슷한 옷을 찾기 어렵습니다.</dd><dt>기획 의도</dt><dd>룩북에서 취향을 발견하도록 했습니다.</dd><dt>사용자 검증</dt><dd>재단과 봉제선을 중심으로 룩과 상품을 연결했습니다.</dd><dt>결과</dt><dd>자체 상품과 무신사 추천을 나눠 구매처로 연결했습니다.</dd><dt>개선 포인트</dt><dd>디테일 설명 유무에 따른 상품 클릭률을 비교합니다.</dd></dl><div class="case-actions"><a target="_blank" rel="noopener noreferrer" href="https://deformcode.vercel.app/">DEFORM CODE 보기 ↗</a></div></div><div class="brand-panel" id="fashion-view-1" role="tabpanel" aria-labelledby="fashion-tab-1" data-image="assets/typefit16-cover.jpg" data-alt="TYPEFIT16 프로젝트 미리보기" hidden=""><dl><dt>문제 정의</dt><dd>스타일을 모르면 첫 상품을 고르기 어렵습니다.</dd><dt>기획 의도</dt><dd>MBTI로 탐색을 시작하도록 했습니다.</dd><dt>사용자 검증</dt><dd>16가지 유형별로 코디와 상품을 연결했습니다.</dd><dt>결과</dt><dd>자체 코디를 보고 무신사 추천 상품을 찾을 수 있습니다.</dd><dt>개선 포인트</dt><dd>유형 간 비교가 추천 클릭에 미치는 영향을 확인합니다.</dd></dl><div class="case-actions"><a target="_blank" rel="noopener noreferrer" href="https://typefit16.vercel.app/">TYPEFIT16 보기 ↗</a></div></div><div class="brand-panel" id="fashion-view-2" role="tabpanel" aria-labelledby="fashion-tab-2" data-image="assets/moodwear-og.jpg" data-alt="MOOD WEAR 프로젝트 미리보기" hidden=""><dl><dt>문제 정의</dt><dd>고정된 취향만으로는 오늘의 기분을 반영하기 어렵습니다.</dd><dt>기획 의도</dt><dd>감정을 코디 선택의 기준으로 삼았습니다.</dd><dt>사용자 검증</dt><dd>무드미터에서 고른 감정을 색과 코디에 연결했습니다.</dd><dt>결과</dt><dd>기분별 코디를 비교하고 무신사 상품으로 이동합니다.</dd><dt>개선 포인트</dt><dd>현재 기분과 원하는 분위기 중 어떤 질문이 유용한지 비교합니다.</dd></dl><div class="case-actions"><a target="_blank" rel="noopener noreferrer" href="https://mood-wear.vercel.app/">MOOD WEAR 보기 ↗</a></div></div></div></article><article id="featured-nexa" class="case-card brief-case"><img src="assets/nexa-cover.svg" width="1920" height="1080" alt="NEXA-ROBOTICS 로봇 제품 탐색과 체험 서비스" loading="lazy"><div class="case-content"><span class="case-tag">05 / 개인 · B2B 기획·디자인·구현</span><h3>NEXA-ROBOTICS</h3><dl><dt>문제 정의</dt><dd>사양표만으로 현장 적합성을 판단하기 어렵습니다.</dd><dt>기획 의도</dt><dd>상담 전 작동 방식을 보여주고자 했습니다.</dd><dt>사용자 검증</dt><dd>작업 환경별 비교와 점검 로버 체험을 연결했습니다.</dd><dt>결과</dt><dd>체험한 제품을 바로 문의할 수 있습니다.</dd><dt>개선 포인트</dt><dd>문의 양식 자동 입력으로 작성 시간을 비교합니다.</dd></dl><div class="case-actions"><a class="inline-link" href="https://nexa-robotics-three.vercel.app/experience.html?robot=rover" target="_blank" rel="noopener noreferrer">로버 체험 ↗</a></div></div></article><article class="case-card brief-case"><img src="assets/nova.png" alt="NOVA 프로젝트 표지" loading="lazy" width="1920" height="1080"><div class="case-content"><span class="case-tag">06 / 개인 · 투자 UX 기획·구현</span><h3>NOVA</h3><dl><dt>문제 정의</dt><dd>첫 주문은 실제 손실 부담이 있습니다.</dd><dt>기획 의도</dt><dd>가상 거래로 매매를 익히도록 했습니다.</dd><dt>사용자 검증</dt><dd>실시간 시세와 가상 주문을 연결했습니다.</dd><dt>결과</dt><dd>거래 전후의 잔액과 자산을 비교할 수 있습니다.</dd><dt>개선 포인트</dt><dd>예상 잔액을 표시해 수량 오류가 줄어드는지 확인합니다.</dd></dl><div class="case-actions"><a class="inline-link" href="https://virtual-trading-platform-rho.vercel.app/nova/" target="_blank" rel="noopener noreferrer">모의 투자 체험 ↗</a></div></div></article><article class="case-card brief-case"><img src="assets/haxlab.png" alt="HAXLAB 보안 실습 웹 프로젝트 표지" loading="lazy" width="1920" height="1080"><div class="case-content"><span class="case-tag">07 / 개인 · 학습 UX 기획·구현</span><h3>HAXLAB</h3><dl><dt>문제 정의</dt><dd>보안 용어만으로 코드의 동작을 이해하기 어렵습니다.</dd><dt>기획 의도</dt><dd>배운 개념을 바로 확인하도록 했습니다.</dd><dt>사용자 검증</dt><dd>개념 설명과 모의 실습을 연결했습니다.</dd><dt>결과</dt><dd>입력값을 바꾸며 결과를 비교할 수 있습니다.</dd><dt>개선 포인트</dt><dd>힌트 제공 전후의 실습 완료율을 비교합니다.</dd></dl><div class="case-actions"><a class="inline-link" data-og-image="assets/site-previews/haxlab.png" data-preview-title="HAXLAB · HEXLAB" data-preview-kind="OG IMAGE" href="https://haxlab-ten.vercel.app/" target="_blank" rel="noopener noreferrer">보안 학습 체험 ↗</a></div></div></article></div><p class="evidence-note">각 프로젝트의 담당 역할과 작업 맥락을 먼저 살펴보고, 상세 자료와 라이브 사이트에서 결과를 확인해보세요.</p>
+    <section id="projects" class="section shell">
+      <div class="section-heading"><div><p class="eyebrow">PROJECTS / 07</p><h2>프로젝트</h2></div><p>팀 프로젝트 1개, 개인 프로젝트 6개</p></div>
+      <div class="project-lead">
+        <article class="case-card win lead" id="tower-team"><div class="win-bar"><span>N서울타워</span><i aria-hidden="true">_ □ ×</i></div><img class="case-cover" src="assets/n-seoul-team.webp" alt="N서울타워 프로젝트 표지" loading="lazy"><div class="case-content"><span class="case-tag">01 / 6인 팀 · 팀 리드 · UX 기획 · UI 디자인</span><h3>N서울타워</h3><ul class="chips"><li>KDT UX/UI 부문 최우수상</li><li>6인 팀 리드</li><li>중간발표 설문 14명</li></ul><dl><dt>문제 정의</dt><dd>방문객은 대기 시간을 가늠하기 어렵고 예약 방법을 여러 화면에서 찾아야 했습니다.</dd><dt>기획 의도</dt><dd>방문 전에는 예약을, 현장에서는 대기 중 즐길 거리를 쉽게 찾도록 했습니다.</dd><dt>팀 리드 역할</dt><dd>현장 조사 후 늘어난 과제에 맞춰 6인 팀의 일정과 역할을 재조정하고 결정 사항을 회의록으로 공유했습니다.</dd><dt>내가 만든 것</dt><dd>레스토랑 상세 화면과 이미지·영상을 제작하고 레스토랑·인트로 개발을 지원했습니다.</dd><dt>중간발표 설문</dt><dd>시안을 시연한 뒤 14명에게 받았습니다. 운영시간·요금·예약 정보를 바로 찾을 수 있다 14명, 예약 버튼을 바로 찾을 수 있다 9명(보통 4명, 아니다 1명).</dd><dt>한계와 다음 계획</dt><dd>실제 방문객 대상 과업 테스트는 아직 하지 않았습니다. 예약 버튼을 고정하기 전후의 첫 클릭 위치를 비교할 계획입니다.</dd></dl><div class="case-actions"><a class="btn" href="https://n-seoul-tower.vercel.app/" target="_blank" rel="noopener noreferrer">서비스 보기 ↗</a><a class="btn" href="assets/pdfs/lee-eungyu-n-seoul-tower-report.pdf" target="_blank" rel="noopener noreferrer">결과보고서 요약 PDF ↗</a></div></div></article>
+      </div>
+
+      <div id="case-study" class="case-study">
+        <div class="section-heading"><div><p class="eyebrow">CASE STUDY / N SEOUL TOWER</p><h2>설계 과정</h2></div><p>팀 작업과 내가 맡은 작업을 구분했습니다.</p></div>
+        <ol class="steps">
+          <li class="step win"><div class="step-head"><b>01</b><h3>인터뷰에서 문제를 다시 정의</h3><span class="who">팀 작업 · 내가 총괄</span></div><p>처음에는 오래된 홈페이지가 문제라고 봤습니다. 인터뷰와 현장 방문 뒤에는 방문 전·중·후 경험이 끊기는 것이 문제라고 다시 정의했습니다.</p><ul class="quotes"><li>“기다리는 시간이 생각보다 길었어요.”</li><li>“현장에 가기 전에는 얼마나 기다릴지 몰랐어요.”</li><li>“전망 이후에 무엇을 해야 할지 모르겠어요.”</li></ul></li>
+          <li class="step win"><div class="step-head"><b>02</b><h3>방문 여정 중심의 흐름</h3><span class="who">팀 작업</span></div><p>인지, 결정, 예매, 경험, 기억의 다섯 단계로 정보 순서를 다시 잡았습니다.</p><button type="button" class="shot" data-document="assets/case/nseoul-flow.webp" data-title="방문 여정 중심의 새 흐름"><img src="assets/case/nseoul-flow.webp" alt="인지에서 기억까지 다섯 단계 흐름도" loading="lazy"></button></li>
+          <li class="step win"><div class="step-head"><b>03</b><h3>화면 구조</h3><span class="who">팀 작업</span></div><p>방문 결정에 필요한 정보를 먼저 보여주고 탐색 콘텐츠는 뒤에 두었습니다.</p><button type="button" class="shot" data-document="assets/case/nseoul-screens.webp" data-title="화면 구조"><img src="assets/case/nseoul-screens.webp" alt="메인 화면 구성 일곱 영역" loading="lazy"></button></li>
+          <li class="step win"><div class="step-head"><b>04</b><h3>내가 만든 레스토랑 상세 화면</h3><span class="who mine">내 담당</span></div><p>대표 이미지, 운영시간, 위치, 예약 버튼을 한 화면에서 비교하도록 구성했습니다.</p><button type="button" class="shot" data-document="assets/case/nseoul-restaurant.webp" data-title="레스토랑 상세 화면"><img src="assets/case/nseoul-restaurant.webp" alt="레스토랑 상세 화면과 핵심 개선 설명" loading="lazy"></button></li>
+        </ol>
+      </div>
+
+      <div class="project-pair">
+        <article class="case-card win" id="featured-ikea" data-switcher="rooms"><div class="win-bar"><span>3D ROOM STUDIO</span><i aria-hidden="true">_ □ ×</i></div><img class="case-cover" src="assets/ikea-studio.jpg" alt="IKEA ROOM STUDIO 프로젝트 화면" loading="lazy"><div class="case-content"><span class="case-tag">02 / 개인 · 3D 서비스 기획·구현</span><h3>3D ROOM STUDIO</h3><div class="brand-tabs" role="tablist" aria-label="프로젝트 전환"><button type="button" role="tab" id="rooms-tab-0" aria-controls="rooms-view-0" aria-selected="true" tabindex="0">IKEA ROOM STUDIO</button><button type="button" role="tab" id="rooms-tab-1" aria-controls="rooms-view-1" aria-selected="false" tabindex="-1">Roomly</button></div>
+          <div class="brand-panel" id="rooms-view-0" role="tabpanel" aria-labelledby="rooms-tab-0" data-image="assets/ikea-studio.jpg" data-alt="IKEA ROOM STUDIO 프로젝트 미리보기"><dl><dt>문제 정의</dt><dd>가구 치수만으로는 문이 열리고 사람이 지날 공간이 남을지 판단하기 어렵습니다.</dd><dt>기획 의도</dt><dd>구매 전에 내 방에서 제품의 크기와 동선을 확인하도록 했습니다.</dd><dt>해결 과정</dt><dd>평수에 맞춘 방에서 문과 창문을 조절하고 가구와 인물을 같은 축척으로 배치합니다.</dd><dt>구현 내용</dt><dd>배치안을 이미지·PDF로 공유하고 IKEA 제품 페이지로 이동할 수 있습니다.</dd><dt>다음 검증 계획</dt><dd>문과 가구가 겹칠 때 경고하면 배치 오류가 줄어드는지 확인할 계획입니다.</dd></dl><div class="case-actions"><a class="btn" href="https://nordic-room-studio.vercel.app/" target="_blank" rel="noopener noreferrer">IKEA 스튜디오 보기 ↗</a></div><p class="note">IKEA와 무관한 비공식 개인 프로젝트입니다.</p></div>
+          <div class="brand-panel" id="rooms-view-1" role="tabpanel" aria-labelledby="rooms-tab-1" data-image="assets/roomly-cover.png" data-alt="Roomly 프로젝트 미리보기" hidden><dl><dt>문제 정의</dt><dd>도면만으로는 벽을 옮긴 뒤의 동선을 상상하기 어렵습니다.</dd><dt>기획 의도</dt><dd>건물과 층별 구조를 자유롭게 비교하도록 했습니다.</dd><dt>해결 과정</dt><dd>벽과 층을 편집하고 인물을 배치하도록 설계했습니다.</dd><dt>구현 내용</dt><dd>지운 층을 복구하고 배치안을 이미지·PDF로 공유할 수 있습니다.</dd><dt>다음 검증 계획</dt><dd>층별 미리보기를 넣고 원하는 층을 찾는 시간을 비교할 계획입니다.</dd></dl><div class="case-actions"><a class="btn" href="https://roomly-three-rouge.vercel.app/" target="_blank" rel="noopener noreferrer">Roomly 보기 ↗</a></div></div>
+        </div></article>
+        <article class="case-card win " id="market-hub"><div class="win-bar"><span>MARKET_HUB</span><i aria-hidden="true">_ □ ×</i></div><img class="case-cover" src="assets/market-hub-og.png" alt="MARKET_HUB 마케팅 성과 대시보드" loading="lazy"><div class="case-content"><span class="case-tag">03 / 개인 · 마케팅 분석 기획·구현</span><h3>MARKET_HUB</h3><dl><dt>문제 정의</dt><dd>광고 지표를 계산해도 어느 단계에서 고객이 이탈했는지, 무엇을 먼저 바꿔야 할지 판단하기 어렵습니다.</dd><dt>기획 의도</dt><dd>마케터가 성과를 읽고 다음 실험의 우선순위를 정하도록 기획했습니다.</dd><dt>해결 과정</dt><dd>입력한 광고 데이터로 핵심 지표 5개를 계산하고 AI가 수치의 의미와 다음 실험을 제안하도록 연결했습니다.</dd><dt>구현 내용</dt><dd>한 화면에서 계산 결과와 A/B 테스트 가설을 구분해 검토할 수 있습니다.</dd><dt>다음 검증 계획</dt><dd>실험 전후 지표와 채택한 가설을 함께 기록해 제안이 개선으로 이어졌는지 추적할 계획입니다.</dd></dl><div class="case-actions"><a class="btn" href="https://markethub-beta-three.vercel.app/" target="_blank" rel="noopener noreferrer">대시보드 보기 ↗</a></div></div></article>
+      </div>
+
+      <div class="project-grid">
+        <article class="case-card win compact" id="fashion-lab" data-switcher="fashion"><div class="win-bar"><span>FASHION DISCOVERY LAB</span><i aria-hidden="true">_ □ ×</i></div><img class="case-cover" src="assets/deformcode-cover.jpg" alt="DEFORM CODE 프로젝트 화면" loading="lazy"><div class="case-content"><span class="case-tag">04 / 개인 · 브랜드 기획·디자인·구현</span><h3>FASHION DISCOVERY LAB</h3><div class="brand-tabs" role="tablist" aria-label="프로젝트 전환"><button type="button" role="tab" id="fashion-tab-0" aria-controls="fashion-view-0" aria-selected="true" tabindex="0">DEFORM CODE</button><button type="button" role="tab" id="fashion-tab-1" aria-controls="fashion-view-1" aria-selected="false" tabindex="-1">TYPEFIT16</button><button type="button" role="tab" id="fashion-tab-2" aria-controls="fashion-view-2" aria-selected="false" tabindex="-1">MOOD WEAR</button></div>
+          <div class="brand-panel" id="fashion-view-0" role="tabpanel" aria-labelledby="fashion-tab-0" data-image="assets/deformcode-cover.jpg" data-alt="DEFORM CODE 프로젝트 미리보기"><dl><dt>문제 정의</dt><dd>디테일의 이름을 모르면 비슷한 옷을 찾기 어렵습니다.</dd><dt>기획 의도</dt><dd>룩북에서 취향을 발견하도록 했습니다.</dd><dt>해결 과정</dt><dd>재단과 봉제선을 중심으로 룩과 상품을 연결했습니다.</dd><dt>구현 내용</dt><dd>자체 상품과 무신사 추천을 나눠 구매처로 연결했습니다.</dd><dt>다음 검증 계획</dt><dd>디테일 설명 유무에 따른 상품 클릭률을 비교할 계획입니다.</dd></dl><div class="case-actions"><a class="btn" href="https://deformcode.vercel.app/" target="_blank" rel="noopener noreferrer">DEFORM CODE 보기 ↗</a></div></div>
+          <div class="brand-panel" id="fashion-view-1" role="tabpanel" aria-labelledby="fashion-tab-1" data-image="assets/typefit16-cover.jpg" data-alt="TYPEFIT16 프로젝트 미리보기" hidden><dl><dt>문제 정의</dt><dd>스타일을 모르면 첫 상품을 고르기 어렵습니다.</dd><dt>기획 의도</dt><dd>MBTI로 탐색을 시작하도록 했습니다.</dd><dt>해결 과정</dt><dd>16가지 유형별로 코디와 상품을 연결했습니다.</dd><dt>구현 내용</dt><dd>자체 코디를 보고 무신사 추천 상품을 찾을 수 있습니다.</dd><dt>다음 검증 계획</dt><dd>유형 간 비교가 추천 클릭에 미치는 영향을 확인할 계획입니다.</dd></dl><div class="case-actions"><a class="btn" href="https://typefit16.vercel.app/" target="_blank" rel="noopener noreferrer">TYPEFIT16 보기 ↗</a></div></div>
+          <div class="brand-panel" id="fashion-view-2" role="tabpanel" aria-labelledby="fashion-tab-2" data-image="assets/moodwear-og.jpg" data-alt="MOOD WEAR 프로젝트 미리보기" hidden><dl><dt>문제 정의</dt><dd>고정된 취향만으로는 오늘의 기분을 반영하기 어렵습니다.</dd><dt>기획 의도</dt><dd>감정을 코디 선택의 기준으로 삼았습니다.</dd><dt>해결 과정</dt><dd>무드미터에서 고른 감정을 색과 코디에 연결했습니다.</dd><dt>구현 내용</dt><dd>기분별 코디를 비교하고 무신사 상품으로 이동합니다.</dd><dt>다음 검증 계획</dt><dd>현재 기분과 원하는 분위기 중 어떤 질문이 유용한지 비교할 계획입니다.</dd></dl><div class="case-actions"><a class="btn" href="https://mood-wear.vercel.app/" target="_blank" rel="noopener noreferrer">MOOD WEAR 보기 ↗</a></div></div>
+        </div></article>
+        <article class="case-card win compact" id="featured-nexa"><div class="win-bar"><span>NEXA-ROBOTICS</span><i aria-hidden="true">_ □ ×</i></div><img class="case-cover" src="assets/nexa-cover.svg" alt="NEXA-ROBOTICS 로봇 탐색 서비스" loading="lazy"><div class="case-content"><span class="case-tag">05 / 개인 · B2B 기획·디자인·구현</span><h3>NEXA-ROBOTICS</h3><dl><dt>문제 정의</dt><dd>사양표만으로 현장 적합성을 판단하기 어렵습니다.</dd><dt>기획 의도</dt><dd>상담 전 작동 방식을 보여주고자 했습니다.</dd><dt>해결 과정</dt><dd>작업 환경별 비교와 점검 로버 체험을 연결했습니다.</dd><dt>구현 내용</dt><dd>체험한 제품을 바로 문의할 수 있습니다.</dd><dt>다음 검증 계획</dt><dd>문의 양식 자동 입력을 넣고 작성 시간을 비교할 계획입니다.</dd></dl><div class="case-actions"><a class="btn" href="https://nexa-robotics-three.vercel.app/experience.html?robot=rover" target="_blank" rel="noopener noreferrer">로버 체험 ↗</a></div></div></article>
+        <article class="case-card win compact"><div class="win-bar"><span>NOVA</span><i aria-hidden="true">_ □ ×</i></div><img class="case-cover" src="assets/nova.png" alt="NOVA 프로젝트 표지" loading="lazy"><div class="case-content"><span class="case-tag">06 / 개인 · 투자 UX 기획·구현</span><h3>NOVA</h3><dl><dt>문제 정의</dt><dd>첫 주문은 실제 손실 부담이 있습니다.</dd><dt>기획 의도</dt><dd>가상 거래로 매매를 익히도록 했습니다.</dd><dt>해결 과정</dt><dd>실시간 시세와 가상 주문을 연결했습니다.</dd><dt>구현 내용</dt><dd>거래 전후의 잔액과 자산을 비교할 수 있습니다.</dd><dt>다음 검증 계획</dt><dd>예상 잔액을 표시해 수량 오류가 줄어드는지 확인할 계획입니다.</dd></dl><div class="case-actions"><a class="btn" href="https://virtual-trading-platform-rho.vercel.app/nova/" target="_blank" rel="noopener noreferrer">모의 투자 체험 ↗</a></div></div></article>
+        <article class="case-card win compact"><div class="win-bar"><span>HAXLAB</span><i aria-hidden="true">_ □ ×</i></div><img class="case-cover" src="assets/haxlab.png" alt="HAXLAB 보안 학습 프로젝트 표지" loading="lazy"><div class="case-content"><span class="case-tag">07 / 개인 · 학습 UX 기획·구현</span><h3>HAXLAB</h3><dl><dt>문제 정의</dt><dd>보안 용어만으로 코드의 동작을 이해하기 어렵습니다.</dd><dt>기획 의도</dt><dd>배운 개념을 바로 확인하도록 했습니다.</dd><dt>해결 과정</dt><dd>개념 설명과 모의 실습을 연결했습니다.</dd><dt>구현 내용</dt><dd>입력값을 바꾸며 결과를 비교할 수 있습니다.</dd><dt>다음 검증 계획</dt><dd>힌트 제공 전후의 실습 완료율을 비교할 계획입니다.</dd></dl><div class="case-actions"><a class="btn" href="https://haxlab-ten.vercel.app/" target="_blank" rel="noopener noreferrer">보안 학습 체험 ↗</a></div></div></article>
+      </div>
     </section>
-    
 
-    
+    <section id="about" class="section shell">
+      <div class="about-head"><img class="resume-photo" src="assets/eungyu-lee.jpg" width="160" height="160" alt="이은규 프로필 사진"><div><p class="eyebrow">ABOUT</p><h2>안녕하세요, 이은규입니다.</h2><p>6인 팀을 이끌며 문제와 요구사항을 정리하고 방문객의 예약 경험을 설계했습니다. 마케팅팀 인턴으로 웹과 콘텐츠를 만들었고, 개인 프로젝트는 문제 정의부터 UX/UI 설계와 웹 구현까지 직접 했습니다.</p></div></div>
+      <div class="glance-metrics">
+        <div class="win"><b>6개월</b><strong>두 기업 디자인 인턴</strong></div>
+        <div class="win" id="certifications"><b>2개</b><strong>보유 자격증</strong><p>사회조사분석사 2급</p><p>컴퓨터활용능력 2급</p></div>
+        <div class="win"><b>2건</b><strong>수상 이력</strong><p><button class="award-title" type="button" data-document="assets/experience-award.webp" data-title="일경험 우수사례 공모전 장려상">미래내일 일경험 우수사례 공모전 장려상 ↗</button></p><p><button class="award-title" type="button" data-document="assets/kdt-award.webp" data-title="UX/UI 팀프로젝트 최우수상">KDT UX/UI 팀 프로젝트 최우수상 ↗</button></p></div>
+      </div>
+      <div class="glance-cards">
+        <article><span>디자이너 인턴 · 4개월</span><h3>엘케이브라더스</h3><p>Web3 서비스의 웹과 랜딩 페이지, 뉴스레터·브로슈어·SNS 콘텐츠를 디자인했습니다.</p></article>
+        <article><span>디자이너 인턴 · 2개월</span><h3>아이원소프트뱅크</h3><p>B2B 제품 소개 화면, ERP 진단 체크리스트, 회사소개서와 제안서를 디자인했습니다.</p></article>
+        <article><span>취업매니저 · 8개월</span><h3>KH정보교육원</h3><p>취업 상담과 특강 운영, 면접 가이드를 제작했습니다.</p></article>
+      </div>
+    </section>
 
-    
-
-
-    
-    
-    <div class="ticker"><div><span>SERVICE PLANNING</span><i>✦</i><span>UX/UI DESIGN</span><i>✦</i><span>VIBE CODING</span><i>✦</i><span>WEB PUBLISHING</span><i>✦</i><span>SERVICE PLANNING</span><i>✦</i><span>UX/UI DESIGN</span><i>✦</i><span>VIBE CODING</span><i>✦</i><span>WEB PUBLISHING</span><i>✦</i></div></div>
-
-    
-
-
-
-    
-
-    
-
-    
-    
-
-    <section id="tools" class="section tools"><div class="section-head"><span>TOOLS</span><span>사용 도구</span></div><details class="secondary-disclosure" open=""><summary>사용 도구<span aria-hidden="true">＋</span></summary><div class="disclosure-body">
-      
-      
+    <section id="tools" class="section shell">
+      <div class="section-heading"><div><p class="eyebrow">TOOLS</p><h2>사용 도구</h2></div></div>
       <div class="tool-groups">
-        <article class="tool-group reveal"><header><span>01</span><div><h3>기획·디자인 Tool</h3><p>요구사항을 구조화하고 사용자 흐름과 화면을 설계합니다.</p></div></header><div class="tool-list"><div class="tool-item"><i class="tool-icon ti-1"></i><span>Figma</span></div></div></article>
-        <article class="tool-group reveal"><header><span>02</span><div><h3>웹 퍼블리싱 및 개발 AI 에이전트</h3><p>디자인을 인터랙티브한 제품으로 구현합니다.</p></div></header><div class="tool-list"><div class="tool-item"><i class="tool-icon ti-4"></i><span>Codex</span></div><div class="tool-item"><i class="tool-icon ti-5"></i><span>Claude Code</span></div><div class="tool-item"><i class="tool-icon ti-7"></i><span>Figma Make</span></div></div></article>
-        <article class="tool-group reveal"><header><span>03</span><div><h3>생성형 AI · 개인 AI 에이전트</h3><p>아이디어와 자료를 정리하고 이미지와 영상으로 콘셉트를 구체화합니다.</p></div></header><div class="tool-list"><div class="tool-item"><i class="tool-icon ti-8"></i><span>Gemini</span></div><div class="tool-item"><i class="tool-icon ti-9"></i><span>GPT</span></div><div class="tool-item"><i class="tool-icon ti-10"></i><span>Grok</span></div><div class="tool-item"><i class="tool-icon ti-muse" aria-hidden="true"></i><span>MUSE</span></div><div class="tool-item"><i class="tool-icon ti-higgsfield" aria-hidden="true"></i><span>Higgsfield</span></div><div class="tool-item"><i class="tool-icon ti-pickle" aria-hidden="true"></i><span>피클</span></div></div></article>
-        <article class="tool-group reveal"><header><span>04</span><div><h3>배포.DB구축 및 커뮤니케이션 Tool</h3><p>데이터베이스를 구축하고 서비스를 배포하며, 일정·역할과 결정 사항을 팀과 공유합니다.</p></div></header><div class="tool-list"><div class="tool-item"><i class="tool-icon ti-12"></i><span>Vercel</span></div><div class="tool-item"><i class="tool-icon ti-13"></i><span>GitHub</span></div><div class="tool-item"><i class="tool-icon ti-14"></i><span>Notion</span></div><div class="tool-item"><i class="tool-icon ti-15"></i><span>Slack</span></div><div class="tool-item"><i class="tool-icon ti-supabase" aria-hidden="true"></i><span>Supabase</span></div><div class="tool-item"><i class="tool-icon ti-neon" aria-hidden="true"></i><span>Neon</span></div></div></article>
-        <article class="tool-group tool-group-marketing reveal"><header><span>05</span><div><h3>온라인 마케팅</h3><p>콘텐츠 업로드와 블로그·SNS 채널 운영을 자동화합니다.<br>채널별 성과를 한눈에 비교할 수 있는 대시보드를 제작해 지표 집계와 성과 관리도 자동화합니다.</p></div></header><div class="tool-list"><div class="tool-item"><i class="tool-icon ti-naver" aria-hidden="true"></i><span>네이버 블로그</span></div><div class="tool-item"><i class="tool-icon ti-instagram" aria-hidden="true"></i><span>인스타그램</span></div><div class="tool-item"><i class="tool-icon ti-threads" aria-hidden="true"></i><span>Threads</span></div><div class="tool-item"><i class="tool-icon ti-x" aria-hidden="true"></i><span>X</span></div><div class="tool-item"><i class="tool-icon ti-linkedin" aria-hidden="true"></i><span>링크드인</span></div><div class="tool-item"><i class="tool-icon ti-buffer" aria-hidden="true"></i><span>Buffer</span></div><div class="tool-item"><i class="tool-icon ti-muse" aria-hidden="true"></i><span>MUSE</span></div><div class="tool-item"><i class="tool-icon ti-4" aria-hidden="true"></i><span>Codex</span></div></div></article>
+        <article class="tool-group win "><header><span>01</span><div><h3>기획·디자인</h3><p>요구사항을 구조화하고 사용자 흐름과 화면을 설계합니다.</p></div></header><div class="tool-list"><div class="tool-item"><i class="tool-icon ti-1" aria-hidden="true"></i><span>Figma</span></div></div></article>
+        <article class="tool-group win "><header><span>02</span><div><h3>웹 퍼블리싱·개발 AI 에이전트</h3><p>설계한 화면을 동작하는 제품으로 구현합니다.</p></div></header><div class="tool-list"><div class="tool-item"><i class="tool-icon ti-4" aria-hidden="true"></i><span>Codex</span></div><div class="tool-item"><i class="tool-icon ti-5" aria-hidden="true"></i><span>Claude Code</span></div><div class="tool-item"><i class="tool-icon ti-7" aria-hidden="true"></i><span>Figma Make</span></div></div></article>
+        <article class="tool-group win "><header><span>03</span><div><h3>생성형 AI·개인 AI 에이전트</h3><p>자료를 정리하고 이미지와 영상으로 콘셉트를 구체화합니다.</p></div></header><div class="tool-list"><div class="tool-item"><i class="tool-icon ti-8" aria-hidden="true"></i><span>Gemini</span></div><div class="tool-item"><i class="tool-icon ti-9" aria-hidden="true"></i><span>GPT</span></div><div class="tool-item"><i class="tool-icon ti-10" aria-hidden="true"></i><span>Grok</span></div><div class="tool-item"><i class="tool-icon ti-muse" aria-hidden="true"></i><span>MUSE</span></div><div class="tool-item"><i class="tool-icon ti-higgsfield" aria-hidden="true"></i><span>Higgsfield</span></div><div class="tool-item"><i class="tool-icon ti-pickle" aria-hidden="true"></i><span>피클</span></div></div></article>
+        <article class="tool-group win "><header><span>04</span><div><h3>배포·DB·협업</h3><p>서비스를 배포하고 팀과 일정·결정 사항을 공유합니다.</p></div></header><div class="tool-list"><div class="tool-item"><i class="tool-icon ti-12" aria-hidden="true"></i><span>Vercel</span></div><div class="tool-item"><i class="tool-icon ti-13" aria-hidden="true"></i><span>GitHub</span></div><div class="tool-item"><i class="tool-icon ti-14" aria-hidden="true"></i><span>Notion</span></div><div class="tool-item"><i class="tool-icon ti-15" aria-hidden="true"></i><span>Slack</span></div><div class="tool-item"><i class="tool-icon ti-supabase" aria-hidden="true"></i><span>Supabase</span></div><div class="tool-item"><i class="tool-icon ti-neon" aria-hidden="true"></i><span>Neon</span></div></div></article>
+        <article class="tool-group win wide"><header><span>05</span><div><h3>콘텐츠 채널</h3><p>블로그와 SNS 채널 운영에 사용합니다.</p></div></header><div class="tool-list"><div class="tool-item"><i class="tool-icon ti-naver" aria-hidden="true"></i><span>네이버 블로그</span></div><div class="tool-item"><i class="tool-icon ti-instagram" aria-hidden="true"></i><span>인스타그램</span></div><div class="tool-item"><i class="tool-icon ti-threads" aria-hidden="true"></i><span>Threads</span></div><div class="tool-item"><i class="tool-icon ti-x" aria-hidden="true"></i><span>X</span></div><div class="tool-item"><i class="tool-icon ti-linkedin" aria-hidden="true"></i><span>링크드인</span></div><div class="tool-item"><i class="tool-icon ti-buffer" aria-hidden="true"></i><span>Buffer</span></div></div></article>
       </div>
-    </div></details></section>
+    </section>
 
-    
-
-    
-
-
-    <section id="contact" class="section contact">
-      <p class="eyebrow reveal">NEXT MISSION?</p>
-      <h2 class="reveal">함께 일해요.</h2>
-      
-      
-      <div class="portfolio-export" aria-label="프로필 사이트 PDF와 인쇄"><div><h3>이력서</h3><p>자료 기준일 <time data-portfolio-pdf-date datetime="2026-12-16">2026.12.16</time> · 요약본 <time data-snapshot-pdf-date datetime="2026-12-31">2026.12.31</time></p></div><div class="portfolio-export-actions"><a class="inline-link" href="assets/pdfs/lee-eungyu-profile-site.pdf?v=headshot1" download="">이력서 PDF 다운로드 ↓</a></div></div>
-      <div class="contact-direct"><a class="inline-link" href="mailto:leejinho970715@gmail.com">leejinho970715@gmail.com ↗</a><button type="button" class="inline-link" id="copy-email">이메일 주소 복사</button><span id="copy-status" role="status"></span></div>
+    <section id="resume" class="section shell resume">
+      <p class="eyebrow">NEXT MISSION?</p><h2>함께 일해요.</h2>
+      <p class="resume-date">자료 기준일 <time data-portfolio-pdf-date datetime="2026-12-31">2026.12.31</time> · 요약본 <time data-snapshot-pdf-date datetime="2026-12-31">2026.12.31</time></p>
+      <div class="actions"><a class="btn primary" href="assets/pdfs/lee-eungyu-profile-site.pdf?v=pixel1" download>이력서 PDF 다운로드 ↓</a></div>
     </section>
   </main>
-  <div id="profile-modal" class="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" hidden="">
-    <div class="profile-modal-shell">
-      <header><div><span>PROFILE DOCUMENT</span><h2 id="profile-modal-title">이은규 프로필 이력서</h2></div><button class="modal-close" type="button" aria-label="모달 닫기">닫기 ×</button></header>
-      <div class="profile-modal-image" data-lenis-prevent><img alt="이은규 UX/UI 기획 디자이너 프로필 이력서 전체 이미지"></div>
-    </div>
-  </div>
-  <button class="chat-launcher" type="button" aria-controls="portfolio-chat" aria-expanded="false"><img src="assets/chat-robot.png" alt="" width="56" height="56"><span>포트폴리오 안내</span></button>
-  <section id="portfolio-chat" class="portfolio-chat" role="dialog" aria-labelledby="chat-title" hidden="" data-lenis-prevent>
-    <header><img src="assets/chat-robot.png" alt="3D 로봇 안내 도우미" width="52" height="52"><div><h2 id="chat-title">은규의 포트폴리오 가이드</h2><p>항목을 선택하면 준비된 답변을 안내해요.</p></div><button type="button" class="chat-close" aria-label="포트폴리오 안내 닫기">×</button></header>
-    <div class="chat-messages" role="log" aria-live="polite" aria-relevant="additions" tabindex="0"><p class="chat-bubble">안녕하세요! 어떤 작업이 궁금하신가요? 아래 항목을 눌러보세요.</p></div>
-    <div class="chat-options" role="group" aria-label="궁금한 항목 선택"><button type="button" data-chat="intro">어떤 기획자·PM인가요?</button><button type="button" data-chat="featured">대표 프로젝트</button><button type="button" data-chat="experience">실무 경험</button><button type="button" data-chat="process">작업 방식과 도구</button><button type="button" data-chat="documents">포트폴리오 PDF</button><button type="button" data-chat="contact">연락하기</button></div>
-    <p class="chat-disclaimer">선택형 안내 · 생성형 AI 상담이 아닙니다.</p>
+
+  <footer class="footer shell">
+    <nav class="resume-switch" aria-label="다른 직무 이력서"><a href="https://eungyu-growth-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">콘텐츠 마케터 이력서 보기 ↗</a></nav>
+    <p>© 2026 Eungyu Lee. Designed &amp; Developed By Eungyu Lee</p><a href="#top">BACK TO TOP ↑</a>
+  </footer>
+
+  <dialog id="doc-modal" class="doc-modal win" aria-labelledby="doc-title"><div class="win-bar"><span id="doc-title">VIEWER</span><button type="button" data-close aria-label="닫기">×</button></div><img alt=""></dialog>
+  <section id="portfolio-chat" class="chat win" aria-labelledby="chat-title" hidden>
+    <div class="win-bar"><span id="chat-title">포트폴리오 가이드</span><button type="button" class="chat-close" aria-label="안내 닫기">×</button></div>
+    <div class="chat-messages" role="log" aria-live="polite" tabindex="0"><p class="bubble">안녕하세요! 어떤 작업이 궁금하신가요?</p></div>
+    <div class="chat-options"><button type="button" data-chat="intro">어떤 디자이너인가요?</button><button type="button" data-chat="projects">프로젝트</button><button type="button" data-chat="case">설계 과정</button><button type="button" data-chat="experience">실무 경험</button><button type="button" data-chat="tools">사용 도구</button><button type="button" data-chat="documents">이력서 PDF</button></div>
+    <p class="chat-note">선택형 안내 · 생성형 AI 상담이 아닙니다.</p>
   </section>
-  <script src="chat.js?v=seven2" defer=""></script>
-  <div class="site-preview" aria-hidden="true"><img alt=""><span></span></div>
-  <div class="award-preview" aria-hidden="true"><img src="assets/experience-award.webp" alt=""><span></span></div>
-  <footer class="resume-bottom variant0"><nav class="resume-switch" aria-label="다른 직무 이력서"><a target="_blank" rel="noopener noreferrer" href="https://eight-tau-19.vercel.app/ai-operator/">AI 활용 능력 중심의 이력서 보기 <span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://eungyu-growth-portfolio.vercel.app/">마케팅 능력 중심의 이력서 보기 <span aria-hidden="true">↗</span></a></nav><div class="site-credits"><p>© 2026 Eungyu Lee. All rights reserved.</p><p>Designed &amp; Developed By Eungyu Lee</p></div><a href="#top">BACK TO TOP ↑</a></footer>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script><script src="script.js?v=seven2"></script><script src="site-previews.js?v=20261114-1"></script>
-<nav class="back-to-top-nav" aria-label="페이지 빠른 이동" hidden=""><button class="back-to-top" type="button" aria-label="페이지 맨 위로 이동"><span aria-hidden="true">↑</span><span>TOP</span></button></nav>
-
-<script src="focus.js?v=seven2"></script>
-
-
-
-
-
-</body></html>
+</body>
+</html>
