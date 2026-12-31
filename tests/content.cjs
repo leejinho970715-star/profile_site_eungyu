@@ -5,7 +5,7 @@ const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
 const titles=[...html.matchAll(/class="case-tag">[^<]*<\/span><h3>([^<]+)/g)].map(m=>m[1])
-assert.deepEqual(titles,['N서울타워','3D ROOM STUDIO','FASHION DISCOVERY LAB','HAXLAB','NOVA','NEXA-ROBOTICS','MARKET_HUB'])
+assert.deepEqual(titles,['N서울타워','3D ROOM STUDIO','MARKET_HUB','FASHION DISCOVERY LAB','NEXA-ROBOTICS','NOVA','HAXLAB'])
 assert.equal((html.match(/class="intro-step(?: is-active)?"/g)||[]).length,4)
 assert.deepEqual([...html.matchAll(/role="tab" id="[^"]+" [^>]+>([^<]+)/g)].map(m=>m[1]),['IKEA ROOM STUDIO','Roomly','DEFORM CODE','TYPEFIT16','MOOD WEAR'])
 assert.equal((html.match(/<dt>개선 포인트/g)||[]).length,10)
