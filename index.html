@@ -15,10 +15,11 @@
   <link rel="canonical" href="https://eight-tau-19.vercel.app/">
   <link rel="icon" type="image/png" href="assets/uxui-symbol.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="pixel.css?v=4">
-  <script src="pixel.js?v=1" defer></script><script src="cheonri-modal.js" defer></script>
+  <link rel="stylesheet" href="pixel.css?v=5">
+  <script src="pixel.js?v=2" defer></script><script src="cheonri-modal.js" defer></script>
 </head>
 <body>
+  <div class="sky-orbit" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i></div>
   <a class="skip-link" href="#projects">프로젝트로 바로 가기</a>
   <header class="header shell">
     <a class="brand" href="#top"><img src="assets/uxui-symbol.png" alt="" width="40" height="40"><span>LEE EUNGYU<small>UX/UI DESIGN / SERVICE PLANNING</small></span></a>
@@ -63,27 +64,39 @@
 
       <div class="project-group-title"><span>PERSONAL WEB PRODUCTS</span><h3>개인 웹 프로덕트</h3></div>
       <aside class="plan-book" id="product-plans">
-        <div><strong>개인 프로덕트 기획서</strong><p>3D와 패션 탭을 포함한 웹 서비스 9종의 설계 근거와 디자인 가이드를 모았습니다.</p></div>
-        <a class="btn" target="_blank" rel="noopener" href="assets/pdfs/personal-products.pdf">통합 PDF 보기 · 10쪽 ↗</a>
+        <div><strong>개인 프로덕트 기획서</strong><p>3D와 패션 탭을 포함한 웹 서비스 9종의 설계 근거와 디자인 가이드를 모았습니다. 마지막 장에는 Roomly 사용 리뷰와 개선 전후 화면을 담았습니다.</p></div>
+        <a class="btn" target="_blank" rel="noopener" href="assets/pdfs/personal-products.pdf?v=3">통합 PDF 보기 · 11쪽 ↗</a>
       </aside>       <div class="project-pair">
         <article class="case-card win" id="featured-ikea" data-switcher="rooms"><div class="win-bar"><span>3D ROOM STUDIO</span><i aria-hidden="true">_ □ ×</i></div><img class="case-cover" src="assets/ikea-studio.jpg" alt="IKEA ROOM STUDIO 프로젝트 화면" loading="lazy"><div class="case-content"><span class="case-tag">02 / 개인 · 3D 서비스 기획·구현</span><h3>3D ROOM STUDIO</h3><div class="brand-tabs" role="tablist" aria-label="프로젝트 전환"><button type="button" role="tab" id="rooms-tab-0" aria-controls="rooms-view-0" aria-selected="true" tabindex="0">IKEA ROOM STUDIO</button><button type="button" role="tab" id="rooms-tab-1" aria-controls="rooms-view-1" aria-selected="false" tabindex="-1">Roomly</button></div>
-          <div class="brand-panel" id="rooms-view-0" role="tabpanel" aria-labelledby="rooms-tab-0" data-image="assets/ikea-studio.jpg" data-alt="IKEA ROOM STUDIO 프로젝트 미리보기"><dl><dt>문제 정의</dt><dd>가구 치수만으로는 문이 열리고 사람이 지날 공간이 남을지 판단하기 어렵습니다.</dd><dt>설계 근거</dt><dd>가구 구매 전에는 제품 폭만큼 문이 열리는 범위도 중요합니다. 방 크기와 개구부를 먼저 맞추고 가구와 인물을 같은 축척으로 비교하도록 구성했습니다.</dd><dt>사용 흐름</dt><dd>방 크기 설정 → 문·창문 조절 → 가구 배치 → 배치안 공유</dd></dl>
+          <div class="brand-panel" id="rooms-view-0" role="tabpanel" aria-labelledby="rooms-tab-0" data-image="assets/ikea-studio.jpg" data-alt="IKEA ROOM STUDIO 프로젝트 미리보기"><dl><dt>문제 정의</dt><dd>가구 치수만으로는 문이 열리고 사람이 지날 공간이 남을지 판단하기 어렵습니다.</dd><dt>설계 근거</dt><dd>가구 구매 전에는 제품 폭만큼 문이 열리는 범위도 중요합니다. 방 크기와 개구부를 먼저 맞추고 가구와 인물을 같은 축척으로 비교하도록 구성했습니다.</dd><dt>브랜드 유입</dt><dd>‘원룸 가구 배치’나 ‘좁은 방 꾸미기’로 찾아온 사람이 3D로 가구를 놓아 보고, 방에 맞는 제품을 IKEA 공식 사이트에서 살펴보도록 기획했습니다.</dd><dt>사용 흐름</dt><dd>방 크기 설정 → 문·창문 조절 → 가구 배치 → 배치안 공유</dd></dl>
             <details class="plan-info">
               <summary>기획 상세 · 디자인 가이드</summary>
               <h4>가구가 들어가도 문을 열 수 있을까?</h4>
               <dl><dt>구현 범위</dt><dd>배치안을 이미지·PDF로 공유하고 IKEA 제품 페이지로 이동할 수 있습니다.</dd><dt>AI 활용</dt><dd>Figma로 설계한 배치 화면을 Claude Code·Codex로 구현해, 가구 배치·회전과 배치 공유까지 동작하는 3D 웹 프로덕트로 배포했습니다.</dd><dt>개선 제안</dt><dd>문이 열리는 범위와 가구가 겹쳐도 배치는 허용하고, 충돌한 부분을 표시합니다. 가구를 옮기면 경고를 해제합니다.</dd><dt>검증 계획</dt><dd>경고 유무에 따라 문을 막은 채 저장한 배치안의 비율을 비교합니다.</dd></dl>
-              <button class="plan-preview" type="button" data-document="assets/plans/ikea.png" data-title="IKEA ROOM STUDIO · 디자인 가이드 제안" aria-label="IKEA ROOM STUDIO 디자인 가이드 확대"><img src="assets/plans/ikea.png" loading="lazy" alt="IKEA ROOM STUDIO 색상·타이포그래피·버튼 예시"></button>
+              <button class="plan-preview" type="button" data-document="assets/plans/ikea.png?v=2" data-title="IKEA ROOM STUDIO · 디자인 가이드 제안" aria-label="IKEA ROOM STUDIO 디자인 가이드 확대"><img src="assets/plans/ikea.png?v=2" loading="lazy" alt="IKEA ROOM STUDIO 서체·색상 단계·아이콘·레이아웃 가이드"></button>
               <p>화면을 바탕으로 정리한 가이드 제안 · 치수는 단위와 함께 표시하고, 충돌 위치는 선과 문구로 알립니다.</p>
-              <a href="assets/pdfs/personal-products.pdf#page=2" target="_blank" rel="noopener">통합 기획서 2쪽 보기 ↗</a>
+              <a href="assets/pdfs/personal-products.pdf?v=3#page=2" target="_blank" rel="noopener">통합 기획서 2쪽 보기 ↗</a>
             </details><div class="case-actions"><a class="btn" href="https://nordic-room-studio.vercel.app/" target="_blank" rel="noopener noreferrer">IKEA 스튜디오 보기 ↗</a></div><p class="note">IKEA와 무관한 비공식 개인 프로젝트입니다.</p></div>
-          <div class="brand-panel" id="rooms-view-1" role="tabpanel" aria-labelledby="rooms-tab-1" data-image="assets/roomly-cover.png" data-alt="Roomly 프로젝트 미리보기" hidden><dl><dt>문제 정의</dt><dd>도면만으로는 벽을 옮긴 뒤의 동선을 상상하기 어렵습니다.</dd><dt>설계 근거</dt><dd>벽과 가구를 여러 번 옮겨 보는 작업에서는 실수 한 번으로 배치를 다시 만드는 부담이 큽니다. 사용자 의견을 반영해 실행 취소와 인물 배치를 추가했습니다.</dd><dt>사용 흐름</dt><dd>건물 선택 → 층·벽 편집 → 인물 배치 → 배치안 공유</dd></dl>
+          <div class="brand-panel" id="rooms-view-1" role="tabpanel" aria-labelledby="rooms-tab-1" data-image="assets/roomly-cover.png" data-alt="Roomly 프로젝트 미리보기" hidden><dl><dt>문제 정의</dt><dd>가구를 잘못 놓았을 때 복구하기 어렵고, 도면만으로는 사람이 지날 공간을 가늠하기 어렵습니다.</dd><dt>설계 근거</dt><dd>틱톡 라이브 인플루언서가 편집기를 사용한 뒤 Ctrl+Z로 실수를 되돌리고 인물도 배치하고 싶다는 의견을 주셨습니다. 단축키 처리를 보완하고 인물 배치를 추가했습니다.</dd><dt>사용 흐름</dt><dd>건물 선택 → 층·벽 편집 → 인물 배치 → 배치안 공유</dd></dl>
             <details class="plan-info">
               <summary>기획 상세 · 디자인 가이드</summary>
               <h4>배치를 바꿔도 이전 상태로 돌아갈 수 있을까?</h4>
+              <details class="room-spec">
+                <summary>Roomly 요구사항 · 화면 명세 · 검증 기록</summary>
+                <h4>R01　배치 실수 복구</h4>
+                <p>상단 도구 영역에서 실행 취소와 다시 실행을 제공합니다. 기존 Ctrl+Z 처리를 보완해 Ctrl+Shift+Z로 다시 실행할 수 있도록 했습니다.</p>
+                <p>작업 이력이 없으면 해당 동작을 비활성화합니다. 텍스트 입력 중이거나 대화창이 열려 있으면 편집 단축키로 배치가 바뀌지 않도록 합니다.</p>
+                <h4>R02　사람을 기준으로 공간 확인</h4>
+                <p>왼쪽 라이브러리에서 인물을 선택하면 중앙 공간에 배치되고 오른쪽 설정에서 자세를 조절할 수 있습니다. 일반 가구를 선택하면 인물 전용 설정은 표시하지 않습니다.</p>
+                <h4>사용 리뷰와 기능 검사</h4>
+                <p>실사용 리뷰에서 나온 두 요청을 기준으로 개선 전후 화면을 비교했습니다. 로컬 기능 검사에서 가구 추가 → 취소 → 다시 실행 순으로 배치 수가 14 → 15 → 14 → 15개로 바뀌고, 인물 선택 시 자세 설정이 열리는 것을 확인했습니다.</p>
+                <p>기본 실행 취소가 있어도 사용자가 찾거나 쓰기 어려울 수 있습니다. 개선 후 별도 사용자 테스트는 진행하지 않았습니다.</p>
+                <a href="assets/pdfs/personal-products.pdf?v=3#page=11" target="_blank" rel="noopener">개선 전후 화면 비교 ↗</a>
+              </details>
               <dl><dt>구현 범위</dt><dd>지운 층을 복구하고 배치안을 이미지·PDF로 공유할 수 있습니다.</dd><dt>AI 활용</dt><dd>층별 공간을 오가는 배치 화면을 AI 에이전트로 구현해, 2층 구조에서도 가구 배치를 이어갈 수 있는 3D 웹 프로덕트로 배포했습니다.</dd><dt>개선 제안</dt><dd>다른 층으로 이동한 뒤 실행 취소를 누르면 대상 층과 변경 내용을 먼저 보여줍니다. 기록이 없으면 버튼을 비활성화합니다.</dd><dt>검증 계획</dt><dd>층 미리보기가 있을 때와 없을 때 지정한 층을 찾는 시간과 잘못 연 횟수를 비교합니다.</dd></dl>
-              <button class="plan-preview" type="button" data-document="assets/plans/roomly.png" data-title="Roomly · 디자인 가이드 제안" aria-label="Roomly 디자인 가이드 확대"><img src="assets/plans/roomly.png" loading="lazy" alt="Roomly 색상·타이포그래피·버튼 예시"></button>
+              <button class="plan-preview" type="button" data-document="assets/plans/roomly.png?v=2" data-title="Roomly · 디자인 가이드 제안" aria-label="Roomly 디자인 가이드 확대"><img src="assets/plans/roomly.png?v=2" loading="lazy" alt="Roomly 서체·색상 단계·아이콘·레이아웃 가이드"></button>
               <p>화면을 바탕으로 정리한 가이드 제안 · 편집 도구는 짧은 동사로 표시하고 현재 층은 도구 옆에 유지합니다.</p>
-              <a href="assets/pdfs/personal-products.pdf#page=3" target="_blank" rel="noopener">통합 기획서 3쪽 보기 ↗</a>
+              <a href="assets/pdfs/personal-products.pdf?v=3#page=3" target="_blank" rel="noopener">통합 기획서 3쪽 보기 ↗</a><br><a href="assets/pdfs/personal-products.pdf?v=3#page=11" target="_blank" rel="noopener">Roomly 사용 리뷰와 개선 전후 · 11쪽 ↗</a>
             </details><div class="case-actions"><a class="btn" href="https://roomly-three-rouge.vercel.app/" target="_blank" rel="noopener noreferrer">Roomly 보기 ↗</a></div></div>
         </div></article>
         <article class="case-card win " id="market-hub"><div class="win-bar"><span>MARKET_HUB</span><i aria-hidden="true">_ □ ×</i></div><img class="case-cover" src="assets/market-hub-og.png" alt="MARKET_HUB 마케팅 성과 대시보드" loading="lazy"><div class="case-content"><span class="case-tag">03 / 개인 · 마케팅 분석 기획·구현</span><h3>MARKET_HUB</h3><dl><dt>문제 정의</dt><dd>광고 지표를 계산해도 어느 단계에서 고객이 이탈했는지, 무엇을 먼저 바꿔야 할지 판단하기 어렵습니다.</dd><dt>설계 근거</dt><dd>같은 전환율 하락에도 여러 원인이 있을 수 있습니다. 입력값으로 계산한 핵심 지표 5개와 AI가 제안한 실험 가설을 나눠 근거를 대조할 수 있게 했습니다.</dd><dt>사용 흐름</dt><dd>광고 수치 입력 → 지표 계산 → 이탈 구간 확인 → 가설 검토</dd></dl>
@@ -91,40 +104,40 @@
               <summary>기획 상세 · 디자인 가이드</summary>
               <h4>계산된 지표와 AI의 해석을 어떻게 구분할까?</h4>
               <dl><dt>구현 범위</dt><dd>한 화면에서 계산 결과와 A/B 테스트 가설을 구분해 검토할 수 있습니다.</dd><dt>AI 활용</dt><dd>AI 챗봇이 지표를 해석하고 다음 A/B 테스트 가설을 제안합니다.</dd><dt>개선 제안</dt><dd>클릭 수가 0이면 클릭 대비 구매 전환율을 0%로 표시하지 않고 ‘계산 불가’로 안내합니다. 이 지표에 의존하는 제안은 보류합니다.</dd><dt>검증 계획</dt><dd>계산 결과와 가설을 구분해 달라고 요청하고, AI 제안을 확정된 원인으로 해석하는 경우를 기록합니다.</dd></dl>
-              <button class="plan-preview" type="button" data-document="assets/plans/market.png" data-title="MARKET_HUB · 디자인 가이드 제안" aria-label="MARKET_HUB 디자인 가이드 확대"><img src="assets/plans/market.png" loading="lazy" alt="MARKET_HUB 색상·타이포그래피·버튼 예시"></button>
+              <button class="plan-preview" type="button" data-document="assets/plans/market.png?v=2" data-title="MARKET_HUB · 디자인 가이드 제안" aria-label="MARKET_HUB 디자인 가이드 확대"><img src="assets/plans/market.png?v=2" loading="lazy" alt="MARKET_HUB 서체·색상 단계·아이콘·레이아웃 가이드"></button>
               <p>화면을 바탕으로 정리한 가이드 제안 · 관측값은 숫자를 크게, 해석에는 출처가 드러나는 라벨을 붙입니다.</p>
-              <a href="assets/pdfs/personal-products.pdf#page=4" target="_blank" rel="noopener">통합 기획서 4쪽 보기 ↗</a>
+              <a href="assets/pdfs/personal-products.pdf?v=3#page=4" target="_blank" rel="noopener">통합 기획서 4쪽 보기 ↗</a>
             </details><div class="case-actions"><a class="btn" href="https://markethub-beta-three.vercel.app/" target="_blank" rel="noopener noreferrer">대시보드 보기 ↗</a></div></div></article>
       </div>
 
       <div class="project-grid">
         <article class="case-card win compact" id="fashion-lab" data-switcher="fashion"><div class="win-bar"><span>FASHION DISCOVERY LAB</span><i aria-hidden="true">_ □ ×</i></div><img class="case-cover" src="assets/deformcode-cover.jpg" alt="DEFORM CODE 프로젝트 화면" loading="lazy"><div class="case-content"><span class="case-tag">04 / 개인 · 브랜드 기획·디자인·구현</span><h3>FASHION DISCOVERY LAB</h3><div class="brand-tabs" role="tablist" aria-label="프로젝트 전환"><button type="button" role="tab" id="fashion-tab-0" aria-controls="fashion-view-0" aria-selected="true" tabindex="0">DEFORM CODE</button><button type="button" role="tab" id="fashion-tab-1" aria-controls="fashion-view-1" aria-selected="false" tabindex="-1">TYPEFIT16</button><button type="button" role="tab" id="fashion-tab-2" aria-controls="fashion-view-2" aria-selected="false" tabindex="-1">MOOD WEAR</button></div>
-          <div class="brand-panel" id="fashion-view-0" role="tabpanel" aria-labelledby="fashion-tab-0" data-image="assets/deformcode-cover.jpg" data-alt="DEFORM CODE 프로젝트 미리보기"><dl><dt>문제 정의</dt><dd>디테일의 이름을 모르면 비슷한 옷을 찾기 어렵습니다.</dd><dt>설계 근거</dt><dd>봉제선이나 절개 방식은 글보다 착용 사진으로 비교하기 쉽습니다. 룩북에서 디테일을 먼저 보고 자체 상품과 외부 추천 상품을 구분해 살펴보도록 했습니다.</dd><dt>사용 흐름</dt><dd>룩북 탐색 → 디테일 확인 → 상품 비교 → 구매처 이동</dd></dl>
+          <div class="brand-panel" id="fashion-view-0" role="tabpanel" aria-labelledby="fashion-tab-0" data-image="assets/deformcode-cover.jpg" data-alt="DEFORM CODE 프로젝트 미리보기"><dl><dt>문제 정의</dt><dd>디테일의 이름을 모르면 비슷한 옷을 찾기 어렵습니다.</dd><dt>설계 근거</dt><dd>봉제선이나 절개 방식은 글보다 착용 사진으로 비교하기 쉽습니다. 룩북에서 디테일을 먼저 보고 자체 상품과 외부 추천 상품을 구분해 살펴보도록 했습니다.</dd><dt>브랜드 유입</dt><dd>‘해체주의 패션’이나 ‘절개 디테일’에 끌린 사람이 룩북에서 마음에 드는 옷을 발견하고 무신사 상품 페이지에서 브랜드를 알아가도록 기획했습니다.</dd><dt>사용 흐름</dt><dd>룩북 탐색 → 디테일 확인 → 상품 비교 → 구매처 이동</dd></dl>
             <details class="plan-info">
               <summary>기획 상세 · 디자인 가이드</summary>
               <h4>재단 용어를 몰라도 원하는 옷을 찾을 수 있을까?</h4>
               <dl><dt>구현 범위</dt><dd>자체 상품과 무신사 추천을 나눠 구매처로 연결했습니다.</dd><dt>AI 활용</dt><dd>AI 이미지로 코디 콘셉트와 무드를 구체화하고, 취향 진단 결과에 맞춰 상품을 추천하는 구조를 설계해 웹 프로덕트로 구현했습니다.</dd><dt>개선 제안</dt><dd>외부 상품이 품절되면 해당 링크를 비활성화하고 같은 디테일을 가진 다른 룩으로 돌아갈 수 있게 합니다.</dd><dt>검증 계획</dt><dd>사진에서 고른 디테일과 일치하는 상품을 찾는 데 걸린 시간과 잘못 선택한 상품 수를 기록합니다.</dd></dl>
-              <button class="plan-preview" type="button" data-document="assets/plans/deform.png" data-title="DEFORM CODE · 디자인 가이드 제안" aria-label="DEFORM CODE 디자인 가이드 확대"><img src="assets/plans/deform.png" loading="lazy" alt="DEFORM CODE 색상·타이포그래피·버튼 예시"></button>
+              <button class="plan-preview" type="button" data-document="assets/plans/deform.png?v=2" data-title="DEFORM CODE · 디자인 가이드 제안" aria-label="DEFORM CODE 디자인 가이드 확대"><img src="assets/plans/deform.png?v=2" loading="lazy" alt="DEFORM CODE 서체·색상 단계·아이콘·레이아웃 가이드"></button>
               <p>화면을 바탕으로 정리한 가이드 제안 · 사진이 중심이 되도록 색을 절제하고 외부 이동은 화살표로 구분합니다.</p>
-              <a href="assets/pdfs/personal-products.pdf#page=5" target="_blank" rel="noopener">통합 기획서 5쪽 보기 ↗</a>
+              <a href="assets/pdfs/personal-products.pdf?v=3#page=5" target="_blank" rel="noopener">통합 기획서 5쪽 보기 ↗</a>
             </details><div class="case-actions"><a class="btn" href="https://deformcode.vercel.app/" target="_blank" rel="noopener noreferrer">DEFORM CODE 보기 ↗</a></div></div>
-          <div class="brand-panel" id="fashion-view-1" role="tabpanel" aria-labelledby="fashion-tab-1" data-image="assets/typefit16-cover.jpg" data-alt="TYPEFIT16 프로젝트 미리보기" hidden><dl><dt>문제 정의</dt><dd>스타일을 모르면 첫 상품을 고르기 어렵습니다.</dd><dt>설계 근거</dt><dd>스타일 용어를 모르는 사람도 친숙한 MBTI 유형으로 탐색을 시작할 수 있습니다. 16가지 유형을 코디와 연결하고 추천 상품으로 이어지게 했습니다.</dd><dt>사용 흐름</dt><dd>유형 선택 → 코디 확인 → 상품 탐색 → 추천처 이동</dd></dl>
+          <div class="brand-panel" id="fashion-view-1" role="tabpanel" aria-labelledby="fashion-tab-1" data-image="assets/typefit16-cover.jpg" data-alt="TYPEFIT16 프로젝트 미리보기" hidden><dl><dt>문제 정의</dt><dd>스타일을 모르면 첫 상품을 고르기 어렵습니다.</dd><dt>설계 근거</dt><dd>스타일 용어를 모르는 사람도 친숙한 MBTI 유형으로 탐색을 시작할 수 있습니다. 16가지 유형을 코디와 연결하고 추천 상품으로 이어지게 했습니다.</dd><dt>브랜드 유입</dt><dd>‘내 MBTI에 어울리는 옷’이라는 재미있는 질문으로 탐색을 시작해 유형별 코디를 보고 무신사에서 낯선 브랜드의 상품까지 발견하도록 기획했습니다.</dd><dt>사용 흐름</dt><dd>유형 선택 → 코디 확인 → 상품 탐색 → 추천처 이동</dd></dl>
             <details class="plan-info">
               <summary>기획 상세 · 디자인 가이드</summary>
               <h4>좋아하는 스타일을 말로 설명하기 어렵다면?</h4>
               <dl><dt>구현 범위</dt><dd>자체 코디를 보고 무신사 추천 상품을 찾을 수 있습니다.</dd><dt>AI 활용</dt><dd>AI 이미지로 유형별 코디 콘셉트를 구체화하고, 선택한 유형에 맞는 추천 상품으로 이어지는 탐색 구조를 구현했습니다.</dd><dt>개선 제안</dt><dd>유형을 모르거나 추천이 마음에 들지 않으면 전체 코디를 열 수 있게 합니다. 다른 유형을 봐도 이전 선택은 유지합니다.</dd><dt>검증 계획</dt><dd>유형 비교 기능 유무에 따라 다른 코디를 살펴본 뒤 원하는 상품을 고르는 과정을 비교합니다.</dd></dl>
-              <button class="plan-preview" type="button" data-document="assets/plans/typefit.png" data-title="TYPEFIT16 · 디자인 가이드 제안" aria-label="TYPEFIT16 디자인 가이드 확대"><img src="assets/plans/typefit.png" loading="lazy" alt="TYPEFIT16 색상·타이포그래피·버튼 예시"></button>
+              <button class="plan-preview" type="button" data-document="assets/plans/typefit.png?v=2" data-title="TYPEFIT16 · 디자인 가이드 제안" aria-label="TYPEFIT16 디자인 가이드 확대"><img src="assets/plans/typefit.png?v=2" loading="lazy" alt="TYPEFIT16 서체·색상 단계·아이콘·레이아웃 가이드"></button>
               <p>화면을 바탕으로 정리한 가이드 제안 · 유형 코드는 크게 표시하고 선택 상태는 색과 체크 표시를 함께 씁니다.</p>
-              <a href="assets/pdfs/personal-products.pdf#page=6" target="_blank" rel="noopener">통합 기획서 6쪽 보기 ↗</a>
+              <a href="assets/pdfs/personal-products.pdf?v=3#page=6" target="_blank" rel="noopener">통합 기획서 6쪽 보기 ↗</a>
             </details><div class="case-actions"><a class="btn" href="https://typefit16.vercel.app/" target="_blank" rel="noopener noreferrer">TYPEFIT16 보기 ↗</a></div></div>
-          <div class="brand-panel" id="fashion-view-2" role="tabpanel" aria-labelledby="fashion-tab-2" data-image="assets/moodwear-og.jpg" data-alt="MOOD WEAR 프로젝트 미리보기" hidden><dl><dt>문제 정의</dt><dd>고정된 취향만으로는 오늘의 기분을 반영하기 어렵습니다.</dd><dt>설계 근거</dt><dd>같은 사람도 날마다 원하는 분위기가 달라집니다. 무드미터에서 고른 감정을 색과 코디로 연결하고, 선택에 따라 캐릭터 표정과 동작이 바뀌도록 했습니다.</dd><dt>사용 흐름</dt><dd>감정 선택 → 캐릭터 반응 → 코디 비교 → 상품 확인</dd></dl>
+          <div class="brand-panel" id="fashion-view-2" role="tabpanel" aria-labelledby="fashion-tab-2" data-image="assets/moodwear-og.jpg" data-alt="MOOD WEAR 프로젝트 미리보기" hidden><dl><dt>문제 정의</dt><dd>고정된 취향만으로는 오늘의 기분을 반영하기 어렵습니다.</dd><dt>설계 근거</dt><dd>같은 사람도 날마다 원하는 분위기가 달라집니다. 무드미터에서 고른 감정을 색과 코디로 연결하고, 선택에 따라 캐릭터 표정과 동작이 바뀌도록 했습니다.</dd><dt>브랜드 유입</dt><dd>‘오늘 기분에 맞는 코디’가 궁금한 사람이 무드미터와 캐릭터 반응을 즐기다가 추천 룩을 통해 무신사 상품 페이지로 이어지도록 기획했습니다.</dd><dt>사용 흐름</dt><dd>감정 선택 → 캐릭터 반응 → 코디 비교 → 상품 확인</dd></dl>
             <details class="plan-info">
               <summary>기획 상세 · 디자인 가이드</summary>
               <h4>오늘의 기분을 어떻게 옷 선택으로 연결할까?</h4>
               <dl><dt>구현 범위</dt><dd>기분별 코디를 비교하고 무신사 상품으로 이동합니다.</dd><dt>AI 활용</dt><dd>AI 이미지로 분위기 콘셉트를 구체화하고, 선택한 기분·분위기에 맞는 코디와 추천 이유를 제시하도록 구성했습니다.</dd><dt>개선 제안</dt><dd>동작 줄이기를 설정한 사람에게는 캐릭터의 정지 표정과 선택한 감정 이름을 함께 보여줍니다.</dd><dt>검증 계획</dt><dd>애니메이션을 끈 상태에서도 선택한 감정과 추천 코디의 관계를 설명할 수 있는지 확인합니다.</dd></dl>
-              <button class="plan-preview" type="button" data-document="assets/plans/mood.png" data-title="MOOD WEAR · 디자인 가이드 제안" aria-label="MOOD WEAR 디자인 가이드 확대"><img src="assets/plans/mood.png" loading="lazy" alt="MOOD WEAR 색상·타이포그래피·버튼 예시"></button>
+              <button class="plan-preview" type="button" data-document="assets/plans/mood.png?v=2" data-title="MOOD WEAR · 디자인 가이드 제안" aria-label="MOOD WEAR 디자인 가이드 확대"><img src="assets/plans/mood.png?v=2" loading="lazy" alt="MOOD WEAR 서체·색상 단계·아이콘·레이아웃 가이드"></button>
               <p>화면을 바탕으로 정리한 가이드 제안 · 감정 이름과 색을 짝지어 캐릭터가 움직이지 않아도 선택을 알 수 있게 합니다.</p>
-              <a href="assets/pdfs/personal-products.pdf#page=7" target="_blank" rel="noopener">통합 기획서 7쪽 보기 ↗</a>
+              <a href="assets/pdfs/personal-products.pdf?v=3#page=7" target="_blank" rel="noopener">통합 기획서 7쪽 보기 ↗</a>
             </details><div class="case-actions"><a class="btn" href="https://mood-wear.vercel.app/" target="_blank" rel="noopener noreferrer">MOOD WEAR 보기 ↗</a></div></div>
         </div></article>
         <article class="case-card win compact" id="featured-nexa"><div class="win-bar"><span>NEXA-ROBOTICS</span><i aria-hidden="true">_ □ ×</i></div><img class="case-cover" src="assets/nexa-cover.svg" alt="NEXA-ROBOTICS 로봇 탐색 서비스" loading="lazy"><div class="case-content"><span class="case-tag">05 / 개인 · B2B 기획·디자인·구현</span><h3>NEXA-ROBOTICS</h3><dl><dt>문제 정의</dt><dd>사양표만으로 현장 적합성을 판단하기 어렵습니다.</dd><dt>설계 근거</dt><dd>도입 담당자는 숫자만으로 장비가 내 현장에서 어떻게 움직일지 판단하기 어렵습니다. 작업 환경별 비교에서 점검 로버 체험과 제품 문의로 이어지게 했습니다.</dd><dt>사용 흐름</dt><dd>환경 비교 → 로버 선택 → 동작 체험 → 제품 문의</dd></dl>
@@ -132,27 +145,27 @@
               <summary>기획 상세 · 디자인 가이드</summary>
               <h4>사양표만으로 현장 적합성을 판단할 수 있을까?</h4>
               <dl><dt>구현 범위</dt><dd>체험한 제품을 바로 문의할 수 있습니다.</dd><dt>AI 활용</dt><dd>Figma로 설계한 제품 탐색·비교 화면을 Claude Code·Codex로 구현해, 제품 확인부터 문의까지 이어지는 웹 프로덕트로 배포했습니다.</dd><dt>개선 제안</dt><dd>체험한 모델명을 문의 양식에 미리 채우되 사용자가 바꿀 수 있게 합니다. 모델 정보가 없으면 직접 선택하도록 합니다.</dd><dt>검증 계획</dt><dd>자동 입력 전후의 양식 작성 시간과 다른 모델을 잘못 문의하는 건수를 함께 비교합니다.</dd></dl>
-              <button class="plan-preview" type="button" data-document="assets/plans/nexa.png" data-title="NEXA-ROBOTICS · 디자인 가이드 제안" aria-label="NEXA-ROBOTICS 디자인 가이드 확대"><img src="assets/plans/nexa.png" loading="lazy" alt="NEXA-ROBOTICS 색상·타이포그래피·버튼 예시"></button>
+              <button class="plan-preview" type="button" data-document="assets/plans/nexa.png?v=2" data-title="NEXA-ROBOTICS · 디자인 가이드 제안" aria-label="NEXA-ROBOTICS 디자인 가이드 확대"><img src="assets/plans/nexa.png?v=2" loading="lazy" alt="NEXA-ROBOTICS 서체·색상 단계·아이콘·레이아웃 가이드"></button>
               <p>화면을 바탕으로 정리한 가이드 제안 · 제품명과 작동 상태를 가까이 두고 문의 버튼은 조작 도구와 분리합니다.</p>
-              <a href="assets/pdfs/personal-products.pdf#page=8" target="_blank" rel="noopener">통합 기획서 8쪽 보기 ↗</a>
+              <a href="assets/pdfs/personal-products.pdf?v=3#page=8" target="_blank" rel="noopener">통합 기획서 8쪽 보기 ↗</a>
             </details><div class="case-actions"><a class="btn" href="https://nexa-robotics-three.vercel.app/experience.html?robot=rover" target="_blank" rel="noopener noreferrer">로버 체험 ↗</a></div></div></article>
         <article class="case-card win compact"><div class="win-bar"><span>NOVA</span><i aria-hidden="true">_ □ ×</i></div><img class="case-cover" src="assets/nova.png" alt="NOVA 프로젝트 표지" loading="lazy"><div class="case-content"><span class="case-tag">06 / 개인 · 투자 UX 기획·구현</span><h3>NOVA</h3><dl><dt>문제 정의</dt><dd>첫 주문은 실제 손실 부담이 있습니다.</dd><dt>설계 근거</dt><dd>실제 손실에 대한 부담을 덜고 주문 결과를 이해할 수 있도록 실시간 시세와 가상 주문을 연결했습니다. 거래 전후 잔액과 보유 자산을 비교할 수 있습니다.</dd><dt>사용 흐름</dt><dd>시세 확인 → 수량 입력 → 모의 주문 → 잔액 비교</dd></dl>
             <details class="plan-info">
               <summary>기획 상세 · 디자인 가이드</summary>
               <h4>첫 주문에서 금액 변화를 어떻게 익힐까?</h4>
               <dl><dt>구현 범위</dt><dd>거래 전후의 잔액과 자산을 비교할 수 있습니다.</dd><dt>AI 활용</dt><dd>설계한 거래 화면을 AI 에이전트로 구현해, 모의 자산으로 주문과 잔액 변화를 확인할 수 있는 웹 프로덕트로 배포했습니다.</dd><dt>개선 제안</dt><dd>예상 주문액이 모의 잔액을 초과하면 부족 금액을 안내하고 주문을 막습니다. 시세가 바뀌면 예상 잔액도 다시 계산합니다.</dd><dt>검증 계획</dt><dd>예상 잔액 표시 전후에 목표 금액을 넘겨 수량을 입력한 횟수를 비교합니다.</dd></dl>
-              <button class="plan-preview" type="button" data-document="assets/plans/nova.png" data-title="NOVA · 디자인 가이드 제안" aria-label="NOVA 디자인 가이드 확대"><img src="assets/plans/nova.png" loading="lazy" alt="NOVA 색상·타이포그래피·버튼 예시"></button>
+              <button class="plan-preview" type="button" data-document="assets/plans/nova.png?v=2" data-title="NOVA · 디자인 가이드 제안" aria-label="NOVA 디자인 가이드 확대"><img src="assets/plans/nova.png?v=2" loading="lazy" alt="NOVA 서체·색상 단계·아이콘·레이아웃 가이드"></button>
               <p>화면을 바탕으로 정리한 가이드 제안 · 금액은 자릿수를 맞추고 모의 거래라는 표시를 주문 버튼 가까이에 둡니다.</p>
-              <a href="assets/pdfs/personal-products.pdf#page=9" target="_blank" rel="noopener">통합 기획서 9쪽 보기 ↗</a>
+              <a href="assets/pdfs/personal-products.pdf?v=3#page=9" target="_blank" rel="noopener">통합 기획서 9쪽 보기 ↗</a>
             </details><div class="case-actions"><a class="btn" href="https://virtual-trading-platform-rho.vercel.app/nova/" target="_blank" rel="noopener noreferrer">모의 투자 체험 ↗</a></div></div></article>
         <article class="case-card win compact"><div class="win-bar"><span>HAXLAB</span><i aria-hidden="true">_ □ ×</i></div><img class="case-cover" src="assets/haxlab.png" alt="HAXLAB 보안 학습 프로젝트 표지" loading="lazy"><div class="case-content"><span class="case-tag">07 / 개인 · 학습 UX 기획·구현</span><h3>HAXLAB</h3><dl><dt>문제 정의</dt><dd>보안 용어만으로 코드의 동작을 이해하기 어렵습니다.</dd><dt>설계 근거</dt><dd>처음 접하는 보안 용어는 설명만으로 동작을 상상하기 어렵습니다. 개념을 읽은 뒤 모의 환경에서 입력값에 따른 결과 차이를 비교하도록 구성했습니다.</dd><dt>사용 흐름</dt><dd>개념 확인 → 모의 실습 → 결과 비교 → 기록 확인</dd></dl>
             <details class="plan-info">
               <summary>기획 상세 · 디자인 가이드</summary>
               <h4>설명을 읽은 뒤 무엇을 관찰해야 할까?</h4>
               <dl><dt>구현 범위</dt><dd>입력값을 바꾸며 결과를 비교할 수 있습니다.</dd><dt>AI 활용</dt><dd>설계한 실험·기록 화면을 AI 에이전트로 구현해, 보안 학습 과정을 단계별로 따라갈 수 있는 웹 프로덕트로 배포했습니다.</dd><dt>개선 제안</dt><dd>결과가 예상과 다를 때는 먼저 관찰할 항목을 안내하고, 요청할 때만 추가 힌트를 펼칩니다.</dd><dt>검증 계획</dt><dd>힌트 제공 여부에 따른 완료율과 결과 차이를 스스로 설명할 수 있는지를 함께 확인합니다.</dd></dl>
-              <button class="plan-preview" type="button" data-document="assets/plans/haxlab.png" data-title="HAXLAB · 디자인 가이드 제안" aria-label="HAXLAB 디자인 가이드 확대"><img src="assets/plans/haxlab.png" loading="lazy" alt="HAXLAB 색상·타이포그래피·버튼 예시"></button>
+              <button class="plan-preview" type="button" data-document="assets/plans/haxlab.png?v=2" data-title="HAXLAB · 디자인 가이드 제안" aria-label="HAXLAB 디자인 가이드 확대"><img src="assets/plans/haxlab.png?v=2" loading="lazy" alt="HAXLAB 서체·색상 단계·아이콘·레이아웃 가이드"></button>
               <p>화면을 바탕으로 정리한 가이드 제안 · 입력과 결과를 다른 영역에 놓고 결과 상태에는 짧은 설명을 덧붙입니다.</p>
-              <a href="assets/pdfs/personal-products.pdf#page=10" target="_blank" rel="noopener">통합 기획서 10쪽 보기 ↗</a>
+              <a href="assets/pdfs/personal-products.pdf?v=3#page=10" target="_blank" rel="noopener">통합 기획서 10쪽 보기 ↗</a>
             </details><div class="case-actions"><a class="btn" href="https://haxlab-ten.vercel.app/" target="_blank" rel="noopener noreferrer">보안 학습 체험 ↗</a></div></div></article>
       </div>
     </section>

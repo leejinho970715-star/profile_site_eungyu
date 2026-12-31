@@ -40,7 +40,7 @@
     const image = modal.querySelector('img');
     image.src = button.dataset.document; image.alt = button.dataset.title;
     modal.querySelector('#doc-title').textContent = button.dataset.title;
-    modal.showModal();
+    modal.showModal(); modal.scrollTo(0, 0);
   }));
   modal.querySelector('[data-close]').addEventListener('click', () => modal.close());
   modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
@@ -50,7 +50,7 @@
   const log = chat.querySelector('.chat-messages');
   const answers = {
     intro: ['사용자 조사로 문제를 정의하고, 서비스 흐름과 화면을 설계해 직접 구현하는 UX/UI 디자이너·서비스 기획자 이은규입니다.', '소개 보기', '#about'],
-    projects: ['팀 프로젝트 1개와 개인 프로젝트 6개가 있습니다.', '프로젝트 보기', '#projects'],
+    projects: ['팀 프로젝트 1개, 개인 웹 서비스 9종과 모바일 앱 시안 1개를 소개합니다.', '프로젝트 보기', '#projects'],
     case: ['N서울타워의 인터뷰, 방문 흐름, 화면 구조, 담당 화면을 볼 수 있습니다.', '설계 과정 보기', '#case-study'],
     experience: ['두 기업에서 총 6개월간 8개 작업을 담당한 디자인 인턴 경험이 있습니다(엘케이브라더스 4개월, 아이원소프트뱅크 2개월).', '경험 보기', '#about'],
     tools: ['Figma로 설계하고 Claude Code와 Codex로 구현합니다.', '도구 보기', '#tools'],
