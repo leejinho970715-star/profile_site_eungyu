@@ -61,11 +61,11 @@
     const about = source.querySelector('#about');
     const cover = page('PROFILE PORTFOLIO', '이은규');
     cover.classList.add('cover-page');
-    cover.append(el('p', '서비스 기획자 · UX/UI 디자이너', 'cover-role'));
+    cover.append(el('p', 'UX/UI 디자이너 · 서비스 기획자', 'cover-role'));
     cover.append(el('p', '사용자의 문제를 발견하고,\n직접 구현해 검증합니다.', 'cover-statement'));
     cover.append(image(source.querySelector('.resume-photo'), 'cover-astronaut cover-photo'));
     cover.append(el('p', 'AI 업무 자동화 · 온라인 마케팅 채널 운영 · 성과 관리 대시보드 제작', 'cover-quote'));
-    cover.append(el('p', 'N서울타워 6인 팀의 PM으로 현장 조사부터 사용성 평가까지 이끌었습니다. KDT UX/UI 부문 최우수상을 받았습니다.', 'cover-intro'));
+    cover.append(el('p', 'N서울타워 6인 팀을 이끌며 현장 조사부터 사용성 평가까지 이끌었습니다. KDT UX/UI 부문 최우수상을 받았습니다.', 'cover-intro'));
     const stats=el('div');about.querySelectorAll('.glance-metrics>div').forEach(x=>{let metric=el('div');metric.append(el('b',text(x.querySelector('b'))),el('span',text(x.querySelector('strong'))));stats.append(metric)}); stats.className = 'print-stats'; cover.append(stats);
     const info = el('div', '', 'cover-info');
     info.append(el('p', 'leejinho970715@gmail.com'), el('p', 'eight-tau-19.vercel.app'), el('p', `포트폴리오 PDF 기준일 · ${updated}`)); cover.append(info);
