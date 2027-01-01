@@ -192,7 +192,7 @@ html.og{overflow:hidden;scrollbar-width:none}
 .astro-top{display:flex;align-items:center;gap:5px;min-height:44px;min-width:44px;justify-content:center;color:var(--accent);font:16px NeoDunggeunmo,monospace;white-space:nowrap}
 .astro-top svg{filter:drop-shadow(0 0 5px #947aff85)}
 .astro-top:hover,.astro-top:focus-visible{color:#fff}
-.resume-switch a{word-break:keep-all;text-wrap:balance}
+.resume-switch a{word-break:keep-all;text-wrap:balance;text-align:center}
 @media(prefers-reduced-motion:no-preference){
   .astro-top svg{animation:astro-float 2.4s steps(5) infinite}
   .astro-top:is(:hover,:focus-visible) svg{animation:none;transform:translateY(-4px) rotate(-9deg)}
