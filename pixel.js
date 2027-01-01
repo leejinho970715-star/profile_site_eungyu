@@ -219,3 +219,31 @@
   document.fonts.ready.then(layout);
   layout();
 })();
+
+// Scroll-triggered trails sit behind the page and never intercept a tap.
+(() => {
+  const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+  const sky = document.createElement('div');
+  sky.setAttribute('aria-hidden','true');
+  sky.style.cssText='position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none';
+  document.body.prepend(sky);
+  let last = -Infinity;
+  quiet.addEventListener('change',()=>sky.replaceChildren());
+  window.addEventListener('scroll',()=>{
+    const now=performance.now();
+    if(quiet.matches || document.hidden || now-last<240 || sky.childElementCount>=8)return;
+    last=now;
+    const count=innerWidth<650?1:2;
+    for(let i=0;i<count;i++){
+      const star=document.createElement('span');
+      const color=['#b8a6ff','#83e5ff','#ceff90'][Math.floor(Math.random()*3)];
+      star.style.cssText=`position:absolute;left:${(i+Math.random())*100/count+5}%;top:${Math.random()*70}%;width:clamp(60px,10vw,156px);height:2px;color:${color};background:linear-gradient(90deg,#fff,currentColor 12%,transparent);opacity:0`;
+      const spark=document.createElement('i');
+      spark.style.cssText='position:absolute;left:-2px;top:-2px;width:6px;height:6px;background:white;box-shadow:0 0 9px 2px currentColor;transform:rotate(35deg)';
+      star.append(spark);sky.append(star);
+      const d=Math.min(innerWidth*.45,innerHeight*.55)*(0.7+Math.random()*.4);
+      const move=star.animate([{transform:'rotate(-35deg)',opacity:0},{opacity:.95,offset:.22},{transform:`translate(${-d}px,${d*.7}px) rotate(-35deg)`,opacity:0}],{duration:650+Math.random()*450,delay:i*96});
+      move.onfinish=()=>star.remove();
+    }
+  },{passive:true});
+})();
