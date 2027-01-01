@@ -20,6 +20,11 @@ function gitDateForPaths(root, files) {
   // actual PDF commit, never the date of an unrelated later site deployment.
   if (git(['status', '--porcelain', '--', ...files])) return koreaDate();
   if (git(['rev-parse', '--is-shallow-repository']) === 'true') {
+    // Vercel can read recent commits but may not have remote fetch credentials.
+    // Exclude the shallow boundary, where every file looks newly added.
+    const boundary = fs.readFileSync(path.resolve(root, git(['rev-parse', '--git-path', 'shallow'])), 'utf8').trim().split(/\s+/);
+    const recent = git(['log', '-1', '--format=%cI', 'HEAD', ...boundary.map(id => '^' + id), '--', ...files]);
+    if (recent) return koreaDate(recent);
     // Fetch commit history without downloading every old version of large PDFs.
     git(['fetch', '--unshallow', '--filter=blob:none', 'origin']);
   }
