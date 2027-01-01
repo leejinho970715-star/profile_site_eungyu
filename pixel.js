@@ -76,7 +76,7 @@
 (() => {
   if (!window.IntersectionObserver || !Element.prototype.animate) return;
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  const targets = document.querySelectorAll('.arcade article, .about-head > *, .glance-metrics > *, .activity-note, .glance-cards > .win, .section-heading, .section > h2, .project-group-title h3, .case-cover, .case-content, .step.win, .plan-book, .cheonri-card, .cheonri-gallery a, .ai-workflow, .tool-group, .resume h2');
+  const targets = document.querySelectorAll('.about-head > *, .glance-metrics > *, .activity-note, .glance-cards > .win, .section-heading, .section > h2, .project-group-title h3, .case-cover, .case-content, .step.win, .plan-book, .cheonri-card, .cheonri-gallery a, .ai-workflow, .tool-group, .resume h2');
   const active = new Map();
   const observer = new IntersectionObserver(entries => {
     let order = 0;
@@ -84,7 +84,7 @@
       if (!isIntersecting || !motion.matches) continue;
       observer.unobserve(target);
       if (rect.top < 40 || target.matches(':focus-within')) continue;
-      const photo = target.matches('.arcade article, .resume-photo, .cheonri-gallery a');
+      const photo = target.matches('.resume-photo, .cheonri-gallery a');
       const start = photo ? '.88' : rect.height > 500 ? '1' : '.975';
       const animation = target.animate([
         {translate:'0 26px', scale:start, opacity:.32, easing:'cubic-bezier(.2,.72,.28,1)'},
@@ -110,12 +110,57 @@
 document.querySelectorAll('.arcade img').forEach(async img => {
   try { await img.decode(); } catch { return; }
   const sprite = document.createElement('canvas');
-  sprite.width = sprite.height = 44;
+  sprite.width = sprite.height = 88;
   sprite.setAttribute('aria-hidden','true');
   const ctx = sprite.getContext('2d');
   if (!ctx) return;
-  const ratio = 44 / Math.max(img.naturalWidth, img.naturalHeight);
+  const ratio = 88 / Math.max(img.naturalWidth, img.naturalHeight);
   const w = img.naturalWidth * ratio, h = img.naturalHeight * ratio;
-  ctx.drawImage(img, (44-w)/2, (44-h)/2, w, h);
+  ctx.drawImage(img, (88-w)/2, (88-h)/2, w, h);
   img.replaceWith(sprite);
 });
+
+// Let native scrolling control both forward and reverse playback.
+(() => {
+  const story = document.querySelector('.arcade');
+  if (!story || !CSS.supports('height:100svh')) return;
+  const stage = story.querySelector('.story-stage');
+  const slides = [...stage.children];
+  const motion = matchMedia('screen and (prefers-reduced-motion:no-preference)');
+  let frame, active = -1;
+  function draw() {
+    frame = 0;
+    const box = story.getBoundingClientRect();
+    if (box.top > stage.offsetHeight * .75) {
+      slides[active]?.classList.remove('current');
+      active = -1;
+      return;
+    }
+    const progress = -box.top / (box.height - stage.offsetHeight);
+    const next = Math.max(0, Math.min(slides.length - 1, Math.floor(progress * slides.length)));
+    if (next === active) return;
+    slides[active]?.classList.remove('current');
+    slides[next].classList.add('current');
+    active = next;
+  }
+  function queue() {
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+  function layout() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    removeEventListener('scroll', queue);
+    story.classList.toggle('pinned', motion.matches);
+    if (!motion.matches) return;
+    if (slides.some(s => s.offsetHeight + 160 > stage.offsetHeight)) {
+      story.classList.remove('pinned');
+      return;
+    }
+    draw();
+    addEventListener('scroll', queue, {passive:true});
+  }
+  motion.addEventListener('change', layout);
+  addEventListener('resize', layout);
+  document.fonts.ready.then(layout);
+  layout();
+})();
