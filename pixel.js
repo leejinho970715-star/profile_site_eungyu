@@ -106,20 +106,6 @@
   update();
 })();
 
-/* A low-resolution sprite from each existing illustration. */
-document.querySelectorAll('.arcade img').forEach(async img => {
-  try { await img.decode(); } catch { return; }
-  const sprite = document.createElement('canvas');
-  sprite.width = sprite.height = 88;
-  sprite.setAttribute('aria-hidden','true');
-  const ctx = sprite.getContext('2d');
-  if (!ctx) return;
-  const ratio = 88 / Math.max(img.naturalWidth, img.naturalHeight);
-  const w = img.naturalWidth * ratio, h = img.naturalHeight * ratio;
-  ctx.drawImage(img, (88-w)/2, (88-h)/2, w, h);
-  img.replaceWith(sprite);
-});
-
 // Let native scrolling control both forward and reverse playback.
 (() => {
   const story = document.querySelector('.arcade');

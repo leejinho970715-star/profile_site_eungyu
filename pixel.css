@@ -154,7 +154,7 @@ html.og{overflow:hidden;scrollbar-width:none}
 .arcade article{--signal:#96ebff;display:flex;align-items:center;justify-content:center;gap:clamp(28px,7vw,110px);padding:52px 0;word-break:keep-all}
 .arcade article:nth-child(2){--signal:#d4b0ff}
 .arcade article:last-child{--signal:var(--accent)}
-.arcade :is(img,canvas){width:min(30vw,42svh,380px);height:auto;image-rendering:pixelated;filter:drop-shadow(0 0 34px color-mix(in srgb,var(--signal) 23%,transparent))}
+.arcade img{width:min(30vw,42svh,380px);height:auto;filter:drop-shadow(0 0 34px color-mix(in srgb,var(--signal) 23%,transparent))}
 .arcade article div{width:min(51vw,620px)}
 .arcade small,.arcade h2{font-family:NeoDunggeunmo,monospace;font-weight:400}
 .arcade small{color:var(--signal);letter-spacing:.1em;font-size:clamp(16px,1.6vw,22px)}
@@ -167,7 +167,7 @@ html.og{overflow:hidden;scrollbar-width:none}
 @media(max-width:720px){
   .arcade article{flex-direction:column;text-align:center;gap:24px}
   .arcade article div{width:100%;max-width:440px}
-  .arcade :is(img,canvas){width:min(55vw,29svh)}
+  .arcade img{width:min(55vw,29svh)}
   .arcade h2{font-size:clamp(28px,7.8vw,40px);margin:12px 0}
   .arcade article div:after{margin:22px auto 0}
 }
@@ -177,12 +177,12 @@ html.og{overflow:hidden;scrollbar-width:none}
   .pinned article{grid-area:1/1;opacity:0;pointer-events:none;padding:0}
   .pinned article.current{opacity:1;pointer-events:auto}
   .pinned .current div{animation:story-copy .48s ease-out both}
-  .pinned .current :is(canvas,img){animation:story-pop .6s both}
+  .pinned .current img{animation:story-pop .6s both}
   @keyframes story-copy{from{opacity:0;transform:translateY(24px)}}
   @keyframes story-pop{0%{opacity:0;transform:translateY(32px) scale(.75)}65%{transform:translateY(-8px) scale(1.04)}85%{transform:translateY(3px) scale(.99)}100%{transform:none}}
 }
 @media(max-width:720px) and (max-height:680px){
-  .arcade :is(img,canvas){width:21svh}
+  .arcade img{width:21svh}
   .arcade article{gap:12px}
   .arcade h2{font-size:25px;margin:8px 0}
   .arcade p{font-size:15px;line-height:1.5}
