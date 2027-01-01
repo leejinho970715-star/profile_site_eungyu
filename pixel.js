@@ -76,7 +76,7 @@
 (() => {
   if (!window.IntersectionObserver || !Element.prototype.animate) return;
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  const targets = document.querySelectorAll('.about-head > *, .glance-metrics > *, .activity-note, .glance-cards > .win, .section-heading, .section > h2, .project-group-title h3, .case-cover, .case-content, .step.win, .plan-book, .cheonri-card, .cheonri-gallery a, .ai-workflow, .tool-group, .resume h2');
+  const targets = document.querySelectorAll('.arcade article, .about-head > *, .glance-metrics > *, .activity-note, .glance-cards > .win, .section-heading, .section > h2, .project-group-title h3, .case-cover, .case-content, .step.win, .plan-book, .cheonri-card, .cheonri-gallery a, .ai-workflow, .tool-group, .resume h2');
   const active = new Map();
   const observer = new IntersectionObserver(entries => {
     let order = 0;
@@ -84,7 +84,7 @@
       if (!isIntersecting || !motion.matches) continue;
       observer.unobserve(target);
       if (rect.top < 40 || target.matches(':focus-within')) continue;
-      const photo = target.matches('.resume-photo, .cheonri-gallery a');
+      const photo = target.matches('.arcade article, .resume-photo, .cheonri-gallery a');
       const start = photo ? '.88' : rect.height > 500 ? '1' : '.975';
       const animation = target.animate([
         {translate:'0 26px', scale:start, opacity:.32, easing:'cubic-bezier(.2,.72,.28,1)'},
@@ -105,3 +105,17 @@
   motion.addEventListener('change', update);
   update();
 })();
+
+/* A low-resolution sprite from each existing illustration. */
+document.querySelectorAll('.arcade img').forEach(async img => {
+  try { await img.decode(); } catch { return; }
+  const sprite = document.createElement('canvas');
+  sprite.width = sprite.height = 44;
+  sprite.setAttribute('aria-hidden','true');
+  const ctx = sprite.getContext('2d');
+  if (!ctx) return;
+  const ratio = 44 / Math.max(img.naturalWidth, img.naturalHeight);
+  const w = img.naturalWidth * ratio, h = img.naturalHeight * ratio;
+  ctx.drawImage(img, (44-w)/2, (44-h)/2, w, h);
+  img.replaceWith(sprite);
+});
