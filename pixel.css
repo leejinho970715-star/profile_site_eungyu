@@ -96,10 +96,9 @@ html.og{overflow:hidden;scrollbar-width:none}
  @supports (animation-timeline:scroll()) and (animation-timeline:view()){
   body::after{content:"";position:fixed;inset:0 0 auto;height:3px;z-index:1000;pointer-events:none;background:linear-gradient(90deg,#a699ff,#7cefff,#d2ff81);box-shadow:0 0 12px #82eaff;transform-origin:left;animation:read-progress linear both;animation-timeline:scroll(root)}
   body::before{inset:-150px 0;animation:star-drift linear both;animation-timeline:scroll(root)}
-  .case-card,.step.win,.cheonri-card,.tool-group,.plan-book,.glance-cards>.win{animation:window-rise linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+
   .case-card:focus-within,.step.win:focus-within,.plan-book:focus-within{animation:none}
-  .case-cover{animation:signal-in linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
-  .section>h2,.project-group-title h3{animation:title-flare linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
+
   .sky-orbit{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
   .sky-orbit i{position:absolute;color:#b8edff;font:22px/1 Arial;text-shadow:0 0 12px #83dbff;animation:starlight linear both;animation-timeline:scroll(root)}
   .sky-orbit i::before{content:"";position:absolute;right:50%;top:48%;width:clamp(65px,10vw,155px);height:1px;background:linear-gradient(90deg,transparent,#bbdfff)}
@@ -108,9 +107,6 @@ html.og{overflow:hidden;scrollbar-width:none}
   .sky-orbit i:nth-child(3){top:68%;left:6%;color:#ccff9d}
   @keyframes read-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
   @keyframes star-drift{from{transform:translateY(-135px)}to{transform:translateY(135px)}}
-  @keyframes window-rise{from{translate:0 28px;opacity:.58;box-shadow:0 0 26px #9380ff66}to{translate:0 0;opacity:1}}
-  @keyframes signal-in{from{clip-path:inset(0 4% 0 4%);filter:brightness(1.35) saturate(1.4)}to{clip-path:inset(0);filter:none}}
-  @keyframes title-flare{from{translate:0 12px;text-shadow:0 0 18px #95dcff}to{translate:0 0;text-shadow:none}}
   @keyframes starlight{0%,33%,66%,100%{transform:translate(-10vw,-24vh) rotate(55deg);opacity:0}12%,44%,78%{opacity:.9}32.9%,65.9%,99.9%{transform:translate(14vw,23vh) rotate(55deg);opacity:0}}
  }
 }

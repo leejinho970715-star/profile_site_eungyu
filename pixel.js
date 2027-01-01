@@ -71,3 +71,37 @@
     log.scrollTop = log.scrollHeight;
   }));
 })();
+
+/* Scroll entrances use independent translate/scale so hover transforms still work. */
+(() => {
+  if (!window.IntersectionObserver || !Element.prototype.animate) return;
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const targets = document.querySelectorAll('.about-head > *, .glance-metrics > *, .activity-note, .glance-cards > .win, .section-heading, .section > h2, .project-group-title h3, .case-cover, .case-content, .step.win, .plan-book, .cheonri-card, .cheonri-gallery a, .ai-workflow, .tool-group, .resume h2');
+  const active = new Map();
+  const observer = new IntersectionObserver(entries => {
+    let order = 0;
+    for (const {target, isIntersecting, boundingClientRect: rect} of entries) {
+      if (!isIntersecting || !motion.matches) continue;
+      observer.unobserve(target);
+      if (rect.top < 40 || target.matches(':focus-within')) continue;
+      const photo = target.matches('.resume-photo, .cheonri-gallery a');
+      const start = photo ? '.88' : rect.height > 500 ? '1' : '.975';
+      const animation = target.animate([
+        {translate:'0 26px', scale:start, opacity:.32, easing:'cubic-bezier(.2,.72,.28,1)'},
+        {translate:'0 -6px', scale:'1', opacity:1, offset:.56, easing:'ease-in-out'},
+        {translate:'0 2px', offset:.81, easing:'ease-out'},
+        {translate:'0 0', scale:'1', opacity:1}
+      ], {duration:620, delay:Math.min(order++, 3)*55, fill:'backwards'});
+      active.set(target, animation);
+      animation.onfinish = () => active.delete(target);
+    }
+  });
+  function update() {
+    observer.disconnect();
+    active.forEach(animation => animation.cancel());
+    active.clear();
+    if (motion.matches) targets.forEach(target => observer.observe(target));
+  }
+  motion.addEventListener('change', update);
+  update();
+})();
