@@ -57,8 +57,63 @@
     documents: ['이력서 PDF를 내려받을 수 있습니다.', '이력서 보기', '#resume']
   };
   const bubble = (text, cls) => { const p = document.createElement('p'); p.className = 'bubble' + (cls ? ' ' + cls : ''); p.textContent = text; log.append(p); return p; };
-  const setOpen = open => { chat.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); if (!open) toggle.focus(); };
-  toggle.addEventListener('click', () => setOpen(chat.hidden));
+  const bot = document.querySelector('.guide-bot');
+  let opener = toggle;
+  const setOpen = open => {
+    chat.hidden = !open;
+    for (const control of [toggle, bot]) control.setAttribute('aria-expanded', String(open));
+    if (open) chat.querySelector('.chat-close').focus({preventScroll:true});
+    else (bot.classList.contains('obstructed') ? toggle : opener).focus({preventScroll:true});
+  };
+  for (const control of [toggle, bot]) control.addEventListener('click', () => {
+    opener = control;
+    setOpen(chat.hidden);
+  });
+
+  // Test the launcher footprint only when the content reaches the right edge.
+  const visibleContent = new Set();
+  const nearby = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visibleContent.add(entry.target);
+      else visibleContent.delete(entry.target);
+    }
+    scheduleGuide();
+  }, {rootMargin:'100px'});
+  document.querySelectorAll('main *, footer *').forEach(el => {
+    if (el.matches('button,a,img,video,input,summary,canvas') ||
+        [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) nearby.observe(el);
+  });
+  let pending = false;
+  function placeGuide() {
+    pending = false;
+    const r = bot.getBoundingClientRect();
+    let blocked = false;
+    if (innerWidth < 1440) {
+      const range = document.createRange();
+      for (const el of visibleContent) {
+        const bounds = el.getBoundingClientRect();
+        if (bounds.right < r.left-4 || bounds.bottom < r.top-4 || bounds.top > r.bottom+4 || el.closest('.pinned article:not(.current)')) continue;
+        if (el.matches('button,a,img,video,input,summary,canvas')) {blocked = true; break;}
+        for (const node of el.childNodes) {
+          if (node.nodeType !== 3 || !node.textContent.trim()) continue;
+          range.selectNodeContents(node);
+          if ([...range.getClientRects()].some(b => b.right > r.left-4 && b.bottom > r.top-4 && b.top < r.bottom+4)) blocked = true;
+        }
+        if (blocked) break;
+      }
+    }
+    bot.classList.toggle('obstructed', blocked && document.activeElement !== bot);
+  }
+  function scheduleGuide() {
+    if (!pending) {pending = true; requestAnimationFrame(placeGuide);}
+  }
+  addEventListener('scroll',scheduleGuide,{passive:true});
+  addEventListener('resize',scheduleGuide);
+  addEventListener('load',scheduleGuide);
+  addEventListener('scrollend',scheduleGuide);
+  document.addEventListener('animationend',scheduleGuide);
+  document.addEventListener('toggle',scheduleGuide,true);
+  scheduleGuide();
   chat.querySelector('.chat-close').addEventListener('click', () => setOpen(false));
   addEventListener('keydown', event => { if (event.key === 'Escape' && !chat.hidden) setOpen(false); });
   chat.querySelectorAll('[data-chat]').forEach(button => button.addEventListener('click', () => {
@@ -125,6 +180,11 @@
     const progress = -box.top / (box.height - stage.offsetHeight);
     const next = Math.max(0, Math.min(slides.length - 1, Math.floor(progress * slides.length)));
     if (next === active) return;
+    // Ignore tiny touch reversals around a scene boundary.
+    if (active >= 0 && Math.abs(next - active) === 1) {
+      const edge = Math.max(active, next) / slides.length;
+      if (Math.abs(progress - edge) * (box.height - stage.offsetHeight) < 8) return;
+    }
     slides[active]?.classList.remove('current');
     slides[next].classList.add('current');
     active = next;

@@ -15,8 +15,8 @@
   <link rel="canonical" href="https://eungyu-lee.vercel.app/">
   <link rel="icon" type="image/png" href="assets/uxui-symbol.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-  <link rel="stylesheet" href="pixel.css?v=13">
-  <script src="pixel.js?v=6" defer></script><script src="cheonri-modal.js" defer></script>
+  <link rel="stylesheet" href="pixel.css?v=14">
+  <script src="pixel.js?v=7" defer></script><script src="cheonri-modal.js" defer></script>
 </head>
 <body>
   <div class="sky-orbit" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i></div>
@@ -210,6 +210,17 @@
   </footer>
 
   <dialog id="doc-modal" class="doc-modal win" aria-labelledby="doc-title"><div class="win-bar"><span id="doc-title">VIEWER</span><button type="button" data-close aria-label="닫기">×</button></div><img alt=""></dialog>
+  <button type="button" class="guide-bot" aria-label="포트폴리오 가이드 열기" aria-controls="portfolio-chat" aria-expanded="false">
+    <svg viewBox="0 0 32 32" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true">
+      <path fill="#141330" d="M13 1h6v6h6v2h3v4h3v10h-4v3h-4v2H12l-6 4v-6H4v-3H1V13h3V9h3V7h6z"/>
+      <path fill="#b8a2ff" d="M15 4h2v5h7v2h2v12h-3v3H12l-4 3v-4H6V11h2V9h7zM2 15h3v6H2zm25 0h3v6h-3z"/>
+      <path fill="#f8f6ff" d="M8 9h15v2h2v10h-2v2H8v-2H6V11h2z"/>
+      <path fill="#19193e" d="M10 12h12v1h2v7h-2v1H10v-1H8v-7h2z"/>
+      <path fill="#83edff" d="M11 14h2v4h-2zm8 0h2v4h-2zm-5 4h4v1h-4z"/>
+      <path fill="#c8ff78" d="M14 2h4v4h-4zM26 3h2V1h1v2h2v1h-2v2h-1V4h-2z"/>
+    </svg>
+    <span>GUIDE</span>
+  </button>
   <section id="portfolio-chat" class="chat win" aria-labelledby="chat-title" hidden>
     <div class="win-bar"><span id="chat-title">포트폴리오 가이드</span><button type="button" class="chat-close" aria-label="안내 닫기">×</button></div>
     <div class="chat-messages" role="log" aria-live="polite" tabindex="0"><p class="bubble">안녕하세요! 어떤 작업이 궁금하신가요?</p></div>
