@@ -188,3 +188,29 @@ html.og{overflow:hidden;scrollbar-width:none}
   .arcade p{font-size:15px;line-height:1.5}
   .arcade article div:after{margin-top:14px}
 }
+
+.astro-top{display:flex;align-items:center;gap:5px;min-height:44px;min-width:44px;justify-content:center;color:var(--accent);font:16px NeoDunggeunmo,monospace;white-space:nowrap}
+.astro-top svg{filter:drop-shadow(0 0 5px #947aff85)}
+.astro-top:hover,.astro-top:focus-visible{color:#fff}
+.resume-switch a{word-break:keep-all;text-wrap:balance}
+@media(prefers-reduced-motion:no-preference){
+  .astro-top svg{animation:astro-float 2.4s steps(5) infinite}
+  .astro-top:is(:hover,:focus-visible) svg{animation:none;transform:translateY(-4px) rotate(-9deg)}
+  @keyframes astro-float{0%,100%{transform:translateY(2px)}50%{transform:translateY(-2px)}}
+}
+@media(max-width:1000px){
+  .astro-top{flex-direction:column;gap:0;font-size:12px}
+  .astro-top svg{width:30px;height:30px}
+  .header nav{gap:10px}
+}
+@media(min-width:721px) and (max-width:900px){
+  .header{gap:12px}
+  .header .brand small{display:none}
+  .header nav{font-size:15px}
+}
+@media(max-width:370px){
+  .header{column-gap:6px}
+  .header .brand{gap:6px;font-size:15px}
+  .header nav{gap:4px}
+}
+@media print{.astro-top{display:none}}
