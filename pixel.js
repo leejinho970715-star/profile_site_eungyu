@@ -36,11 +36,20 @@
   });
 
   const modal = document.querySelector('#doc-modal');
+  const zoom = modal.querySelector('[data-zoom]');
+  const view = modal.querySelector('.doc-view');
+  function setZoom(expanded) {
+    view.classList.toggle('zoomed', expanded);
+    zoom.setAttribute('aria-pressed', String(expanded));
+    zoom.textContent = expanded ? '전체 보기' : '확대';
+    view.scrollTo(0, 0);
+  }
+  zoom.addEventListener('click', () => setZoom(!view.classList.contains('zoomed')));
   document.querySelectorAll('[data-document]').forEach(button => button.addEventListener('click', () => {
     const image = modal.querySelector('img');
     image.src = button.dataset.document; image.alt = button.dataset.title;
     modal.querySelector('#doc-title').textContent = button.dataset.title;
-    modal.showModal(); modal.scrollTo(0, 0);
+    modal.showModal(); setZoom(false);
   }));
   modal.querySelector('[data-close]').addEventListener('click', () => modal.close());
   modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
