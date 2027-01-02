@@ -283,3 +283,17 @@ html.og{overflow:hidden;scrollbar-width:none}
   .cheonri-gallery h3{font-size:18px}
   .cheonri-gallery h3,.cheonri-gallery p{margin-inline:12px}
 }
+.cheonri-gallery a img{aspect-ratio:auto;background:#1e1e1e}
+.cheonri-gallery a{display:flex;flex-direction:column}
+.cheonri-gallery a img{margin-block:auto}
+.cheonri-modal[open]{height:90dvh;gap:10px}
+.cheonri-modal header{flex-wrap:wrap}
+.cheonri-modal .zoom-tools{display:flex;gap:6px;align-items:center}
+.cheonri-modal button{min-width:40px;min-height:40px}
+.cheonri-modal button:disabled{opacity:.45}
+.cheonri-modal .viewer{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;background:#1e1e1e;display:flex;padding:10px;scrollbar-color:#737cab #1e1e1e}
+.cheonri-modal .viewer img{flex:none;max-width:none;max-height:none;margin:auto;user-select:none}
+.cheonri-modal .viewer.zoomed{cursor:grab}
+.cheonri-modal .viewer.dragging{cursor:grabbing}
+.cheonri-modal p{margin:0}
+@media(max-width:580px){.cheonri-modal header{justify-content:center}.cheonri-modal h2{width:100%;text-align:center}.cheonri-modal .zoom-tools{font-size:14px}}
