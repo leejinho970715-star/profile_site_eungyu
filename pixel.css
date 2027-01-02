@@ -297,3 +297,17 @@ html.og{overflow:hidden;scrollbar-width:none}
 .cheonri-modal .viewer.dragging{cursor:grabbing}
 .cheonri-modal p{margin:0}
 @media(max-width:580px){.cheonri-modal header{justify-content:center}.cheonri-modal h2{width:100%;text-align:center}.cheonri-modal .zoom-tools{font-size:14px}}
+
+/* Project guide disclosure */
+.plan-info:not([open]){background:transparent;border:0;padding:0}
+.plan-info>summary,.plan-info[open]>summary{
+  display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;
+  min-height:44px;padding:9px 15px;box-sizing:border-box;list-style:none;
+  background:#c1ed87;color:#12182e;line-height:1.45;
+}
+.plan-info>summary::-webkit-details-marker{display:none}
+.plan-info>summary::after{content:"+";font:700 18px/1 monospace}
+.plan-info[open]>summary{margin:12px 0;background:#d5f6ac}
+.plan-info[open]>summary::after{content:"−"}
+.plan-info>summary:hover{background:var(--accent);color:#12182e}
+.plan-info>summary:focus-visible{outline:2px solid white;outline-offset:3px}
